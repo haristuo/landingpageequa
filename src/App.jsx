@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { WaitlistSignup } from './components/WaitlistSignup'
+import { SocialLinks } from './components/SocialLinks'
 
 import { Details, Directory } from './Details'
 import { pages } from './pages'
@@ -494,6 +495,7 @@ export default function App({
         <Brand />
         <span>{t.footer.copyright}</span>
         <a href="mailto:info@useequa.com">info@useequa.com</a>
+        <SocialLinks />
         <a href="#top" aria-label={de ? 'Nach oben' : 'Back to top'}>
           <ArrowUp size={21} />
         </a>
