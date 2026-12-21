@@ -81,7 +81,7 @@ export const translations = {
       success: 'Du bist auf der Warteliste!',
       successSub: 'Wir benachrichtigen dich, wenn Equa startet.',
       placeholder: 'Deine E-Mail',
-      aria: 'E-Mail für Waitlist',
+      aria: 'E-Mail für die Warteliste',
       button: 'Eintragen',
       invalidEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
       duplicate: 'Diese E-Mail ist bereits auf der Waitlist.',

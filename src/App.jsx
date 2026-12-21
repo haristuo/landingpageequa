@@ -10,6 +10,9 @@ import {
   X,
   Sailboat,
   ChartPie,
+  Trophy,
+  UsersRound,
+  Pencil,
   LayoutDashboard,
   Plus,
   Minus,
@@ -134,7 +137,7 @@ function Hero() {
   )
 }
 
-function SplitDemo() {
+function useSplit() {
   const de = useLang().lang === 'de'
   const [amount, setAmount] = useState('120')
   const [people, setPeople] = useState(4)
@@ -146,6 +149,12 @@ function SplitDemo() {
     new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(
       n / 100,
     )
+  return { amount, setAmount, people, setPeople, cents, share, extra, euros }
+}
+
+function SplitDemo({ split }) {
+  const de = useLang().lang === 'de'
+  const { amount, setAmount, people, setPeople, cents, share, extra, euros } = split
   return (
     <section id="how-it-works" className="split content">
       <div>
@@ -157,17 +166,18 @@ function SplitDemo() {
         </h2>
         <p className="body">
           {de
-            ? 'Du hast die Bootstour für alle gebucht? Trag den Betrag ein und wähle, wer dabei war. Equa zeigt dir, wer dir wie viel schuldet.'
-            : 'Booked the boat trip for everyone? Enter the total and pick who came along. Equa shows exactly who owes you what.'}
+            ? 'Du hast die Bootstour für alle gebucht? Gib den Preis und die Personenzahl ein. Equa rechnet aus, wie viel jeder zahlt.'
+            : 'Booked the boat trip for everyone? Enter the total and the number of people. Equa works out each person’s share.'}
         </p>
       </div>
       <div className="demo">
         <div className="demo-title">
-          <Sailboat /> {de ? 'Bootstour' : 'Boat trip'}
+          <h3>{de ? 'Bootstour' : 'Boat trip'}</h3>
         </div>
         <label>
           {de ? 'Gesamtbetrag' : 'Total'}
           <span className="sum">
+            <Pencil size={15} aria-hidden="true" />
             <input
               value={amount}
               aria-invalid={!cents}
@@ -199,20 +209,23 @@ function SplitDemo() {
             </button>
           </div>
         </div>
-        <div className="result" aria-live="polite">
+        <div className={extra ? 'result remainder' : 'result'} aria-live="polite">
           {cents > 0 ? (
             <>
               <span>{de ? 'Pro Person' : 'Per person'}</span>
-              <strong>
-                {extra
-                  ? extra +
-                    ' × ' +
-                    euros(share + 1) +
-                    ' · ' +
-                    (people - extra) +
-                    ' × ' +
-                    euros(share)
-                  : euros(share)}
+              <strong key={cents + '-' + people}>
+                {extra ? (
+                  <>
+                    <span>
+                      {extra} × {euros(share + 1)}
+                    </span>
+                    <span>
+                      {people - extra} × {euros(share)}
+                    </span>
+                  </>
+                ) : (
+                  euros(share)
+                )}
               </strong>
             </>
           ) : de ? (
@@ -226,66 +239,172 @@ function SplitDemo() {
   )
 }
 
-function Preview() {
+function GroupExample({ split }) {
+  const de = useLang().lang === 'de'
+  const { people, cents, share, extra, euros } = split
+  const mine = share + Number(extra > 0)
+  return (
+    <div className="phone-example group-example">
+      <small>{de ? 'Beispielgruppe' : 'Example group'}</small>
+      <img src="/segelboot.webp" alt="" />
+      <h3>{de ? 'Bootstour' : 'Boat trip'}</h3>
+      <p>
+        {people} {de ? 'Personen' : 'people'}
+      </p>
+      {cents > 0 ? (
+        <>
+          <dl>
+            <div>
+              <dt>{de ? 'Du hast bezahlt' : 'You paid'}</dt>
+              <dd>{euros(cents)}</dd>
+            </div>
+            <div>
+              <dt>{de ? 'Dein Anteil' : 'Your share'}</dt>
+              <dd>{euros(mine)}</dd>
+            </div>
+          </dl>
+          <p>{de ? 'Du bekommst zurück' : 'You get back'}</p>
+          <strong>{euros(cents - mine)}</strong>
+        </>
+      ) : (
+        <p>
+          {de
+            ? 'Gib im Rechner einen gültigen Betrag ein.'
+            : 'Enter a valid amount in the calculator.'}
+        </p>
+      )}
+      <a href="#how-it-works">
+        {de ? 'Betrag ändern' : 'Edit amount'} <ArrowUpRight size={16} />
+      </a>
+    </div>
+  )
+}
+
+function QuizExample() {
+  const de = useLang().lang === 'de'
+  const [picked, setPicked] = useState(null)
+  const correct = picked === 18
+  return (
+    <div className="phone-example quiz-example">
+      <small>{de ? 'Beispielfrage' : 'Sample question'}</small>
+      <Trophy aria-hidden="true" />
+      <h3>
+        {de
+          ? 'Ihr teilt 72 € zu viert. Was zahlst du?'
+          : 'Four of you split €72. What’s your share?'}
+      </h3>
+      {[16, 18, 24].map((n) => (
+        <button
+          key={n}
+          aria-pressed={picked === n}
+          onClick={() => setPicked(n)}
+          data-correct={picked === n && correct}
+        >
+          {de ? n + ' €' : '€' + n}
+          {picked === n && (correct ? <Check size={18} /> : <X size={18} />)}
+        </button>
+      ))}
+      <p aria-live="polite">
+        {picked !== null &&
+          (correct
+            ? de
+              ? 'Richtig! 72 ÷ 4 = 18.'
+              : 'Correct! 72 ÷ 4 = 18.'
+            : de
+              ? 'Versuch’s noch mal.'
+              : 'Try again.')}
+      </p>
+    </div>
+  )
+}
+
+function Preview({ split }) {
   const { lang, t } = useLang()
   const de = lang === 'de'
   const [selected, setSelected] = useState(0)
   const views = [
     {
-      icon: <LayoutDashboard size={22} />,
+      icon: <LayoutDashboard />,
       title: 'Dashboard',
       desc: de
         ? 'Was bekommst du zurück? Was ist noch offen? Sieh alle Beträge pro Person und Gruppe auf einen Blick.'
         : 'See what you owe and what you’re owed, broken down by friend and group.',
+      image: '/app-1.webp',
     },
     {
-      icon: <ChartPie size={22} />,
+      icon: <ChartPie />,
       title: de ? 'Statistiken' : 'Statistics',
       desc: de
         ? 'Vergleiche deine Ausgaben mit dem Vormonat und sieh, mit wem du am meisten teilst.'
         : 'Compare spending with last month and see who you share the most expenses with.',
+      image: '/app-2.webp',
+    },
+    {
+      icon: <UsersRound />,
+      title: t.features.friends.title,
+      desc: de
+        ? 'Lade Freunde ein und teile die Kosten. Ändere oben den Preis der Bootstour und sieh hier, wie viel du zurückbekommst.'
+        : 'Invite friends to a group. See how much you get back for the boat trip using the numbers from the calculator.',
+      example: <GroupExample split={split} />,
+    },
+    {
+      icon: <Trophy />,
+      title: t.features.quiz.title,
+      pro: true,
+      desc: de
+        ? 'Spiel gegen deine Freunde und reduziere deine Schulden mit richtigen Antworten. Probier die Frage im Handy aus.'
+        : 'Challenge friends to a quiz to reduce what you owe. Try the sample question on the phone.',
+      example: <QuizExample />,
     },
   ]
+  const current = views[selected]
   return (
     <section id="features" className="product">
-      <div className="device">
-        <img
-          key={selected}
-          loading="lazy"
-          src={'/app-' + (selected + 1) + '.webp'}
-          alt={'Equa · ' + views[selected].title}
-          width="720"
-          height="1561"
-        />
-      </div>
       <div className="details">
         <p className="label">{de ? 'Die App' : 'The app'}</p>
         <h2>
           {de ? 'Alles im ' : 'All in '}
           <em>{de ? 'Blick.' : 'one place.'}</em>
         </h2>
-        {views.map(({ icon, title, desc }, i) => (
-          <div key={i} className="choice">
-            <button onClick={() => setSelected(i)} aria-pressed={i === selected}>
-              {icon} {title} {i === selected ? <Check /> : <ArrowRight />}
-            </button>
-            {i === selected && <p>{desc}</p>}
+        <div
+          className="feature-list"
+          role="group"
+          aria-label={de ? 'App-Ansicht wählen' : 'Choose app view'}
+        >
+          {views.map(({ icon, title, desc, pro }, i) => (
+            <div className="choice" key={i}>
+              <button
+                type="button"
+                aria-controls="app-screen"
+                aria-pressed={selected === i}
+                onClick={() => setSelected(i)}
+              >
+                {icon}
+                <span>{title}</span>
+                {pro && <small>Pro</small>}
+                <ChevronDown aria-hidden="true" />
+              </button>
+              {selected === i && <p>{desc}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="coast">
+        <div className="device" id="app-screen" aria-label={current.title} role="group">
+          <div className="screen" key={selected}>
+            {current.image ? (
+              <img
+                loading="lazy"
+                src={current.image}
+                alt={'Equa · ' + current.title}
+                width="720"
+                height="1561"
+              />
+            ) : (
+              current.example
+            )}
           </div>
-        ))}
-        <details>
-          <summary>
-            {t.features.friends.title}
-            <ChevronDown />
-          </summary>
-          <p>{t.features.friends.desc}</p>
-        </details>
-        <details>
-          <summary>
-            {t.features.quiz.title} · Pro
-            <ChevronDown />
-          </summary>
-          <p>{t.features.quiz.desc}</p>
-        </details>
+        </div>
       </div>
     </section>
   )
@@ -327,6 +446,7 @@ function Stories() {
 }
 
 export default function App() {
+  const split = useSplit()
   const { lang, t } = useLang()
   const de = lang === 'de'
   return (
@@ -334,8 +454,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <SplitDemo />
-        <Preview />
+        <SplitDemo split={split} />
+        <Preview split={split} />
         <Stories />
         <section id="waitlist" className="signup">
           <div>
