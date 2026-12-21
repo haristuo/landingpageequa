@@ -257,13 +257,6 @@ footer > a:last-child {
   align-items: center;
   gap: 9px;
 }
-.label:before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #18ba98;
-}
 h2 {
   font-size: clamp(48px, 5.25vw, 96px);
 }
@@ -363,9 +356,6 @@ button:disabled {
   border-radius: 14% / 6.7%;
   width: 100%;
   animation: enter 0.42s ease;
-}
-.details .label:before {
-  background: #865cf7;
 }
 .details h2 {
   margin-bottom: 42px;
