@@ -14,3 +14,8 @@ for (const id of ['', ...Object.keys(pages)]) {
     assert.ok(html.includes('href="/' + target + '/"'), target)
   if (html.includes('id="tool"')) assert.ok(html.includes('<strong>'), id)
 }
+const invitation = await readFile('dist/friend-qr/index.html', 'utf8')
+assert.ok(invitation.includes('noindex,nofollow'))
+assert.ok(invitation.includes('no-referrer'))
+assert.ok(!sitemap.includes('friend-qr'))
+assert.ok(!invitation.includes('equa://'))

@@ -53,3 +53,14 @@ await writeFile(
     urls.map((url) => '<url><loc>' + url + '</loc></url>').join('\n') +
     '\n</urlset>\n',
 )
+
+// A private invitation has no sitemap entry, public profile data or indexable URL.
+const invite = shell
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
+  .replace(/<title>.*?<\/title>/, '<title>Freundschaftsanfrage – Equa</title>')
+  .replace(/<meta (property="og:|name="twitter:).*?\/>/g, '')
+  .replace(/<meta name="description".*?\/>/, '<meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" />')
+  .replace('rel="canonical" href="https://useequa.com/"', 'rel="canonical" href="https://useequa.com/friend-qr/"')
+  .replace(slot, () => '<div id="root">' + renderPage('/friend-qr/') + '</div>')
+await mkdir('dist/friend-qr', { recursive: true })
+await writeFile('dist/friend-qr/index.html', invite)

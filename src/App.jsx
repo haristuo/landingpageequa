@@ -1,3 +1,4 @@
+import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
@@ -460,6 +461,7 @@ export default function App({
   const split = useSplit()
   const { lang, t } = useLang()
   const de = lang === 'de'
+  if (id === 'friend-qr') return <FriendInvite />
   return (
     <div id="top" className="page">
       <Header sub={sub} />

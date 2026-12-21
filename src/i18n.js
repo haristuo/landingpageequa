@@ -1,5 +1,15 @@
 export const translations = {
   de: {
+    invitation: {
+      title: 'Freundschaftsanfrage – Equa',
+      label: 'Deine Einladung',
+      heading: 'Mit Freunden',
+      emphasis: 'teilen.',
+      hint: 'Öffne das Profil in Equa. Dort entscheidest du, ob du eine Freundschaftsanfrage senden möchtest.',
+      invalid: 'Der Link ist unvollständig. Scanne den QR-Code im Profil noch einmal mit deiner Handykamera.',
+      open: 'In Equa öffnen',
+      waitlist: 'Noch kein Equa? Zur Warteliste',
+    },
     nav: {
       features: 'Features',
       howItWorks: "So funktioniert's",
@@ -96,6 +106,16 @@ export const translations = {
   },
 
   en: {
+    invitation: {
+      title: 'Friend request – Equa',
+      label: 'Your invitation',
+      heading: 'Split with',
+      emphasis: 'friends.',
+      hint: 'Open the profile in Equa and decide whether to send a friend request.',
+      invalid: 'This link is incomplete. Use your phone camera to scan the profile QR code again.',
+      open: 'Open in Equa',
+      waitlist: 'New to Equa? Join the waitlist',
+    },
     nav: {
       features: 'Features',
       howItWorks: 'How it works',

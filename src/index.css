@@ -1579,3 +1579,38 @@ footer .brand img {
     grid-row: 4;
   }
 }
+
+.invitation {
+  width: min(100% - 32px, 640px);
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 32px;
+}
+.invitation main {
+  padding: clamp(24px, 6vw, 56px);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 30px;
+}
+.invitation .label { color: var(--mint); }
+.invitation h1 { font-size: clamp(38px, 9.5vw, 76px); }
+.invitation h1 em { display: block; }
+.invitation main p:not(.label) {
+  margin: 24px 0;
+  max-width: 24em;
+  font-size: clamp(16px, 3vw, 20px);
+  line-height: 1.5;
+}
+.invitation .pill { width: 100%; }
+.invite-waitlist {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  margin-top: 12px;
+  font-weight: 600;
+}
