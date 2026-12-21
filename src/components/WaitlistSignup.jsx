@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
 import { supabase } from '../lib/supabase'
@@ -67,7 +68,7 @@ export function WaitlistSignup() {
           JSON.stringify({
             joined: true,
             joinedAt: new Date().toISOString(),
-          })
+          }),
         )
       } catch {
         // ignore storage errors (private mode etc.)
@@ -89,27 +90,24 @@ export function WaitlistSignup() {
         transition={{ duration: 0.4 }}
         className="w-full max-w-[420px] mx-auto text-center"
       >
-        <p className="text-2xl font-heading font-bold text-[#1e2324]">
-          {t.waitlist.success}
-        </p>
-        <p className="mt-2 text-[#3d4446]">
-          {t.waitlist.successSub}
-        </p>
+        <p className="text-2xl font-heading font-bold text-[#1e2324]">{t.waitlist.success}</p>
+        <p className="mt-2 text-[#3d4446]">{t.waitlist.successSub}</p>
       </Motion.div>
     )
   }
 
   if (!supabase) {
     return (
-      <div className="w-full max-w-[420px] text-center">
-        <a
-          href={mailto}
-          className="inline-flex items-center justify-center rounded-2xl bg-[#047857] hover:bg-[#065f46] px-6 py-4 font-semibold text-white shadow-lg transition-colors"
-        >
-          {t.waitlist.emailCta}
+      <div className="w-full max-w-[420px]">
+        <a href={mailto} className="pill mint">
+          {t.waitlist.emailCta} <ArrowUpRight size={20} />
         </a>
         <p className="mt-4 text-sm text-[#3d4446]">
-          {t.waitlist.emailHint} <a className="underline" href={mailto}>{address}</a>.
+          {t.waitlist.emailHint}{' '}
+          <a className="underline" href={mailto}>
+            {address}
+          </a>
+          .
         </p>
       </div>
     )
@@ -180,14 +178,15 @@ export function WaitlistSignup() {
             exit={{ opacity: 0, height: 0 }}
             className="mt-3 text-sm text-red-600"
           >
-            {t.waitlist.error} <a className="underline" href={mailto}>{t.waitlist.emailCta}</a>
+            {t.waitlist.error}{' '}
+            <a className="underline" href={mailto}>
+              {t.waitlist.emailCta}
+            </a>
           </Motion.p>
         )}
       </AnimatePresence>
 
-      <p className="mt-4 text-sm text-[#6b7280]">
-        {t.waitlist.join}
-      </p>
+      <p className="mt-4 text-sm text-[#6b7280]">{t.waitlist.join}</p>
     </Motion.form>
   )
 }

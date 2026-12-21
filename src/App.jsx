@@ -1,137 +1,362 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
-import { motion as Motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Globe2,
+  Menu,
+  X,
+  Sailboat,
+  ChartPie,
+  LayoutDashboard,
+  Plus,
+  Minus,
+  Check,
+  ChevronDown,
+} from 'lucide-react'
 import { useLang } from './LanguageContext'
+import { WaitlistSignup } from './components/WaitlistSignup'
 
-import { Hero } from './sections/Hero'
-import { AppPreview } from './sections/AppPreview'
-
-const Features = lazy(() => import('./sections/Features').then(m => ({ default: m.Features })))
-const HowItWorks = lazy(() => import('./sections/HowItWorks').then(m => ({ default: m.HowItWorks })))
-const Testimonials = lazy(() => import('./sections/Testimonials').then(m => ({ default: m.Testimonials })))
-const CTA = lazy(() => import('./sections/CTA').then(m => ({ default: m.CTA })))
-const Footer = lazy(() => import('./sections/Footer').then(m => ({ default: m.Footer })))
-
-function App() {
-  const { t, lang, toggleLang } = useLang()
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const NAV_LINKS = [
-    { href: '#features', label: t.nav.features },
-    { href: '#how-it-works', label: t.nav.howItWorks },
-    { href: '#testimonials', label: t.nav.testimonials },
-    { href: '#hero', label: t.nav.waitlist },
-  ]
-
-  useEffect(() => {
-    document.documentElement.classList.remove('dark')
-    localStorage.removeItem('equa-theme')
-    document.documentElement.lang = lang
-  }, [lang])
-
+function Brand() {
   return (
-    <div className="min-h-screen bg-[#f5f3ef] text-[#1e2324] font-body transition-colors duration-300">
-      <header className="absolute top-0 left-0 right-0 z-40 py-4 px-6">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2 w-fit">
-            <img src="/equa-app-icon.png" alt="Equa" className="h-8 w-8 rounded-lg" />
-            <span className="font-heading text-xl font-bold text-[#1e2324] tracking-tight">
-              equa
-            </span>
-          </a>
-
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {NAV_LINKS.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-[#3d4446] hover:text-[#10b981] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            {/* Language toggle */}
-            <button
-              onClick={toggleLang}
-              className="ml-2 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-[#e5e2dc] hover:border-[#10b981] text-[#3d4446] hover:text-[#10b981] transition-all"
-            >
-              {lang === 'de' ? 'EN' : 'DE'}
-            </button>
-          </nav>
-
-          {/* Hamburger button (mobile only) */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <button
-              onClick={toggleLang}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-[#e5e2dc] hover:border-[#10b981] text-[#3d4446] hover:text-[#10b981] transition-all"
-            >
-              {lang === 'de' ? 'EN' : 'DE'}
-            </button>
-            <button
-              className="relative w-8 h-8 flex flex-col items-center justify-center gap-[5px]"
-              onClick={() => setMenuOpen(prev => !prev)}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-            >
-              <Motion.span
-                className="block w-5 h-[2px] bg-[#1e2324] rounded-full origin-center"
-                animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-              />
-              <Motion.span
-                className="block w-5 h-[2px] bg-[#1e2324] rounded-full"
-                animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-                transition={{ duration: 0.15 }}
-              />
-              <Motion.span
-                className="block w-5 h-[2px] bg-[#1e2324] rounded-full origin-center"
-                animate={menuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.25 }}
-              />
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile menu overlay */}
-        <AnimatePresence>
-          {menuOpen && (
-            <Motion.nav
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="lg:hidden overflow-hidden mt-4 rounded-xl border border-[#e5e5e5] bg-[#f5f3ef]/95 backdrop-blur-md"
-            >
-              <div className="flex flex-col py-3">
-                {NAV_LINKS.map(link => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="px-5 py-3 text-sm font-medium text-[#3d4446] hover:text-[#10b981] hover:bg-[#10b981]/5 transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </Motion.nav>
-          )}
-        </AnimatePresence>
-      </header>
-
-      <main>
-        <Hero />
-        <AppPreview />
-        <Suspense fallback={null}>
-          <Features />
-          <HowItWorks />
-          <Testimonials />
-          <CTA />
-          <Footer />
-        </Suspense>
-      </main>
-    </div>
+    <a className="brand" href="#top">
+      <img src="/equa-wordmark.png" alt="Equa" />
+    </a>
   )
 }
 
-export default App
+function Header() {
+  const { t, lang, toggleLang } = useLang()
+  const de = lang === 'de'
+  const [open, setOpen] = useState(false)
+  const trigger = useRef(null)
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+  const close = () => setOpen(false)
+  return (
+    <header
+      className="bar"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          close()
+          trigger.current.focus()
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close()
+      }}
+    >
+      <Brand />
+      <nav
+        id="navigation"
+        className={open ? 'open' : ''}
+        aria-label={de ? 'Hauptmenü' : 'Main navigation'}
+      >
+        <a onClick={close} href="#how-it-works">
+          {t.nav.howItWorks}
+        </a>
+        <a onClick={close} href="#features">
+          {de ? 'Die App' : 'The app'}
+        </a>
+        <a onClick={close} href="#testimonials">
+          {t.nav.testimonials}
+        </a>
+      </nav>
+      <div className="tools">
+        <button
+          className="lang"
+          onClick={toggleLang}
+          aria-label={de ? 'Switch to English' : 'Auf Deutsch wechseln'}
+        >
+          <Globe2 size={17} />
+          {de ? 'EN' : 'DE'}
+        </button>
+        <a className="pill dark" onClick={close} href="#waitlist">
+          {t.nav.waitlist}
+          <ArrowUpRight size={18} />
+        </a>
+        <button
+          ref={trigger}
+          className="hamburger"
+          aria-controls="navigation"
+          aria-expanded={open}
+          aria-label={de ? 'Menü' : 'Menu'}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  const de = useLang().lang === 'de'
+  return (
+    <section className="cover">
+      <picture>
+        <source media="(max-width: 760px)" srcSet="/adria-mobile.webp" />
+        <img src="/adria.webp" fetchPriority="high" alt="" />
+      </picture>
+      <div className="intro">
+        <h1>
+          Split. Pay.
+          <br />
+          <em>Done.</em>
+        </h1>
+        <p>
+          {de
+            ? 'Gemeinsame Ausgaben einfach teilen. Im Urlaub, in der WG und mit Freunden.'
+            : 'Split shared expenses with friends, on holiday and at home.'}
+        </p>
+        <a className="pill mint" href="#waitlist">
+          {de ? 'Auf die Warteliste' : 'Join the waitlist'} <ArrowUpRight size={21} />
+        </a>
+      </div>
+      <a className="ticket" href="#how-it-works">
+        <span className="boat">
+          <Sailboat size={24} />
+        </span>
+        <span>
+          <b>{de ? 'Bootstour' : 'Boat trip'}</b>
+          <small>{de ? '4 Personen' : '4 people'}</small>
+        </span>
+        <span>
+          <b>{de ? '120,00 €' : '€120.00'}</b>
+          <small>{de ? '30 € pro Person' : '€30 each'}</small>
+        </span>
+        <ArrowDown size={18} />
+      </a>
+    </section>
+  )
+}
+
+function SplitDemo() {
+  const de = useLang().lang === 'de'
+  const [amount, setAmount] = useState('120')
+  const [people, setPeople] = useState(4)
+  const valid = /^\d{1,6}([.,]\d{0,2})?$/.test(amount)
+  const cents = valid ? Math.round(Number(amount.replace(',', '.')) * 100) : 0
+  const share = Math.floor(cents / people)
+  const extra = cents % people
+  const euros = (n) =>
+    new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(
+      n / 100,
+    )
+  return (
+    <section id="how-it-works" className="split content">
+      <div>
+        <p className="label">{de ? 'So funktioniert’s' : 'How it works'}</p>
+        <h2>
+          {de ? 'Du zahlst vor.' : 'You cover it.'}
+          <br />
+          Equa <em>{de ? 'teilt auf.' : 'splits it.'}</em>
+        </h2>
+        <p className="body">
+          {de
+            ? 'Du hast die Bootstour für alle gebucht? Trag den Betrag ein und wähle, wer dabei war. Equa zeigt dir, wer dir wie viel schuldet.'
+            : 'Booked the boat trip for everyone? Enter the total and pick who came along. Equa shows exactly who owes you what.'}
+        </p>
+      </div>
+      <div className="demo">
+        <div className="demo-title">
+          <Sailboat /> {de ? 'Bootstour' : 'Boat trip'}
+        </div>
+        <label>
+          {de ? 'Gesamtbetrag' : 'Total'}
+          <span className="sum">
+            <input
+              value={amount}
+              aria-invalid={!cents}
+              onChange={(e) => setAmount(e.target.value)}
+              onFocus={(e) => e.target.select()}
+              inputMode="decimal"
+              maxLength="9"
+            />{' '}
+            €
+          </span>
+        </label>
+        <div className="row">
+          {de ? 'Personen' : 'People'}
+          <div className="stepper">
+            <button
+              disabled={people <= 2}
+              aria-label={de ? 'Eine Person weniger' : 'Remove a person'}
+              onClick={() => setPeople(people - 1)}
+            >
+              <Minus size={17} />
+            </button>
+            {people}
+            <button
+              disabled={people >= 99}
+              aria-label={de ? 'Eine Person mehr' : 'Add a person'}
+              onClick={() => setPeople(people + 1)}
+            >
+              <Plus size={17} />
+            </button>
+          </div>
+        </div>
+        <div className="result" aria-live="polite">
+          {cents > 0 ? (
+            <>
+              <span>{de ? 'Pro Person' : 'Per person'}</span>
+              <strong>
+                {extra
+                  ? extra +
+                    ' × ' +
+                    euros(share + 1) +
+                    ' · ' +
+                    (people - extra) +
+                    ' × ' +
+                    euros(share)
+                  : euros(share)}
+              </strong>
+            </>
+          ) : de ? (
+            'Gib einen Betrag von 0,01 bis 999.999,99 € ein.'
+          ) : (
+            'Enter a total between €0.01 and €999,999.99.'
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Preview() {
+  const { lang, t } = useLang()
+  const de = lang === 'de'
+  const [selected, setSelected] = useState(0)
+  const views = [
+    {
+      icon: <LayoutDashboard size={22} />,
+      title: 'Dashboard',
+      desc: de
+        ? 'Was bekommst du zurück? Was ist noch offen? Sieh alle Beträge pro Person und Gruppe auf einen Blick.'
+        : 'See what you owe and what you’re owed, broken down by friend and group.',
+    },
+    {
+      icon: <ChartPie size={22} />,
+      title: de ? 'Statistiken' : 'Statistics',
+      desc: de
+        ? 'Vergleiche deine Ausgaben mit dem Vormonat und sieh, mit wem du am meisten teilst.'
+        : 'Compare spending with last month and see who you share the most expenses with.',
+    },
+  ]
+  return (
+    <section id="features" className="product">
+      <div className="device">
+        <img
+          key={selected}
+          loading="lazy"
+          src={'/app-' + (selected + 1) + '.webp'}
+          alt={'Equa · ' + views[selected].title}
+          width="720"
+          height="1561"
+        />
+      </div>
+      <div className="details">
+        <p className="label">{de ? 'Die App' : 'The app'}</p>
+        <h2>
+          {de ? 'Alles im ' : 'All in '}
+          <em>{de ? 'Blick.' : 'one place.'}</em>
+        </h2>
+        {views.map(({ icon, title, desc }, i) => (
+          <div key={i} className="choice">
+            <button onClick={() => setSelected(i)} aria-pressed={i === selected}>
+              {icon} {title} {i === selected ? <Check /> : <ArrowRight />}
+            </button>
+            {i === selected && <p>{desc}</p>}
+          </div>
+        ))}
+        <details>
+          <summary>
+            {t.features.friends.title}
+            <ChevronDown />
+          </summary>
+          <p>{t.features.friends.desc}</p>
+        </details>
+        <details>
+          <summary>
+            {t.features.quiz.title} · Pro
+            <ChevronDown />
+          </summary>
+          <p>{t.features.quiz.desc}</p>
+        </details>
+      </div>
+    </section>
+  )
+}
+
+function Stories() {
+  const { t, lang } = useLang()
+  const de = lang === 'de'
+  const list = t.testimonials.items
+  const [i, setIndex] = useState(0)
+  return (
+    <section id="testimonials" className="stories content">
+      <h2 className="label">{t.testimonials.heading}</h2>
+      <figure key={i} aria-live="polite">
+        <blockquote>
+          {de ? '„' : '“'}
+          {list[i].quote}
+          {de ? '“' : '”'}
+        </blockquote>
+        <figcaption>{list[i].name}</figcaption>
+      </figure>
+      <div className="controls">
+        <button
+          aria-label={de ? 'Vorherige Bewertung' : 'Previous review'}
+          onClick={() => setIndex((i + list.length - 1) % list.length)}
+        >
+          <ArrowLeft size={20} />
+        </button>
+        {i + 1} / {list.length}
+        <button
+          aria-label={de ? 'Nächste Bewertung' : 'Next review'}
+          onClick={() => setIndex((i + 1) % list.length)}
+        >
+          <ArrowRight size={20} />
+        </button>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  const { lang, t } = useLang()
+  const de = lang === 'de'
+  return (
+    <div id="top" className="page">
+      <Header />
+      <main>
+        <Hero />
+        <SplitDemo />
+        <Preview />
+        <Stories />
+        <section id="waitlist" className="signup">
+          <div>
+            <p className="label">{de ? 'Bald für iOS' : 'Coming to iOS'}</p>
+            <h2>
+              {de ? 'Sei von Anfang ' : 'Be there from '}
+              <em>{de ? 'an dabei.' : 'day one.'}</em>
+            </h2>
+            <WaitlistSignup />
+          </div>
+          <img loading="lazy" width="1024" height="1024" src="/equa-3d.webp" alt="" />
+        </section>
+      </main>
+      <footer>
+        <Brand />
+        <span>{t.footer.copyright}</span>
+        <a href="mailto:info@useequa.com">info@useequa.com</a>
+        <a href="#top" aria-label={de ? 'Nach oben' : 'Back to top'}>
+          <ArrowUp size={21} />
+        </a>
+      </footer>
+    </div>
+  )
+}
