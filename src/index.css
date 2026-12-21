@@ -71,6 +71,7 @@ summary,
 }
 .brand img {
   width: clamp(100px, 7.7vw, 133px);
+  filter: brightness(0);
 }
 .bar nav {
   gap: clamp(24px, 3vw, 58px);
@@ -456,6 +457,7 @@ footer > a:last-child {
   color: var(--mint);
 }
 .signup img {
+  filter: grayscale(1);
   mask-image: radial-gradient(ellipse closest-side, #000 76%, transparent 100%);
   mix-blend-mode: screen;
   width: 100%;
