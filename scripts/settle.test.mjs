@@ -40,3 +40,57 @@ test('all cents accounted for after settlement', () => {
     )
   }
 })
+
+import { dinnerItems } from '../src/restaurantBill.js'
+import { guides } from '../src/guides.js'
+import { topics, pages } from '../src/pages.js'
+
+test('shared dinner, individual dishes and proportional tip', () => {
+  const dishes = dinnerItems()
+  const original = settle(6, dishes, '10')
+  assert.equal(original.total, 21648)
+  assert.equal(original.bonus, 1968)
+  assert.deepEqual(original.costs, [3375, 2535, 4145, 4144, 4144, 3305])
+  dishes[3].members = [0, 1, 2, 3, 4]
+  const wine = settle(6, dishes, '10')
+  assert.equal(wine.total, original.total)
+  assert.ok(wine.costs[1] > original.costs[1])
+  assert.equal(wine.costs[5], original.costs[5])
+  assert.equal(settle(6, dishes).total, 19680)
+  dishes[1].amount = '0'
+  assert.equal(settle(6, dishes), null)
+})
+test('guides match their worked examples and only reference existing pages', () => {
+  const examples = {
+    'spritkosten-teilen': [38, 38, 20],
+    'ferienhaus-kosten': [165, 165, 75],
+    'festival-kosten': [38, 47, 38, 47],
+    'skiurlaub-kosten': [180, 180, 151, 90],
+    'camping-kosten': [25, 25, 33],
+    'taxi-teilen': [6, 12, 21],
+    'geschenk-aufteilen': [22, 22, 22, 22],
+    geburtstag: [0, 43, 43, 32],
+    grillabend: [12, 16, 12, 16],
+    'einkauf-teilen': [17, 20, 17],
+    umzugskosten: [56, 72],
+    'sportplatz-kosten': [16, 16, 16, 8, 12],
+    brunch: [26, 21.5, 21.5],
+    lieferdienst: [13, 11, 17],
+    'nebenkosten-wg': [120, 30, 90],
+  }
+  for (const [id, { people, items, related }] of Object.entries(guides)) {
+    assert.deepEqual(
+      settle(people.length, items).costs,
+      examples[id].map((x) => x * 100),
+      id,
+    )
+    assert.ok(
+      related.every((k) => Object.hasOwn(pages, k)),
+      id,
+    )
+    assert.ok(
+      topics.some(([, links]) => links.includes(id)),
+      id,
+    )
+  }
+})

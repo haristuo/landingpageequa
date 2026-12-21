@@ -2,14 +2,32 @@ import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { pages } from '../src/pages.js'
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+const titles = new Set(),
+  descriptions = new Set()
 for (const id of ['', ...Object.keys(pages)]) {
   const path = id ? '/' + id + '/' : '/'
   const url = 'https://useequa.com' + path
   const html = await readFile('dist' + path + 'index.html', 'utf8')
-  assert.ok(html.includes('rel="icon" type="image/png" sizes="192x192" href="/equa-favicon.png"'), url)
+  assert.ok(
+    html.includes('rel="icon" type="image/png" sizes="192x192" href="/equa-favicon.png"'),
+    url,
+  )
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), url)
   assert.ok(html.includes('property="og:url" content="' + url + '"'), url)
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), url)
+  const title = html.match(/<title>(.+?)<\/title>/)?.[1]
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
+  assert.ok(title && !titles.has(title), id + ' title')
+  assert.ok(description && !descriptions.has(description), id + ' description')
+  titles.add(title)
+  descriptions.add(description)
+  assert.ok(html.includes('href="https://www.instagram.com/use.equa/"'), id)
+  if (!id) {
+    const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
+    assert.ok(scene.includes('/dinner.webp'))
+    assert.doesNotMatch(scene, /<input|<button|€|Bootstour/)
+    assert.ok(html.includes('Symbolfoto'))
+  }
   assert.equal(html.match(/<h1>/g)?.length, 1)
   for (const target of Object.keys(pages))
     assert.ok(html.includes('href="/' + target + '/"'), target)

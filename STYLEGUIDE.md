@@ -1,6 +1,6 @@
 # Equa · Styleguide für die Website
 
-Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Ein konkretes Beispiel macht den Nutzen sichtbar.
+Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Konkrete Rechenbeispiele und Eingabefelder gehören auf die Rechnerseiten.
 
 ## Was bleibt
 
@@ -27,7 +27,7 @@ Mint ist ein Akzent für Aktionen oder Ergebnisse. Fließtext bleibt kontrastrei
 
 DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Italic nur für den wichtigen Teil einer großen Überschrift. Kurze Abschnittsbezeichnungen stehen in Versalien mit 0,11 em Laufweite und ohne Punkt davor. Fließtext braucht etwa 1,5 Zeilenhöhe.
 
-Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
+Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Bei Bewertungen illustrieren als Symbolfoto gekennzeichnete Motive die Situation. Sie zeigen keine identifizierten Bewertenden. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
 
 ## Verhalten und Sprache
 

@@ -1,5 +1,15 @@
+import { guides } from './guides.js'
 // Route, navigation label, heading, introduction. German first, then English.
 export const pages = {
+  'equa-split': [
+    ['Equa Split', 'Equa Split'],
+    ['Was teilt |ihr heute?', 'What are you |splitting?'],
+    [
+      'Mit Equa Split findest du den passenden Rechner für euren Tisch, eure Reise oder eure WG. Kostenlos auf useequa.com, ohne Anmeldung.',
+      'Find an Equa Split calculator for your table, trip or home. Free on useequa.com, no account needed.',
+    ],
+  ],
+  ...Object.fromEntries(Object.entries(guides).map(([id, guide]) => [id, guide.page])),
   rechner: [
     ['Kostenlose Rechner', 'Free calculators'],
     ['Wer zahlt |wem?', 'Who owes |whom?'],
@@ -108,7 +118,7 @@ export const pages = {
 export const sections = [
   [
     ['Rechner', 'Calculators'],
-    ['rechner', 'restaurant', 'miete'],
+    ['equa-split', 'rechner', 'restaurant', 'miete'],
   ],
   [
     ['Gemeinsam', 'Together'],
@@ -125,5 +135,37 @@ export const sections = [
   [
     ['Rechtliches', 'Legal'],
     ['datenschutz', 'impressum'],
+  ],
+]
+
+export const topics = [
+  [
+    ['Unterwegs', 'Out and about'],
+    [
+      'reisen',
+      'spritkosten-teilen',
+      'taxi-teilen',
+      'ferienhaus-kosten',
+      'skiurlaub-kosten',
+      'camping-kosten',
+      'festival-kosten',
+    ],
+  ],
+  [
+    ['Essen & Feiern', 'Food & parties'],
+    ['restaurant', 'brunch', 'lieferdienst', 'grillabend', 'geburtstag', 'geschenk-aufteilen'],
+  ],
+  [
+    ['Im Alltag', 'Everyday life'],
+    [
+      'wg',
+      'paare',
+      'miete',
+      'nebenkosten-wg',
+      'umzugskosten',
+      'einkauf-teilen',
+      'sportplatz-kosten',
+      'rechner',
+    ],
   ],
 ]

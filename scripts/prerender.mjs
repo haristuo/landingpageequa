@@ -33,7 +33,14 @@ const urls = ['https://useequa.com/']
 for (const [id, [labels, , description]] of Object.entries(pages)) {
   const path = '/' + id + '/',
     url = new URL(path, urls[0]).href,
-    title = labels[0] + ' – Equa'
+    title =
+      id === 'equa-split'
+        ? 'Equa Split – Kostenlose Rechner für Gruppen | UseEqua'
+        : id === 'restaurant'
+          ? 'Restaurantrechnung teilen mit Trinkgeld – Equa'
+          : labels[0].includes('Equa')
+            ? labels[0]
+            : labels[0].replaceAll('&', '&amp;') + ' – Equa'
   const content = renderPage(path)
   if (!content.includes('<h1>')) throw Error(id)
   const html = shell
@@ -59,8 +66,14 @@ const invite = shell
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
   .replace(/<title>.*?<\/title>/, '<title>Freundschaftsanfrage – Equa</title>')
   .replace(/<meta (property="og:|name="twitter:).*?\/>/g, '')
-  .replace(/<meta name="description".*?\/>/, '<meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" />')
-  .replace('rel="canonical" href="https://useequa.com/"', 'rel="canonical" href="https://useequa.com/friend-qr/"')
+  .replace(
+    /<meta name="description".*?\/>/,
+    '<meta name="robots" content="noindex,nofollow" /><meta name="referrer" content="no-referrer" />',
+  )
+  .replace(
+    'rel="canonical" href="https://useequa.com/"',
+    'rel="canonical" href="https://useequa.com/friend-qr/"',
+  )
   .replace(slot, () => '<div id="root">' + renderPage('/friend-qr/') + '</div>')
 await mkdir('dist/friend-qr', { recursive: true })
 await writeFile('dist/friend-qr/index.html', invite)

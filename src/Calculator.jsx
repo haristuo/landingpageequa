@@ -1,9 +1,15 @@
+import { guides } from './guides'
+import { dinnerItems, friends } from './restaurantBill'
 import { useState } from 'react'
 import { ArrowRight, Plus, X, Copy, Share2 } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { allocate, cents, settle } from './settle'
 
-function sample(kind, empty = false) {
+function sample(kind, empty = false, de = true) {
+  if (!empty && kind === 'restaurant')
+    return { people: [de ? 'Du' : 'You', ...friends], items: dinnerItems(), tip: '10' }
+  if (!empty && guides[kind])
+    return { people: guides[kind].people, items: guides[kind].items, tip: '0' }
   const people = empty ? ['', ''] : kind === 'paare' ? ['Lou', 'Alex'] : ['Liv', 'Ben', 'Ada']
   const all = people.map((_, i) => i)
   const rows = empty
@@ -18,11 +24,6 @@ function sample(kind, empty = false) {
           [['Waschmittel', 'Detergent'], '12', 2],
           [['Kaffee', 'Coffee'], '18', 0, [0, 2]],
         ],
-        restaurant: [
-          [['Pizza', 'Pizza'], '16', 0, [0]],
-          [['Pasta', 'Pasta'], '32', 0, [1, 2]],
-          [['Wasser', 'Water'], '9', 0],
-        ],
       }[kind] || [
         [['Bootstour', 'Boat trip'], '120', 0],
         [['Abendessen', 'Dinner'], '60', 1],
@@ -31,7 +32,7 @@ function sample(kind, empty = false) {
   return {
     people,
     items: rows.map(([title, amount, payer, members = all]) => ({ title, amount, payer, members })),
-    tip: kind === 'restaurant' && !empty ? '10' : '0',
+    tip: '0',
     rooms: empty ? ['', ''] : ['14', '18', '22'],
     rent: empty ? '' : '1480',
     utilities: empty ? '' : '210',
@@ -83,8 +84,8 @@ export function Calculator({ kind }) {
     t = (a, b) => (de ? a : b)
   const rentMode = kind === 'miete',
     food = kind === 'restaurant'
-  const [state, set] = useState(() => sample(kind))
-  const { people, items, tip, rent, rooms, utilities, common } = state
+  const [state, set] = useState(() => sample(kind, false, de))
+  const { people, items, tip, rent, rooms = [], utilities, common } = state
   const patch = (changes) => set({ ...state, ...changes })
   const change = (i, data) =>
     patch({ items: items.map((item, k) => (k === i ? { ...item, ...data } : item)) })
@@ -325,7 +326,7 @@ export function Calculator({ kind }) {
             )}
           </>
         )}
-        <button className="reset" onClick={() => set(sample(kind))}>
+        <button className="reset" onClick={() => set(sample(kind, false, de))}>
           {t('Beispiel laden', 'Load example')}
         </button>
       </div>
