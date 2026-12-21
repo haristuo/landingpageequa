@@ -836,3 +836,47 @@ footer .brand img {
     transition: none !important;
   }
 }
+
+.join-form {
+  width: min(100%, 440px);
+}
+.join-field {
+  display: flex;
+  background: white;
+  align-items: center;
+  padding: 5px;
+  border-radius: 36px;
+}
+.join-field:focus-within {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+.join-field input {
+  width: 0;
+  flex: 1;
+  padding: 0 12px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+.join-field input::placeholder {
+  color: #576174;
+}
+.join-field .pill {
+  font-size: 15px;
+  padding: 14px 18px;
+  gap: 9px;
+}
+@media (max-width: 410px) {
+  .signup .join-field .pill {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+  .join-field svg {
+    display: none;
+  }
+  .join-field input {
+    padding: 0 8px;
+  }
+}

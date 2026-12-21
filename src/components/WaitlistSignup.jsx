@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
-import { supabase } from '../lib/supabase'
+import { waitlistConfigured, registerEmail } from '../lib/supabase'
 import { useLang } from '../LanguageContext'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -11,7 +11,6 @@ const STATES = {
   idle: 'idle',
   loading: 'loading',
   success: 'success',
-  duplicate: 'duplicate',
   invalid: 'invalid',
   error: 'error',
 }
@@ -34,7 +33,7 @@ export function WaitlistSignup() {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (!email.trim()) return
+    if (state === STATES.loading) return
 
     if (!EMAIL_REGEX.test(email.trim())) {
       setState(STATES.invalid)
@@ -44,21 +43,10 @@ export function WaitlistSignup() {
     setState(STATES.loading)
 
     try {
-      const { error } = await supabase.from('waitlist').insert({
-        email: email.trim().toLowerCase(),
-        source: 'landingpage',
-      })
+      const { error } = await registerEmail(email.trim().toLowerCase())
 
-      if (error) {
-        console.error('[Waitlist] Supabase error:', error)
-        if (error.code === '23505') {
-          setState(STATES.duplicate)
-        } else if (error.code === '42P01' || error.message?.includes('does not exist')) {
-          setState(STATES.error)
-          console.error('[Waitlist]', t.waitlist.tableError)
-        } else {
-          setState(STATES.error)
-        }
+      if (error && error.code !== '23505') {
+        setState(STATES.error)
         return
       }
 
@@ -76,8 +64,7 @@ export function WaitlistSignup() {
 
       setState(STATES.success)
       setEmail('')
-    } catch (err) {
-      console.error('[Waitlist] Error:', err)
+    } catch {
       setState(STATES.error)
     }
   }
@@ -88,15 +75,16 @@ export function WaitlistSignup() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[420px] mx-auto text-center"
+        role="status"
+        className="w-full max-w-[420px]"
       >
-        <p className="text-2xl font-heading font-bold text-[#1e2324]">{t.waitlist.success}</p>
+        <p className="text-2xl font-bold">{t.waitlist.success}</p>
         <p className="mt-2 text-[#3d4446]">{t.waitlist.successSub}</p>
       </Motion.div>
     )
   }
 
-  if (!supabase) {
+  if (!waitlistConfigured) {
     return (
       <div className="w-full max-w-[420px]">
         <a href={mailto} className="pill mint">
@@ -116,14 +104,20 @@ export function WaitlistSignup() {
   return (
     <Motion.form
       onSubmit={handleSubmit}
-      className="w-full max-w-[420px] mx-auto"
+      className="join-form"
+      noValidate
+      aria-busy={state === STATES.loading}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
     >
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="join-field">
         <input
           type="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+          aria-invalid={state === STATES.invalid}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value)
@@ -131,18 +125,21 @@ export function WaitlistSignup() {
           }}
           placeholder={t.waitlist.placeholder}
           disabled={state === STATES.loading}
-          className="flex-1 min-w-0 px-5 py-4 rounded-2xl border border-[#e5e2dc] bg-white text-[#1e2324] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 focus:border-[#10b981]/40 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
           aria-label={t.waitlist.aria}
         />
         <button
           type="submit"
           disabled={state === STATES.loading}
-          className="px-8 py-4 rounded-2xl font-semibold text-white bg-[#10b981] hover:bg-[#059669] shadow-[0_4px_16px_rgba(16,185,129,0.35)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.4)] transition-all min-h-[56px] flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
+          className="pill mint"
+          aria-label={t.waitlist.button}
         >
           {state === STATES.loading ? (
-            <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+            <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
           ) : (
-            t.waitlist.button
+            <>
+              {t.waitlist.button}
+              <ArrowUpRight size={18} />
+            </>
           )}
         </button>
       </div>
@@ -154,20 +151,10 @@ export function WaitlistSignup() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-3 text-sm text-red-600"
+            role="alert"
+            className="mt-3 text-sm"
           >
             {t.waitlist.invalidEmail}
-          </Motion.p>
-        )}
-        {state === STATES.duplicate && (
-          <Motion.p
-            key="duplicate"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-3 text-sm text-amber-600"
-          >
-            {t.waitlist.duplicate}
           </Motion.p>
         )}
         {state === STATES.error && (
@@ -176,7 +163,8 @@ export function WaitlistSignup() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-3 text-sm text-red-600"
+            role="alert"
+            className="mt-3 text-sm"
           >
             {t.waitlist.error}{' '}
             <a className="underline" href={mailto}>
@@ -186,7 +174,7 @@ export function WaitlistSignup() {
         )}
       </AnimatePresence>
 
-      <p className="mt-4 text-sm text-[#6b7280]">{t.waitlist.join}</p>
+      {state === STATES.idle && <p className="mt-3 text-sm">{t.waitlist.join}</p>}
     </Motion.form>
   )
 }
