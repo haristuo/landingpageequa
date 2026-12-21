@@ -6,6 +6,7 @@ for (const id of ['', ...Object.keys(pages)]) {
   const path = id ? '/' + id + '/' : '/'
   const url = 'https://useequa.com' + path
   const html = await readFile('dist' + path + 'index.html', 'utf8')
+  assert.ok(html.includes('rel="icon" type="image/png" sizes="192x192" href="/equa-favicon.png"'), url)
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), url)
   assert.ok(html.includes('property="og:url" content="' + url + '"'), url)
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), url)
@@ -19,3 +20,8 @@ assert.ok(invitation.includes('noindex,nofollow'))
 assert.ok(invitation.includes('no-referrer'))
 assert.ok(!sitemap.includes('friend-qr'))
 assert.ok(!invitation.includes('equa://'))
+
+const icon = await readFile('dist/equa-favicon.png')
+assert.equal(icon.readUInt32BE(16), 192)
+assert.equal(icon.readUInt32BE(20), 192)
+assert.ok((await readFile('dist/favicon.ico')).length > 100)
