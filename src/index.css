@@ -368,39 +368,62 @@ button:disabled {
   cursor: default;
 }
 .product {
+  margin-top: var(--frame);
   overflow-anchor: none;
   background: #e9f4f9;
   grid-template-columns: 1fr 1fr;
   gap: 0;
 }
 .coast {
+  position: relative;
   display: grid;
   place-items: center;
   grid-area: 1/1;
   align-self: stretch;
   background: #bde6fa url('/riviera.webp') center / cover no-repeat;
-  padding-block: 9%;
+  padding-block: 8% max(108px, 16%);
   overflow: hidden;
 }
 .device {
-  width: 39%;
-  border-radius: 16% / 7.6%;
-  padding: clamp(4px, 0.45vw, 8px);
-  background: #0b0d12;
-  border: 2px solid #767c86;
+  position: relative;
+  width: 44%;
+  aspect-ratio: 440/901;
+  transform: perspective(1450px) rotateY(-12deg) rotateZ(-6deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.23, 1);
+  isolation: isolate;
+}
+.device::before {
+  content: '';
+  position: absolute;
+  inset: 0.25% 1.5%;
+  border-radius: 19% / 9.2%;
+  background: #07090c;
   box-shadow:
-    0 26px 36px -11px #08253c70,
-    0 6px 6px #13243e26;
-  transform: rotate(-5deg);
-  transition: transform 0.42s ease;
+    1px 0 0 #ccc6c0,
+    3px 1px 0 #73716d,
+    4px 1px 0 #393a3b,
+    8px 14px 18px -8px #05295050,
+    14px 32px 38px -8px #05254352;
+}
+.bezel {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.coast[data-view='1'] .device {
+  transform: perspective(1450px) rotateY(-7deg) rotateZ(4deg);
 }
 .device:has(.phone-example) {
-  transform: rotate(0);
+  transform: none;
 }
 .screen {
-  border-radius: 14% / 6.7%;
+  position: absolute;
+  inset: 1.8% 4.4%;
+  border-radius: 15% / 7%;
   overflow: hidden;
-  aspect-ratio: 720/1561;
   background: #181f2f;
   container-type: inline-size;
 }
@@ -475,7 +498,7 @@ button:disabled {
   align-items: center;
   color: white;
   height: 100%;
-  padding: 14% 7% 8%;
+  padding: 17% 7% 8%;
   font-size: 5.7cqw;
   text-align: center;
   animation: enter 0.32s ease;
@@ -841,11 +864,11 @@ footer .brand img {
     margin-bottom: 16px;
   }
   .coast {
-    grid-area: auto;
-    padding-block: 8%;
+    grid-area: 1 / 1;
+    padding-block: 10% 96px;
   }
   .device {
-    width: clamp(198px, 49%, 285px);
+    width: clamp(198px, 62%, 285px);
   }
   .signup {
     padding: 42px 6% 81%;
@@ -1528,13 +1551,6 @@ footer .brand img {
   font-weight: 600;
 }
 
-.coast {
-  position: relative;
-  padding-bottom: max(106px, 15%);
-}
-.coast[data-view='1'] .device {
-  transform: rotate(5deg);
-}
 .tour.controls {
   position: absolute;
   bottom: 4%;
@@ -1549,8 +1565,8 @@ footer .brand img {
 .tour.controls button {
   border: none;
   background: var(--mint);
-  height: 40px;
-  width: 40px;
+  height: 44px;
+  width: 44px;
 }
 .tour.controls button:hover {
   background: #6ceabb;
@@ -1587,6 +1603,9 @@ footer .brand img {
 }
 .group-example li:nth-child(3n) span {
   background: #ffe5cb;
+}
+.stories.content {
+  padding-top: 0;
 }
 .stories {
   display: grid;
@@ -1632,9 +1651,7 @@ footer .brand img {
   background: #7ceec4;
 }
 @media (max-width: 760px) {
-  .product .coast {
-    padding-bottom: 96px;
-  }
+
   .stories.content {
     grid-template-columns: 1fr;
     gap: 28px;

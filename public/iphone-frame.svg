@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 901">
+  <title>Equa · iPhone-Vorschau</title>
+  <defs>
+    <linearGradient id="titanium" x1="0" x2="0.94" y1="0.4" y2="0">
+      <stop stop-color="#6b6865"/><stop offset=".04" stop-color="#fffaf4"/>
+      <stop offset=".17" stop-color="#b5b2ae"/><stop offset=".34" stop-color="#676664"/>
+      <stop offset=".42" stop-color="#e7e4df"/><stop offset=".56" stop-color="#a7a5a2"/>
+      <stop offset=".85" stop-color="#e7e6e1"/><stop offset="1" stop-color="#95938d"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#6e6964"/><stop offset=".008" stop-color="#c5c6c6"/>
+      <stop offset=".024" stop-color="#fff"/><stop offset=".043" stop-color="#777672"/>
+      <stop offset=".069" stop-color="#4f4f4e"/><stop offset=".076" stop-color="#fff"/>
+      <stop offset=".1" stop-color="#bcbab8"/><stop offset=".25" stop-color="#827d76"/>
+      <stop offset=".58" stop-color="#c1bdb7"/><stop offset=".9" stop-color="#807e7a"/>
+      <stop offset=".93" stop-color="#e8e8e8"/><stop offset=".965" stop-color="#575756"/>
+      <stop offset=".982" stop-color="#fff"/><stop offset="1" stop-color="#747474"/>
+    </linearGradient>
+    <linearGradient id="button" x2="1" y2="0">
+      <stop stop-color="#6c6965"/><stop offset=".18" stop-color="#fafafa"/>
+      <stop offset=".44" stop-color="#b0afad"/><stop offset=".94" stop-color="#464743"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".35">
+      <stop stop-color="#233465"/><stop offset=".3" stop-color="#17192c"/>
+      <stop offset=".6" stop-color="#050409"/><stop offset=".85" stop-color="#111523"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </radialGradient>
+    <path id="rim" d="M100 6H340Q381 6 399 21Q430 43 430 96V805Q430 858 399 880Q381 895 340 895H100Q59 895 41 880Q10 858 10 805V96Q10 43 41 21Q59 6 100 6Z"/>
+  </defs>
+  <g stroke="#46433e" stroke-width=".8" fill="url(#button)">
+    <rect x="1" y="146" width="10" height="32" rx="3"/>
+    <rect x="1" y="214" width="10" height="66" rx="3"/>
+    <rect x="1" y="302" width="10" height="66" rx="3"/>
+    <rect x="428" y="253" width="11" height="103" rx="3"/>
+  </g>
+  <g fill="none">
+    <use href="#rim" stroke="#42413e" stroke-width="11"/>
+    <use href="#rim" stroke="url(#edge)" stroke-width="9"/>
+    <use href="#rim" stroke="url(#titanium)" stroke-width="5.6"/>
+    <path stroke="#666764" stroke-width="4" d="M5 80h7m416 0h7M5 821h7m416 0h7M94 1v6m252 887v6"/>
+    <use href="#rim" stroke="#171717" stroke-width="2.4"/>
+    <use href="#rim" stroke="#ffffff" stroke-opacity=".5" stroke-width=".7"/>
+  </g>
+  <!-- Continuous corners around the 400 × 867 viewport. -->
+  <path fill="#050508" fill-rule="evenodd" d="M100 6H340Q381 6 399 21Q430 43 430 96V805Q430 858 399 880Q381 895 340 895H100Q59 895 41 880Q10 858 10 805V96Q10 43 41 21Q59 6 100 6Z
+    M100 17H340C366 17 377 19 389 26C400 32 408 40 413 52C419 64 420 75 420 97V804C420 826 419 837 413 849C408 861 400 869 389 875C377 882 366 884 340 884H100C74 884 63 882 51 875C40 869 32 861 27 849C21 837 20 826 20 804V97C20 75 21 64 27 52C32 40 40 32 51 26C63 19 74 17 100 17Z"/>
+  <rect x="186" y="7" width="68" height="3" rx="1.5" fill="#26262a"/>
+  <rect x="158" y="28" width="124" height="36" rx="18" fill="#000"/>
+  <circle cx="264" cy="46" r="11" fill="url(#lens)"/>
+  <ellipse cx="261" cy="42.5" rx="2.3" ry="1.6" fill="#a5bbff" opacity=".29"/>
+  <rect x="155" y="869" width="130" height="5" rx="2.5" fill="#fff" opacity=".9"/>
+</svg>

@@ -121,8 +121,8 @@ function Legal({ privacy, de }) {
           </p>
           <p>
             {t(
-              'Für die Startinfo speichern wir deine Adresse bis zum Versand, für Produktupdates bis zum Widerruf. Du kannst jede Einwilligung jederzeit per E-Mail widerrufen. Die bisherige Verarbeitung bleibt rechtmäßig. Besteht kein weiterer Speichergrund, löschen wir die Daten.',
-              'We retain your address for the launch notice until it is sent and for updates until withdrawal. Withdraw either consent at any time by email without affecting past processing. We delete data once there is no further reason for retention.',
+              'Für den Versand verarbeiten wir deine E-Mail-Adresse über Brevo. Produktupdates kannst du auch über den Abmeldelink in jeder Ausgabe abbestellen. Für die Startinfo speichern wir deine Adresse bis zum Versand, für Produktupdates bis zum Widerruf. Du kannst jede Einwilligung jederzeit per E-Mail widerrufen. Die bisherige Verarbeitung bleibt rechtmäßig. Besteht kein weiterer Speichergrund, löschen wir die Daten.',
+              'We use Brevo to deliver emails to your address. You can also unsubscribe from product updates using the link in each issue. We retain your address for the launch notice until it is sent and for updates until withdrawal. Withdraw either consent at any time by email without affecting past processing. We delete data once there is no further reason for retention.',
             )}
           </p>
           <h2>{t('Kontakt und Dienstleister', 'Contact and providers')}</h2>
@@ -132,7 +132,8 @@ function Legal({ privacy, de }) {
               'Email enquiries are processed using united-domains. We use your address and message to respond until the enquiry is resolved, subject to statutory retention. Our basis is our legitimate interest in responding under GDPR Art. 6(1)(f). International providers may process data outside the EEA, including the US. See the providers for recipients and safeguards at ',
             )}
             <a href="https://vercel.com/legal/privacy-notice">Vercel</a>,{' '}
-            <a href="https://supabase.com/privacy">Supabase</a> {t('und', 'and')}{' '}
+            <a href="https://supabase.com/privacy">Supabase</a>,{' '}
+            <a href="https://www.brevo.com/de/legal/privacypolicy/">Brevo</a> {t('und', 'and')}{' '}
             <a href="https://www.united-domains.de/unternehmen/datenschutz/">united-domains</a>.
           </p>
           <h2>{t('Deine Rechte', 'Your rights')}</h2>

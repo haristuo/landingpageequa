@@ -61,11 +61,11 @@ function Header({ sub }) {
         className={open ? 'open' : ''}
         aria-label={de ? 'Hauptmenü' : 'Main navigation'}
       >
-        <a onClick={close} href={(sub ? '/' : '') + '#how-it-works'}>
-          {de ? 'Kennst du das?' : 'Sound familiar?'}
-        </a>
         <a onClick={close} href={(sub ? '/' : '') + '#features'}>
           {de ? 'Die App' : 'The app'}
+        </a>
+        <a onClick={close} href={(sub ? '/' : '') + '#how-it-works'}>
+          {de ? 'Kennst du das?' : 'Sound familiar?'}
         </a>
         <a onClick={close} href={(sub ? '/' : '') + '#testimonials'}>
           {t.nav.testimonials}
@@ -271,7 +271,10 @@ function Preview() {
           >
             <ArrowLeft size={18} />
           </button>
-          <span aria-live="polite">0{selected + 1} / 04</span>
+          <span aria-live="polite">
+            <span className="sr-only">{current.title} · </span>
+            0{selected + 1} / 04
+          </span>
           <button
             aria-label={de ? 'Nächste Ansicht' : 'Next screen'}
             onClick={() => setSelected((selected + 1) % views.length)}
@@ -280,6 +283,7 @@ function Preview() {
           </button>
         </div>
         <div className="device" id="app-screen" aria-label={current.title} role="group">
+          <img className="bezel" src="/iphone-frame.svg" width="440" height="901" alt="" />
           <div className="screen" key={selected}>
             {current.image ? (
               <img
@@ -369,8 +373,8 @@ export default function App({
       ) : (
         <main>
           <Hero />
-          <Dinner />
           <Preview />
+          <Dinner />
           <Stories />
           <section id="waitlist" className="signup">
             <div>

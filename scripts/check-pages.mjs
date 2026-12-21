@@ -23,6 +23,10 @@ for (const id of ['', ...Object.keys(pages)]) {
   descriptions.add(description)
   assert.ok(html.includes('href="https://www.instagram.com/use.equa/"'), id)
   if (!id) {
+    const parts = ['class="cover"', 'id="features"', 'id="how-it-works"', 'id="testimonials"']
+    const order = parts.map((anchor) => html.indexOf(anchor))
+    assert.ok(order.every((pos, i) => pos !== -1 && (!i || pos > order[i - 1])))
+    assert.ok(html.includes('src="/iphone-frame.svg"'))
     const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
     assert.ok(scene.includes('/dinner.webp'))
     assert.doesNotMatch(scene, /<input|<button|€|Bootstour/)
