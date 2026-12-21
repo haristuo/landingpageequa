@@ -2,10 +2,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { LanguageProvider } from './LanguageProvider'
 import App from './App'
 
-export function renderPage() {
+export function renderPage(path) {
   return renderToStaticMarkup(
     <LanguageProvider>
-      <App />
+      <App path={path} />
     </LanguageProvider>,
   )
 }

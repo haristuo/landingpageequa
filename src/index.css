@@ -1093,3 +1093,460 @@ footer .brand img {
     padding: 0 8px;
   }
 }
+.updates {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 18px;
+}
+.updates input {
+  accent-color: var(--mint);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+}
+.privacy-link {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  padding: 64px 2%;
+  border-bottom: 1px solid var(--line);
+  margin-top: 24px;
+}
+.directory h3 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.directory a {
+  display: block;
+  color: #4d5261;
+  padding-block: 6px;
+  overflow-wrap: anywhere;
+}
+.directory a:hover,
+.related a:hover,
+.mast .label a:hover {
+  color: #075abb;
+}
+.sub {
+  overflow-wrap: anywhere;
+}
+.mast {
+  border-radius: clamp(22px, 2.45vw, 48px);
+  background: #e9f4f9;
+  padding: clamp(46px, 6vw, 108px) 6%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mast > div {
+  max-width: 63%;
+}
+.mast h1 {
+  font-size: clamp(50px, 6.1vw, 110px);
+  line-height: 1.06;
+}
+.mast em {
+  color: #075abb;
+  display: inline-block;
+}
+.mast .body {
+  max-width: 32em;
+}
+.mast .pill {
+  margin-top: 30px;
+}
+.mast::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 48%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #e9f4f9, transparent 58%),
+    url(/riviera.webp) center/cover;
+}
+.mast.sea {
+  background: #dcf7ed;
+}
+.sea::after {
+  background:
+    linear-gradient(90deg, #dcf7ed, transparent 46%),
+    url(/segelboot.webp) 83% bottom/cover no-repeat;
+  left: 49%;
+}
+.plain::after {
+  display: none;
+}
+.plain > div {
+  max-width: 100%;
+}
+.reading,
+.calc,
+.related {
+  width: 88%;
+  max-width: 1340px;
+  margin: clamp(42px, 6vw, 96px) auto;
+}
+.reading {
+  max-width: 780px;
+  font-size: clamp(17px, 1.42vw, 22px);
+  line-height: 1.65;
+  color: #414856;
+}
+.reading h2,
+.ledger h2,
+.related h2 {
+  color: var(--ink);
+  font-size: clamp(28px, 2.6vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+.reading h2 {
+  margin: 1.5em 0 0.45em;
+}
+.reading p {
+  margin: 0 0 1em;
+}
+.reading a,
+.reset,
+.bill a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reading address {
+  font-style: normal;
+}
+.questions details {
+  border-top: 1px solid var(--line);
+}
+.questions summary {
+  cursor: pointer;
+  justify-content: space-between;
+  font-weight: 650;
+  color: var(--ink);
+  padding: 22px 0;
+  gap: 20px;
+}
+.questions summary::after {
+  content: '+';
+  font-size: 25px;
+}
+.questions details[open] summary:after {
+  content: '−';
+}
+.questions > a {
+  display: inline-block;
+  margin-top: 24px;
+}
+.related {
+  border-block: 1px solid var(--line);
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 4%;
+}
+.related h2 {
+  grid-column: 1/-1;
+  margin-bottom: 14px;
+}
+.related a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 550;
+  padding: 9px 0;
+}
+.calc {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.ledger,
+.bill,
+.ledger fieldset,
+.entry > *,
+.people > * {
+  min-width: 0;
+}
+.line,
+.entry,
+.members,
+.people > div,
+.num,
+.ledger label,
+.shares > div,
+.export,
+.export button,
+.more,
+.bill a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.line,
+.ledger label,
+.shares > div {
+  justify-content: space-between;
+}
+.ledger h2 {
+  margin: 0;
+}
+.ledger .people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.people > div,
+.entry input,
+.num,
+.ledger select {
+  background: white;
+  border: 1px solid #14192838;
+  border-radius: 12px;
+  padding: 12px;
+}
+.ledger input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+}
+.ledger select {
+  padding: 7px;
+  max-width: 65%;
+}
+.num {
+  width: 145px;
+  max-width: 47%;
+  flex: none;
+  white-space: nowrap;
+  gap: 4px;
+}
+.num input {
+  font-weight: 650;
+  text-align: right;
+}
+.entry .num input {
+  border: 0;
+  padding: 0;
+}
+.more {
+  color: #075abb;
+  font-weight: 650;
+  margin: 18px 0 32px;
+  width: fit-content;
+}
+.reset {
+  font-size: 14px;
+  flex: none;
+}
+.ledger fieldset {
+  margin-top: 20px;
+  padding: 21px 0 0;
+  border-top: 1px solid var(--line);
+}
+.ledger label {
+  margin: 14px 0;
+}
+.members {
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.members button {
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 24px;
+  max-width: 100%;
+}
+.members button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.rentfields {
+  margin-bottom: 25px;
+}
+.bill {
+  position: sticky;
+  top: 24px;
+  background: #dcf7ed;
+  color: #0a403b;
+  border-radius: 26px;
+  padding: clamp(22px, 3vw, 54px);
+  font-size: clamp(17px, 1.35vw, 22px);
+  font-variant-numeric: tabular-nums;
+}
+.bill strong {
+  display: block;
+  font-size: clamp(32px, 3.8vw, 68px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.bill .label {
+  margin-bottom: 10px;
+}
+.shares {
+  margin: 24px 0;
+  border-bottom: 1px dashed #0a403b55;
+  padding-bottom: 16px;
+}
+.shares > div {
+  padding: 6px 0;
+  font-size: 0.88em;
+  text-align: right;
+}
+.shares > div:first-child {
+  font-size: 14px;
+}
+.shares > div > * {
+  flex: 1;
+}
+.shares > div > *:first-child {
+  text-align: left;
+}
+.bill h3 {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.bill p {
+  margin: 5px 0;
+}
+.export {
+  margin: 24px 0;
+  flex-wrap: wrap;
+  font-size: 15px;
+  gap: 8px 18px;
+  font-weight: 600;
+}
+.export button {
+  gap: 6px;
+  min-height: 40px;
+}
+.export textarea {
+  width: 100%;
+  height: 160px;
+  padding: 12px;
+}
+.bill small,
+.bill > a {
+  display: block;
+  font-size: 14px;
+  margin-top: 18px;
+}
+.bill > a {
+  display: flex;
+}
+@media (max-width: 1000px) {
+  .directory,
+  .related {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .calc {
+    width: 96%;
+    gap: 3%;
+  }
+  .mast > div {
+    max-width: 68%;
+  }
+}
+@media (max-width: 820px) {
+  .calc {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    width: 94%;
+  }
+  .bill {
+    position: static;
+  }
+  .related,
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .mast > div {
+    max-width: 100%;
+  }
+  .mast:not(.plain) {
+    padding-bottom: 210px;
+  }
+  .mast::after {
+    inset: auto 0 0;
+    height: 200px;
+    background-position: center 65%;
+    background-image: linear-gradient(#e9f4f9, transparent 50%), url(/riviera.webp);
+  }
+  .sea::after {
+    background:
+      linear-gradient(#dcf7ed, transparent 38%),
+      url(/segelboot.webp) 83% bottom/cover no-repeat;
+  }
+  .mast h1 {
+    font-size: clamp(38px, 9vw, 66px);
+  }
+  .mast .body {
+    margin-top: 16px;
+  }
+  .related {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .directory {
+    font-size: 14px;
+  }
+  .reading {
+    width: 94%;
+  }
+  .entry {
+    gap: 5px;
+  }
+  .entry .num {
+    width: 108px;
+    padding-inline: 8px;
+  }
+  .ledger .people {
+    gap: 6px;
+  }
+  .ledger .people > div {
+    padding: 10px 8px;
+    gap: 3px;
+  }
+  .bill {
+    padding: 20px;
+  }
+  .ledger h2 {
+    font-size: 24px;
+  }
+  .reset {
+    font-size: 13px;
+  }
+  .shares > div {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+}
+.reading summary {
+  cursor: pointer;
+  font-weight: 650;
+  justify-content: space-between;
+}
+.reading:not(.questions) summary:after {
+  content: '+';
+}
+.reading:not(.questions) details[open] summary:after {
+  content: '−';
+}
+.reading:not(.questions) details p {
+  margin-top: 16px;
+}

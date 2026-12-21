@@ -22,15 +22,18 @@ import {
 import { useLang } from './LanguageContext'
 import { WaitlistSignup } from './components/WaitlistSignup'
 
+import { Details, Directory } from './Details'
+import { pages } from './pages'
+
 function Brand() {
   return (
-    <a className="brand" href="#top">
+    <a className="brand" href="/">
       <img src="/equa-wordmark.png" alt="Equa" />
     </a>
   )
 }
 
-function Header() {
+function Header({ sub }) {
   const { t, lang, toggleLang } = useLang()
   const de = lang === 'de'
   const [open, setOpen] = useState(false)
@@ -58,13 +61,13 @@ function Header() {
         className={open ? 'open' : ''}
         aria-label={de ? 'Hauptmenü' : 'Main navigation'}
       >
-        <a onClick={close} href="#how-it-works">
+        <a onClick={close} href={(sub ? '/' : '') + '#how-it-works'}>
           {t.nav.howItWorks}
         </a>
-        <a onClick={close} href="#features">
+        <a onClick={close} href={(sub ? '/' : '') + '#features'}>
           {de ? 'Die App' : 'The app'}
         </a>
-        <a onClick={close} href="#testimonials">
+        <a onClick={close} href={(sub ? '/' : '') + '#testimonials'}>
           {t.nav.testimonials}
         </a>
       </nav>
@@ -77,7 +80,7 @@ function Header() {
           <Globe2 size={17} />
           {de ? 'EN' : 'DE'}
         </button>
-        <a className="pill dark" onClick={close} href="#waitlist">
+        <a className="pill dark" onClick={close} href={(sub ? '/' : '') + '#waitlist'}>
           {t.nav.waitlist}
           <ArrowUpRight size={18} />
         </a>
@@ -169,6 +172,9 @@ function SplitDemo({ split }) {
             ? 'Du hast die Bootstour für alle gebucht? Gib den Preis und die Personenzahl ein. Equa rechnet aus, wie viel jeder zahlt.'
             : 'Booked the boat trip for everyone? Enter the total and the number of people. Equa works out each person’s share.'}
         </p>
+        <a className="more" href="/rechner/">
+          {de ? 'Mehrere Ausgaben aufteilen' : 'Split multiple expenses'} <ArrowRight size={19} />
+        </a>
       </div>
       <div className="demo">
         <div className="demo-title">
@@ -445,33 +451,45 @@ function Stories() {
   )
 }
 
-export default function App() {
+export default function App({
+  path = typeof window === 'undefined' ? '' : window.location.pathname,
+}) {
+  const id = path.split('/')[1]
+  const sub = Object.hasOwn(pages, id)
   const split = useSplit()
   const { lang, t } = useLang()
   const de = lang === 'de'
   return (
     <div id="top" className="page">
-      <Header />
-      <main>
-        <Hero />
-        <SplitDemo split={split} />
-        <Preview split={split} />
-        <Stories />
-        <section id="waitlist" className="signup">
-          <div>
-            <p className="label">{de ? 'Bald für iOS' : 'Coming to iOS'}</p>
-            <h2>
-              {de ? 'Sei von Anfang ' : 'Be there from '}
-              <em>{de ? 'an dabei.' : 'day one.'}</em>
-            </h2>
-            <WaitlistSignup />
-          </div>
-          <picture>
-            <source media="(max-width: 760px)" srcSet="/bootstour-mobile.webp" />
-            <img loading="lazy" width="1962" height="801" src="/bootstour.webp" alt="" />
-          </picture>
-        </section>
-      </main>
+      <Header sub={sub} />
+      {sub ? (
+        <Details id={id} />
+      ) : (
+        <main>
+          <Hero />
+          <SplitDemo split={split} />
+          <Preview split={split} />
+          <Stories />
+          <section id="waitlist" className="signup">
+            <div>
+              <p className="label">{de ? 'Bald für iOS' : 'Coming to iOS'}</p>
+              <h2>
+                {de ? 'Sei von Anfang ' : 'Be there from '}
+                <em>{de ? 'an dabei.' : 'day one.'}</em>
+              </h2>
+              <WaitlistSignup />
+              <a className="privacy-link" href="/datenschutz/">
+                {de ? 'Datenschutz & Widerruf' : 'Privacy & withdrawal'}
+              </a>
+            </div>
+            <picture>
+              <source media="(max-width: 760px)" srcSet="/bootstour-mobile.webp" />
+              <img loading="lazy" width="1962" height="801" src="/bootstour.webp" alt="" />
+            </picture>
+          </section>
+        </main>
+      )}
+      <Directory />
       <footer>
         <Brand />
         <span>{t.footer.copyright}</span>

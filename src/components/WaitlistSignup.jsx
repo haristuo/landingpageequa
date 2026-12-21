@@ -16,6 +16,7 @@ const STATES = {
 }
 
 export function WaitlistSignup() {
+  const [updates, setUpdates] = useState(false)
   const [email, setEmail] = useState('')
   const [state, setState] = useState(() => {
     if (typeof window === 'undefined') return STATES.idle
@@ -27,7 +28,7 @@ export function WaitlistSignup() {
     }
     return STATES.idle
   })
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const address = 'info@useequa.com'
   const mailto = `mailto:${address}?subject=${encodeURIComponent(t.waitlist.emailSubject)}&body=${encodeURIComponent(t.waitlist.emailBody)}`
 
@@ -44,7 +45,7 @@ export function WaitlistSignup() {
     setState(STATES.loading)
 
     try {
-      const { error } = await registerEmail(email.trim().toLowerCase())
+      const { error } = await registerEmail(email.trim().toLowerCase(), updates)
 
       if (error && error.code !== '23505') {
         setState(STATES.error)
@@ -145,6 +146,17 @@ export function WaitlistSignup() {
         </button>
       </div>
 
+      <label className="updates">
+        <input
+          type="checkbox"
+          checked={updates}
+          disabled={state === STATES.loading}
+          onChange={(e) => setUpdates(e.target.checked)}
+        />
+        {lang === 'de'
+          ? 'Ich möchte auch regelmäßige Produktupdates per E-Mail. Jederzeit widerrufbar.'
+          : 'I also want regular product updates by email. I can unsubscribe at any time.'}
+      </label>
       <AnimatePresence mode="wait">
         {state === STATES.invalid && (
           <Motion.p
