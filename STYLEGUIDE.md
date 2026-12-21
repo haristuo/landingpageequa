@@ -1,0 +1,42 @@
+# Equa · Styleguide für die Website
+
+Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Ein konkretes Beispiel macht den Nutzen sichtbar.
+
+## Was bleibt
+
+- Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“, der schwarzen Wortmarke und dem Ticket ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
+- Das Gleichheitszeichen gehört zum Markenkern. Das aktuelle Logo bleibt schwarz auf Hell und weiß auf Dunkel. Freiraum mindestens eine halbe Buchstabenhöhe. Unter 76 px Breite nur das Signet verwenden.
+- Die Website kommuniziert den bevorstehenden iOS-Start. Keine Download-Buttons, erfundenen Nutzungszahlen, Preise oder Bewertungen.
+
+## Farben
+
+| Anwendung | Farbe |
+|---|---|
+| Hintergrund, warmes Weiß | `#FAFAF6` |
+| Haupttext und dunkle Buttons | `#141928` |
+| Wichtigste Aktion auf dunklem Hintergrund | `#A4FFDC` mit dunkler Schrift |
+| Ergebnisse im Rechner | `#DCF7ED` mit `#0A403B` |
+| App-Abschnitt | `#E9F4F9` |
+| Aktive App-Funktion | `#075ABB` |
+| Fließtext | `#4D5261` |
+| Tastaturfokus | `#8657FC` |
+
+Mint ist ein Akzent für Aktionen oder Ergebnisse. Fließtext bleibt kontrastreich. Die Farbvariablen stehen in `src/index.css`.
+
+## Schrift und Bild
+
+DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Italic nur für den wichtigen Teil einer großen Überschrift. Kurze Abschnittsbezeichnungen stehen in Versalien mit 0,11 em Laufweite und ohne Punkt davor. Fließtext braucht etwa 1,5 Zeilenhöhe.
+
+Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
+
+## Verhalten und Sprache
+
+- Pro Abschnitt eine Hauptaktion. Direkte Verben wie „Eintragen“ oder „Betrag ändern“ verwenden.
+- Deutsch und Englisch gemeinsam pflegen. Deutsch spricht die Leser mit „du“ an. Gemeinsam genutzte Inhalte gehören in `src/i18n.js`.
+- Beträge intern in Cent aufteilen, Restcent nachvollziehbar darstellen und Währung je Sprache formatieren.
+- Echte App-Screenshots und interaktive Beispiele klar unterscheiden. Die Anmeldung funktioniert auch bei mehrfacher Eintragung ohne Auskunft über andere Nutzer.
+- Auf Mobilgeräten die Bedienelemente vor der Vorschau zeigen. Fokus sichtbar halten und reduzierte Bewegung respektieren.
+
+## Vor Veröffentlichung
+
+Bei 320, 390, 820 und 1280 px prüfen. Sprache wechseln, Rechner, Tastatur, App-Ansichten und Fehlerzustände testen. Keine echten Testadressen speichern. `npm run lint` und `npm run build` ausführen. Für neue öffentliche Seiten eigene Titel, Beschreibung, kanonische URL, direkt lesbaren HTML-Inhalt und Eintrag in der Sitemap ergänzen. Private Ergebnislinks aus dem Suchindex heraushalten.
