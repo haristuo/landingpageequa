@@ -431,6 +431,7 @@ footer > a:last-child {
 .signup {
   color: white;
   background: #020719;
+  min-height: min(39vw, 735px);
   gap: 0;
   padding: 0 5% 0 7%;
 }
@@ -446,13 +447,20 @@ footer > a:last-child {
 .signup em {
   color: var(--mint);
 }
+.signup picture,
+.signup picture::after {
+  position: absolute;
+  inset: 0;
+}
+.signup picture::after {
+  content: '';
+  background: linear-gradient(90deg, #010c1fed, #010c1fc9 44%, transparent 63%);
+}
 .signup img {
-  filter: grayscale(1);
-  mask-image: radial-gradient(ellipse closest-side, #000 76%, transparent 100%);
-  mix-blend-mode: screen;
   width: 100%;
-  max-height: 650px;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: 95% top;
 }
 .signup p:not(.label) {
   color: #d5dbe5;
@@ -715,15 +723,18 @@ footer .brand img {
     margin-bottom: 24px;
   }
   .signup {
-    padding: 42px 6% 0;
+    padding: 42px 6% 81%;
     gap: 0;
+    align-items: start;
   }
   .signup > div {
     padding: 0;
   }
+  .signup picture::after {
+    background: linear-gradient(180deg, #010c1f99, transparent 57%);
+  }
   .signup img {
-    max-width: 340px;
-    margin: 0 auto;
+    object-position: center bottom;
   }
   .signup h2 {
     margin-bottom: 26px;

@@ -346,7 +346,10 @@ export default function App() {
             </h2>
             <WaitlistSignup />
           </div>
-          <img loading="lazy" width="1024" height="1024" src="/equa-3d.webp" alt="" />
+          <picture>
+            <source media="(max-width: 760px)" srcSet="/bootstour-mobile.webp" />
+            <img loading="lazy" width="1962" height="801" src="/bootstour.webp" alt="" />
+          </picture>
         </section>
       </main>
       <footer>
