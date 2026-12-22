@@ -66,8 +66,8 @@ export const pages = {
     ['Über uns', 'About us'],
     ['Der Tag bleibt. |Die Rechnung geht.', 'Keep the day. |Settle the bill.'],
     [
-      'Haris Turko entwickelt Equa in München. Mit Equa seht ihr nach dem Urlaub, wer noch Geld zurückbekommt und wer wem etwas schuldet.',
-      'Haris Turko is building Equa in Munich for friends who would rather remember the trip than keep track of who paid for every meal.',
+      'Equa entsteht in München. Nach dem Urlaub seht ihr auf einen Blick, wer wem noch Geld schuldet. Probiert die kostenlosen Rechner direkt aus.',
+      'We’re building Equa in Munich. After a trip, see who owes whom and how much. Try our free calculators without signing up.',
     ],
   ],
   hilfe: [

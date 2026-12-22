@@ -72,7 +72,10 @@ for (const lang of ['de', 'en']) {
       .replace('property="og:image:width" content="1200"', 'property="og:image:width" content="1920"')
       .replace('property="og:image:height" content="630"', 'property="og:image:height" content="1080"')
       .replace('</head>', '<meta property="og:video" content="' + origin + film.base + '.mp4" />\n    <meta property="og:video:type" content="video/mp4" />\n  </head>')
+    // Legal disclosures stay accessible from the footer and crawlable for noindex.
+    const legal = id === 'impressum' || id === 'datenschutz'
     const html = template
+      .replace('</head>', legal ? '<meta name="robots" content="noindex,follow" />\n  </head>' : '</head>')
       .replace('<title>', () => visualHints(content, film, id) + '\n    <title>')
       .replace('<html lang="de">', '<html lang="' + lang + '">')
       .replace(schema, () => '<script type="application/ld+json">' + structuredData(lang, id) + '</script>')
@@ -87,7 +90,7 @@ for (const lang of ['de', 'en']) {
       .replace(slot, () => '<div id="root">' + content + '</div>\n    <script type="application/json" id="equa-content">' + routeData(id) + '</script>')
     await mkdir('dist' + path, { recursive: true })
     await writeFile('dist' + path + 'index.html', html)
-    urls.push(url)
+    if (!legal) urls.push(url)
   }
   await writeFile(
     lang === 'de' ? 'dist/sitemap.xml' : 'dist/sitemap-en.xml',

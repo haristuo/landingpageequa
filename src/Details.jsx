@@ -1,3 +1,4 @@
+import { legalContacts } from './legalContacts'
 import { Film } from './Film'
 import { films } from './films'
 import { Press } from './Press'
@@ -170,15 +171,18 @@ export function Directory() {
   )
 }
 function Legal({ privacy, de }) {
+  const contact = legalContacts[privacy ? 'datenschutz' : 'impressum']
   const t = (a, b) => (de ? a : b)
   return (
     <article className="reading">
       <h2>{privacy ? t('Verantwortlicher', 'Controller') : t('Anbieter', 'Provider')}</h2>
       <address>
-        Haris Turko
-        <br />
-        Eschenbachstraße 7<br />
-        81549 München · {t('Deutschland', 'Germany')}
+        <span data-nosnippet="">
+          {contact.name}
+          <br />
+          {contact.street}<br />
+          {contact.city} · {t('Deutschland', 'Germany')}
+        </span>
         <br />
         <a href="mailto:info@useequa.com">info@useequa.com</a>
       </address>
@@ -519,11 +523,11 @@ export function Details({ id }) {
                   'One friend covered the hotel, someone else booked train tickets. Who was at the last dinner? Equa brings each expense together and shows which payments remain.',
                 )}
               </p>
-              <h2>{t('Wer dahintersteht', 'Who’s behind it')}</h2>
+              <h2>{t('Wie es weitergeht', 'What’s next')}</h2>
               <p>
                 {t(
-                  'Haris Turko entwickelt Equa in München. Die Rechner auf useequa.com kannst du kostenlos ohne Konto nutzen. Die iPhone-App ist in Arbeit. Welche Abrechnung hat euch zuletzt Kopfzerbrechen gemacht?',
-                  'Haris Turko is building Equa in Munich. The calculators on useequa.com are free to use without an account. The iPhone app is in development. Which bill did your group find hardest to split?',
+                  'In München arbeiten wir an der iPhone-App. Die Rechner auf useequa.com kannst du schon jetzt kostenlos ohne Konto nutzen. Welche Abrechnung hat euch zuletzt Kopfzerbrechen gemacht?',
+                  'We’re building the iPhone app in Munich. You can already use the calculators on useequa.com for free without an account. Which bill did your group find hardest to split?',
                 )}
               </p>
               <p><a href={root + 'presse/'}>{t('Presse, Logo und Grafiken', 'Press, logo and graphics')}</a></p>

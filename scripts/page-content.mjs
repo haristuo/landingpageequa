@@ -1,3 +1,4 @@
+import { legalContacts } from '../src/legalContacts.js'
 import { fileURLToPath } from 'node:url'
 import { articles } from '../src/articles.js'
 import { calculatorAnswers } from '../src/calculatorAnswers.js'
@@ -7,7 +8,7 @@ import { newCalculators } from '../src/newCalculators.js'
 import { films } from '../src/films.js'
 import { readCaptions } from './film-cues.mjs'
 
-const collections = { articles, calculatorAnswers, comparisons, guides, newCalculators }
+const collections = { legalContacts, articles, calculatorAnswers, comparisons, guides, newCalculators }
 const captions = readCaptions()
 
 // Keep both translations for in-place language changes. The other routes

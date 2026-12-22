@@ -9,6 +9,10 @@ import assert from 'node:assert/strict'
 import { library } from '../src/library.js'
 import { pages, topics } from '../src/pages.js'
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+const legalPages = new Set(['impressum', 'datenschutz'])
+const legalNotice = await readFile('dist/impressum/index.html', 'utf8')
+const provider = legalNotice.match(/<span data-nosnippet="">([^<]+)/)?.[1].trim()
+assert.ok(provider, 'Missing provider name in legal notice')
 const titles = new Set(),
   descriptions = new Set()
 for (const id of ['', ...Object.keys(pages)]) {
@@ -21,7 +25,6 @@ for (const id of ['', ...Object.keys(pages)]) {
   )
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), url)
   assert.ok(html.includes('property="og:url" content="' + url + '"'), url)
-  assert.ok(sitemap.includes('<loc>' + url + '</loc>'), url)
   const title = html.match(/<title>(.+?)<\/title>/)?.[1]
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
   assert.ok(title && !titles.has(title), id + ' title')
@@ -125,18 +128,25 @@ for (const lang of ['de', 'en']) {
   const map = lang === 'de' ? sitemap : await readFile('dist/sitemap-en.xml', 'utf8')
   const ids = ['', ...Object.keys(pages)]
   const seen = new Set(), copies = new Set()
-  assert.equal(map.match(/<loc>/g).length, ids.length)
+  assert.equal(map.match(/<loc>/g).length, ids.length - legalPages.size)
   for (const id of ids) {
     const suffix = id ? id + '/' : ''
     const path = root + suffix
     const url = 'https://useequa.com' + path
     const html = await readFile('dist' + path + 'index.html', 'utf8')
-    assert.ok(map.includes('<loc>' + url + '</loc>'), url)
+    const legal = legalPages.has(id)
+    assert.equal(map.includes('<loc>' + url + '</loc>'), !legal, url)
     assert.ok(html.includes('<html lang="' + lang + '">'), path)
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), path)
     assert.ok(html.includes('property="og:url" content="' + url + '"'), path)
     assert.equal(html.match(/<h1>/g)?.length, 1, path)
-    assert.doesNotMatch(html, /noindex|nosnippet|nofollow" content/i)
+    if (legal) {
+      assert.ok(html.includes('<meta name="robots" content="noindex,follow"'), path)
+      assert.ok(html.includes('<span data-nosnippet="">' + provider), path)
+    } else {
+      assert.doesNotMatch(html, /noindex|nosnippet|nofollow" content/i)
+    }
+    assert.ok(!(legal ? html.split('</head>')[0] : html).includes(provider), path)
     const title = html.match(/<title>(.+?)<\/title>/)?.[1]
     assert.ok(title && !seen.has(title), path)
     seen.add(title)

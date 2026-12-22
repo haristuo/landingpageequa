@@ -10,8 +10,8 @@ export function Press() {
       <h2>{t('Was ist Equa?', 'What is Equa?')}</h2>
       <p>
         {t(
-          'Equa hilft Freunden, Paaren und WGs, gemeinsame Ausgaben zu teilen. Die 29 kostenlosen Webrechner funktionieren auf Deutsch und Englisch ohne Anmeldung. Sie berechnen, wer wem wie viel schuldet. Die Gruppe überweist das Geld selbst. Haris Turko entwickelt Equa in München.',
-          'Equa helps friends, couples and flatmates split expenses. Its 29 free web calculators work in English and German without an account. They work out who owes whom. The group handles the payments. Haris Turko is building Equa in Munich.',
+          'Equa hilft Freunden, Paaren und WGs, gemeinsame Ausgaben zu teilen. Die 29 kostenlosen Webrechner funktionieren auf Deutsch und Englisch ohne Anmeldung. Sie berechnen, wer wem wie viel schuldet. Die Gruppe überweist das Geld selbst.',
+          'Equa helps friends, couples and flatmates split expenses. Its 29 free web calculators work in English and German without an account. They work out who owes whom. The group handles the payments.',
         )}
       </p>
       <p>
@@ -108,7 +108,7 @@ export function Press() {
       </p>
       <h2>{t('Pressekontakt', 'Press contact')}</h2>
       <p>
-        Haris Turko · {t('München', 'Munich')} ·{' '}
+        Equa · {t('München', 'Munich')} ·{' '}
         <a href="mailto:info@useequa.com">info@useequa.com</a>
       </p>
       <p>
