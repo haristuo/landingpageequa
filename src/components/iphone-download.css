@@ -1,0 +1,59 @@
+.pill.iphone-download,
+.napoli-invitation > div:first-child .iphone-download {
+  padding: 0.71em 1.15em 0.76em 1.05em;
+  gap: 0.75em;
+  border-radius: 1.15em;
+  text-align: left;
+  font-size: clamp(16px, 1.35vw, 22px);
+  letter-spacing: -0.03em;
+  line-height: 1.21;
+  font-weight: 720;
+  max-width: 100%;
+}
+.iphone-download small {
+  display: block;
+  font-size: 0.71em;
+  font-weight: 560;
+  letter-spacing: 0.005em;
+  margin-bottom: 0.12em;
+}
+.iphone-download .phone-download-icon {
+  width: 1.58em;
+  height: 2.06em;
+  flex: none;
+}
+.iphone-download.dark .phone-download-icon {
+  color: var(--mint);
+}
+.iphone-download svg:last-child {
+  margin-left: 0.4em;
+  flex: none;
+}
+#signup-title {
+  margin-bottom: 14px;
+}
+#signup-description {
+  margin-bottom: 24px;
+  max-width: 35ch;
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.022em;
+  color: #4d5261;
+}
+.napoli-invitation .iphone-heading em {
+  display: block;
+}
+@media (max-width: 760px) {
+  .pill.iphone-download,
+  .napoli-invitation > div:first-child .iphone-download {
+    font-size: 15px;
+    padding: 0.64em 1.05em;
+    gap: 0.65em;
+  }
+}
+@media (max-width: 365px) {
+  .pill.iphone-download,
+  .napoli-invitation > div:first-child .iphone-download {
+    font-size: 14px;
+  }
+}

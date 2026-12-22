@@ -1,3 +1,5 @@
+import { IPhoneDownload, IPhoneSignup } from './components/IPhoneDownload'
+import { appStoreUrl } from './lib/iphone'
 import { openingStory } from './seasons'
 import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState } from 'react'
@@ -65,7 +67,7 @@ function Header({ sub }) {
           {de ? 'EN' : 'DE'}
         </button>
         <a className="pill dark" onClick={close} href={(sub ? '/' : '') + '#waitlist'}>
-          {t.nav.waitlist}
+          {appStoreUrl ? t.iphone.download : t.nav.waitlist}
           <ArrowUpRight size={18} />
         </a>
         <button
@@ -83,7 +85,7 @@ function Header({ sub }) {
   )
 }
 
-function Hero({ onDinner }) {
+function Hero({ onDinner, onNotify }) {
   const de = useLang().lang === 'de'
   return (
     <section className="cover">
@@ -102,9 +104,7 @@ function Hero({ onDinner }) {
             ? 'Gemeinsame Ausgaben einfach teilen. Im Urlaub, in der WG und mit Freunden.'
             : 'Split shared expenses with friends, on holiday and at home.'}
         </p>
-        <a className="pill mint" href="#waitlist">
-          {de ? 'Auf die Warteliste' : 'Join the waitlist'} <ArrowUpRight size={21} />
-        </a>
+        <IPhoneDownload tone="mint" onNotify={onNotify} />
       </div>
       <a className="ticket" href="#how-it-works" onClick={onDinner}>
         <span className="boat">
@@ -123,6 +123,11 @@ function Hero({ onDinner }) {
 export default function App({
   path = typeof window === 'undefined' ? '' : window.location.pathname,
 }) {
+  const signup = useRef(null)
+  function openSignup() {
+    signup.current.showModal()
+    signup.current.querySelector('input[type=email]')?.focus()
+  }
   const id = path.split('/')[1]
   const [story, setStory] = useState(() => {
     if (typeof window === 'undefined') return 2
@@ -142,8 +147,9 @@ export default function App({
         <Details id={id} />
       ) : (
         <main>
-          <Hero onDinner={() => setStory(1)} />
-          <Seasons selected={story} select={setStory} />
+          <Hero onNotify={openSignup} onDinner={() => setStory(1)} />
+          <Seasons selected={story} select={setStory} onNotify={openSignup} />
+          <IPhoneSignup dialogRef={signup} />
         </main>
       )}
       {sub ? (

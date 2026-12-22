@@ -1,3 +1,4 @@
+import { appStoreUrl } from '../src/lib/iphone.js'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { pages } from '../src/pages.js'
@@ -70,8 +71,28 @@ for (const id of ['', ...Object.keys(pages)]) {
     assert.equal(diary.match(/class="person"/g)?.length, 4)
     assert.ok(scene.includes('Nina behält sie') && scene.includes('Auch zurück'))
     assert.doesNotMatch(scene, /<input|Bootstour/)
-    assert.ok(html.includes('aria-haspopup="dialog"') && html.includes('id="signup-title"'))
-    assert.ok(html.includes('type="email"') || html.includes('mailto:info@useequa.com?subject='))
+    const hero = html.split('class="cover"')[1].split('</section>')[0]
+    const invitation = html.split('id="waitlist"')[1].split('</section>')[0]
+    assert.equal(html.match(/class="pill iphone-download /g)?.length, 2)
+    for (const section of [hero, invitation]) {
+      assert.ok(section.includes('iphone-download'))
+      if (appStoreUrl) {
+        assert.equal(new URL(appStoreUrl).origin, 'https://apps.apple.com')
+        assert.ok(section.includes('href="' + appStoreUrl + '"') && section.includes('Jetzt laden'))
+      } else {
+        assert.ok(section.includes('Bald für iPhone') && section.includes('Zum Start erinnern'))
+        assert.ok(
+          section.includes('aria-controls="signup-dialog"') &&
+            section.includes('aria-haspopup="dialog"'),
+        )
+        assert.doesNotMatch(section, /Jetzt laden|apps\.apple\.com/)
+      }
+    }
+    if (!appStoreUrl) {
+      assert.equal(html.match(/id="signup-dialog"/g)?.length, 1)
+      assert.ok(html.includes('id="signup-title"'))
+      assert.ok(html.includes('type="email"') || html.includes('mailto:info@useequa.com?subject='))
+    }
     assert.ok(html.includes('Nächste Karte') && html.includes('Vorherige Karte'))
     assert.ok(html.includes('Symbolfoto'))
   }

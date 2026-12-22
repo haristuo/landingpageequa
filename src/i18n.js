@@ -1,5 +1,17 @@
 export const translations = {
   de: {
+    iphone: {
+      soon: 'Bald für iPhone',
+      notify: 'Zum Start erinnern',
+      store: 'Im App Store',
+      download: 'Jetzt laden',
+      dialog: 'Sag mir',
+      emphasis: 'Bescheid.',
+      description: 'Wir schicken dir eine E-Mail, sobald du Equa im App Store laden kannst.',
+      heading: 'Equa für dein',
+      device: 'iPhone.',
+      live: 'Teile deine nächste Rechnung mit Equa auf dem iPhone.',
+    },
     invitation: {
       title: 'Freundschaftsanfrage – Equa',
       label: 'Deine Einladung',
@@ -106,6 +118,18 @@ export const translations = {
   },
 
   en: {
+    iphone: {
+      soon: 'Coming to iPhone',
+      notify: 'Notify me at launch',
+      store: 'On the App Store',
+      download: 'Download now',
+      dialog: 'Get',
+      emphasis: 'notified.',
+      description: 'We’ll email you when Equa is available to download on the App Store.',
+      heading: 'Equa for your',
+      device: 'iPhone.',
+      live: 'Split your next bill with Equa on iPhone.',
+    },
     invitation: {
       title: 'Friend request – Equa',
       label: 'Your invitation',

@@ -6,7 +6,7 @@ Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie de
 
 - Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“, der schwarzen Wortmarke und dem Ticket ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
 - Das Gleichheitszeichen gehört zum Markenkern. Das aktuelle Logo bleibt schwarz auf Hell und weiß auf Dunkel. Freiraum mindestens eine halbe Buchstabenhöhe. Unter 76 px Breite nur das Signet verwenden.
-- Die Website kommuniziert den bevorstehenden iOS-Start. Keine Download-Buttons, erfundenen Nutzungszahlen, Preise oder Bewertungen.
+- Der iPhone-Button steht im Titelbild und im Abschlussblock. Vor dem Start öffnen „Bald für iPhone“ und „Zum Start erinnern“ an beiden Stellen denselben Wartelisten-Dialog. Erst wenn die öffentliche Equa-Produktseite geprüft ist, wird der Link einmal in `src/lib/iphone.js` eingetragen. Beide Buttons führen dann mit „Jetzt laden“ zum App Store. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
 
 ## Farben
 

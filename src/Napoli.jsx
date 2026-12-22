@@ -1,5 +1,5 @@
 import { Cinema } from './Cinema'
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import {
   ArrowUpRight,
   ArrowUp,
@@ -14,11 +14,10 @@ import {
   MapPin,
   RotateCcw,
   Send,
-  Mail,
-  X,
 } from 'lucide-react'
 import { useLang } from './LanguageContext'
-import { WaitlistSignup } from './components/WaitlistSignup'
+import { IPhoneDownload } from './components/IPhoneDownload'
+import { appStoreUrl } from './lib/iphone'
 import { allocate } from './settle'
 import { pages } from './pages'
 import './napoli.css'
@@ -391,13 +390,17 @@ function FAQ() {
       w('Rechner öffnen', 'Open calculator'),
     ],
     [
-      w('Wann kann ich die App laden?', 'When can I download Equa?'),
-      w(
-        'Equa startet auf dem iPhone. Über die Warteliste erfährst du per E-Mail, sobald du loslegen kannst.',
-        'Equa launches on iPhone. Join the waitlist for an email when it’s ready.',
-      ),
-      '#waitlist',
-      w('Zur Warteliste', 'Join the waitlist'),
+      appStoreUrl
+        ? w('Wo kann ich die App laden?', 'Where can I download Equa?')
+        : w('Wann kann ich die App laden?', 'When can I download Equa?'),
+      appStoreUrl
+        ? w('Equa gibt es für dein iPhone im App Store.', 'Get Equa for iPhone on the App Store.')
+        : w(
+            'Equa startet auf dem iPhone. Über die Warteliste erfährst du per E-Mail, sobald du loslegen kannst.',
+            'Equa launches on iPhone. Join the waitlist for an email when it’s ready.',
+          ),
+      appStoreUrl || '#waitlist',
+      appStoreUrl ? w('Jetzt laden', 'Download now') : w('Zur Warteliste', 'Join the waitlist'),
     ],
   ]
   return (
@@ -452,54 +455,18 @@ function FAQ() {
     </section>
   )
 }
-function Join({ n }) {
-  const w = useWords(),
-    dialog = useRef(null)
-  function openSignup() {
-    dialog.current.showModal()
-    dialog.current.querySelector('input[type=email]')?.focus()
-  }
+function Join({ n, onNotify }) {
+  const w = useWords()
+  const { t } = useLang()
   return (
     <section id="waitlist" className="napoli-invitation">
       <div>
-        <p className="eyebrow">
-          <Mail size={17} />
-          {w('Bald für iOS', 'Coming to iOS')}
-        </p>
-        <h2>
-          {w('Komm', 'Come')} <em>{w('mit.', 'along.')}</em>
+        <h2 className="iphone-heading">
+          {t.iphone.heading} <em>{t.iphone.device}</em>
         </h2>
-        <p className="lead">
-          {w(
-            'Wir schreiben dir, sobald Equa fürs iPhone da ist.',
-            'We’ll email you when Equa is ready for iPhone.',
-          )}
-        </p>
-        <button className="pill dark" aria-haspopup="dialog" onClick={openSignup}>
-          {w('Auf die Warteliste', 'Join the waitlist')}
-          <ArrowUpRight size={20} />
-        </button>
+        <p className="lead">{appStoreUrl ? t.iphone.live : t.iphone.description}</p>
+        <IPhoneDownload tone="dark" onNotify={onNotify} />
       </div>
-      <dialog className="napoli-dialog" ref={dialog} aria-labelledby="signup-title">
-        <button
-          className="dialog-close"
-          aria-label={w('Schließen', 'Close')}
-          onClick={() => dialog.current.close()}
-        >
-          <X />
-        </button>
-        <p className="eyebrow">
-          <Mail size={17} />
-          {w('Bald für iOS', 'Coming to iOS')}
-        </p>
-        <h2 id="signup-title">
-          {w('Komm', 'Come')} <em>{w('mit.', 'along.')}</em>
-        </h2>
-        <WaitlistSignup />
-        <a className="privacy-link" href="/datenschutz/">
-          {w('Datenschutz & Widerruf', 'Privacy & withdrawal')}
-        </a>
-      </dialog>
       <div className="print sendoff">
         <Pic n={n} />
         <em>{w(...stories[n].greeting)}</em>
@@ -564,7 +531,7 @@ export function HomeFooter({ brand }) {
   )
 }
 
-export function Seasons({ selected, select }) {
+export function Seasons({ selected, select, onNotify }) {
   return (
     <>
       <Diary />
@@ -573,7 +540,7 @@ export function Seasons({ selected, select }) {
         <Chat key={selected} n={selected} />
         <Post />
         <FAQ />
-        <Join n={selected} />
+        <Join n={selected} onNotify={onNotify} />
       </div>
     </>
   )
