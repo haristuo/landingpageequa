@@ -59,5 +59,23 @@
         }
       ]
     }
+  ],
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:folder/index.html",
+      "destination": "/en/:folder/",
+      "permanent": true
+    },
+    {
+      "source": "/:folder/index.html",
+      "destination": "/:folder/",
+      "permanent": true
+    }
   ]
 }

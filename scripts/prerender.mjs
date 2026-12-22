@@ -1,3 +1,4 @@
+import { metadata, origin, pagePath } from '../src/lib/seo.js'
 import { pages } from '../src/pages.js'
 import { build } from 'vite'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -16,50 +17,49 @@ await build({
 const { renderPage } = await import('../node_modules/.equa-ssr/page.mjs')
 const shell = await readFile('dist/index.html', 'utf8')
 const slot = '<div id="root"></div>'
-const body = renderPage()
-if (
-  !shell.includes(slot) ||
-  !body.includes('id="how-it-works"') ||
-  !body.includes('id="download"')
-) {
-  throw new Error('Missing Equa page content')
-}
-await writeFile(
-  'dist/index.html',
-  shell.replace(slot, () => '<div id="root">' + body + '</div>'),
-)
+const schema = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+if (!shell.includes(slot)) throw Error('Missing root element')
 
-const urls = ['https://useequa.com/']
-for (const [id, [labels, , description]] of Object.entries(pages)) {
-  const path = '/' + id + '/',
-    url = new URL(path, urls[0]).href,
-    title =
-      id === 'equa-split'
-        ? 'Equa Split – Kostenlose Rechner für Gruppen | UseEqua'
-        : id === 'restaurant'
-          ? 'Restaurantrechnung teilen mit Trinkgeld – Equa'
-          : labels[0].includes('Equa')
-            ? labels[0]
-            : labels[0].replaceAll('&', '&amp;') + ' – Equa'
-  const content = renderPage(path)
-  if (!content.includes('<h1>')) throw Error(id)
-  const html = shell
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
-    .replaceAll(urls[0] + '"', url + '"')
-    .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
-    .replace(/((?:og:title|twitter:title)" content=")[^"]+/g, '$1' + title)
-    .replace(/(description" content=")[^"]+/g, '$1' + description[0])
-    .replace(slot, () => '<div id="root">' + content + '</div>')
-  await mkdir('dist' + path, { recursive: true })
-  await writeFile('dist' + path + 'index.html', html)
-  urls.push(url)
+for (const lang of ['de', 'en']) {
+  const urls = []
+  for (const id of ['', ...Object.keys(pages)]) {
+    const path = pagePath(lang, id)
+    const { url, title, description } = metadata(lang, id)
+    const alternates = ['de', 'en'].map(code =>
+      '<link rel="alternate" hreflang="' + code + '" href="' + origin + pagePath(code, id) + '" />'
+    ).join('\n    ')
+    const content = renderPage(path)
+    if (!content.includes('<h1>')) throw Error(path)
+    const html = shell
+      .replace('<html lang="de">', '<html lang="' + lang + '">')
+      .replace(schema, (_, json) => {
+        if (id) return ''
+        const data = JSON.parse(json)
+        data.description = description
+        data.about.description = lang === 'de'
+          ? 'Equa für iPhone ist in Entwicklung.'
+          : 'Equa for iPhone is in development.'
+        return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>'
+      })
+      .replace(/<link rel="canonical" [^>]+>/, () =>
+        '<link rel="canonical" href="' + url + '" />\n    ' + alternates)
+      .replace(/(property="og:url" content=")[^"]+/, '$1' + url)
+      .replace(/<title>.*?<\/title>/, () => '<title>' + escape(title) + '</title>')
+      .replace(/((?:og:title|twitter:title)" content=")[^"]+/g, (_, key) => key + escape(title))
+      .replace(/(description" content=")[^"]+/g, (_, key) => key + escape(description))
+      .replace(slot, () => '<div id="root">' + content + '</div>')
+    await mkdir('dist' + path, { recursive: true })
+    await writeFile('dist' + path + 'index.html', html)
+    urls.push(url)
+  }
+  await writeFile(
+    lang === 'de' ? 'dist/sitemap.xml' : 'dist/sitemap-en.xml',
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map(url => '<url><loc>' + url + '</loc></url>').join('\n') +
+      '\n</urlset>\n',
+  )
 }
-await writeFile(
-  'dist/sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((url) => '<url><loc>' + url + '</loc></url>').join('\n') +
-    '\n</urlset>\n',
-)
 
 // A private invitation has no sitemap entry, public profile data or indexable URL.
 const invite = shell

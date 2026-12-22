@@ -10,7 +10,7 @@ function readId() {
 }
 
 export function FriendInvite() {
-  const { t, lang, toggleLang } = useLang()
+  const { t, lang, toggleLang, root } = useLang()
   const copy = t.invitation
   const [id, setId] = useState(readId)
   useEffect(() => {
@@ -23,7 +23,7 @@ export function FriendInvite() {
   return (
     <div className="invitation">
       <header className="bar">
-        <a className="brand" href="/"><img src="/equa-wordmark.png" alt="Equa" /></a>
+        <a className="brand" href={root}><img src="/equa-wordmark.png" alt="Equa" /></a>
         <button className="lang" onClick={toggleLang} aria-label={lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'}>
           <Globe2 size={17} />{lang === 'de' ? 'EN' : 'DE'}
         </button>
@@ -34,7 +34,7 @@ export function FriendInvite() {
         <p>{id ? copy.hint : copy.invalid}</p>
         {id && <a className="pill mint" href={'equa://friend-qr?id=' + id}>{copy.open}<ArrowUpRight size={20} /></a>}
       </main>
-      <a className="invite-download" href="/#download">{t.iphone.nav} <ArrowUpRight size={17} /></a>
+      <a className="invite-download" href={root + '#download'}>{t.iphone.nav} <ArrowUpRight size={17} /></a>
     </div>
   )
 }

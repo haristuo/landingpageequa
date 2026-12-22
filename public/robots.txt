@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://useequa.com/sitemap.xml
+Sitemap: https://useequa.com/sitemap-en.xml

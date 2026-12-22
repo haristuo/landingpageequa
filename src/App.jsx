@@ -8,18 +8,20 @@ import { Seasons, HomeFooter } from './Napoli'
 import { SocialLinks } from './components/SocialLinks'
 
 import { Details, Directory } from './Details'
+import { route } from './lib/seo'
 import { pages } from './pages'
 
 function Brand() {
+  const { root } = useLang()
   return (
-    <a className="brand" href="/">
+    <a className="brand" href={root}>
       <img src="/equa-wordmark.png" alt="Equa" />
     </a>
   )
 }
 
 function Header({ sub }) {
-  const { t, lang, toggleLang } = useLang()
+  const { t, lang, toggleLang, root, alternate } = useLang()
   const de = lang === 'de'
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
@@ -46,26 +48,28 @@ function Header({ sub }) {
         className={open ? 'open' : ''}
         aria-label={de ? 'Hauptmenü' : 'Main navigation'}
       >
-        <a onClick={close} href={(sub ? '/' : '') + '#features'}>
+        <a onClick={close} href={(sub ? root : '') + '#features'}>
           {de ? 'Die App' : 'The app'}
         </a>
-        <a onClick={close} href={(sub ? '/' : '') + '#how-it-works'}>
+        <a onClick={close} href={(sub ? root : '') + '#how-it-works'}>
           {de ? 'Kennst du das?' : 'Sound familiar?'}
         </a>
-        <a onClick={close} href={(sub ? '/' : '') + '#testimonials'}>
+        <a onClick={close} href={(sub ? root : '') + '#testimonials'}>
           {t.nav.testimonials}
         </a>
       </nav>
       <div className="tools">
-        <button
+        <a
+          href={alternate}
+          hrefLang={de ? 'en' : 'de'}
           className="lang"
           onClick={toggleLang}
           aria-label={de ? 'Switch to English' : 'Auf Deutsch wechseln'}
         >
           <Globe2 size={17} />
           {de ? 'EN' : 'DE'}
-        </button>
-        <a className="pill dark" onClick={close} href={(sub ? '/' : '') + '#download'}>
+        </a>
+        <a className="pill dark" onClick={close} href={(sub ? root : '') + '#download'}>
           {t.iphone.nav}
           <ArrowDown size={18} />
         </a>
@@ -127,7 +131,7 @@ function Hero({ onDinner }) {
 export default function App({
   path = typeof window === 'undefined' ? '' : window.location.pathname,
 }) {
-  const id = path.split('/')[1]
+  const { id } = route(path)
   const [story, setStory] = useState(() => {
     if (typeof window === 'undefined') return 2
     return openingStory(

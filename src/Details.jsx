@@ -44,14 +44,15 @@ const faq = [
 ]
 const tools = ['rechner', 'reisen', 'paare', 'wg', 'restaurant', 'miete']
 export function Directory() {
-  const l = Number(useLang().lang === 'en')
+  const { root, lang } = useLang()
+  const l = Number(lang === 'en')
   return (
     <nav className="directory" aria-label={l ? 'All pages' : 'Alle Seiten'}>
       {sections.map(([name, links]) => (
         <div key={name[0]}>
           <h3>{name[l]}</h3>
           {links.map((k) => (
-            <a key={k} href={'/' + k + '/'}>
+            <a key={k} href={root + k + '/'}>
               {pages[k][0][l]}
             </a>
           ))}
@@ -66,7 +67,7 @@ export function Directory() {
               {ids
                 .filter((id) => guides[id])
                 .map((id) => (
-                  <a key={id} href={'/' + id + '/'}>
+                  <a key={id} href={root + id + '/'}>
                     {pages[id][0][l]}
                   </a>
                 ))}
@@ -150,7 +151,8 @@ function Legal({ privacy, de }) {
   )
 }
 export function Details({ id }) {
-  const de = useLang().lang === 'de',
+  const { root, lang } = useLang()
+  const de = lang === 'de',
     l = Number(!de),
     t = (a, b) => (de ? a : b)
   const [name, title, copy] = pages[id],
@@ -182,7 +184,7 @@ export function Details({ id }) {
       >
         <div>
           <p className="label">
-            <a href="/">Equa</a> / {name[l]}
+            <a href={root}>Equa</a> / {name[l]}
           </p>
           <h1>
             {lead}
@@ -198,8 +200,8 @@ export function Details({ id }) {
                   : calculator || compare
                     ? '#tool'
                     : pro
-                      ? '/restaurant/'
-                      : '/rechner/'
+                      ? root + 'restaurant/'
+                      : root + 'rechner/'
               }
             >
               {hub
@@ -272,7 +274,7 @@ export function Details({ id }) {
                   <div key={heading[0]}>
                     <h2>{heading[l]}</h2>
                     {ids.map((k) => (
-                      <a key={k} href={'/' + k + '/'}>
+                      <a key={k} href={root + k + '/'}>
                         {pages[k][0][l]}
                         <ArrowUpRight size={18} />
                       </a>
@@ -358,14 +360,14 @@ export function Details({ id }) {
                   'Pricing and launch date are still open. Web calculators require no subscription.',
                 )}
               </p>
-              <a href="/#download">{t('Equa für iPhone', 'Equa for iPhone')} ↗</a>
+              <a href={root + '#download'}>{t('Equa für iPhone', 'Equa for iPhone')} ↗</a>
             </article>
           )}
           {!hub && (
             <section className="related">
               <h2>{t('Mehr Rechner', 'More calculators')}</h2>
               {related.map((k) => (
-                <a key={k} href={'/' + k + '/'}>
+                <a key={k} href={root + k + '/'}>
                   {pages[k][0][l]}
                   <ArrowUpRight />
                 </a>

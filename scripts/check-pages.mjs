@@ -112,3 +112,42 @@ assert.ok((await readFile('dist/favicon.ico')).length > 100)
 const account = await readFile('dist/konto/index.html', 'utf8')
 assert.ok(account.includes('noindex,nofollow') && account.includes('no-referrer'))
 assert.ok(!sitemap.includes('/konto/') && !account.includes('localhost'))
+
+// Both translations must work without JavaScript and point to each other.
+for (const lang of ['de', 'en']) {
+  const root = lang === 'de' ? '/' : '/en/'
+  const map = lang === 'de' ? sitemap : await readFile('dist/sitemap-en.xml', 'utf8')
+  const ids = ['', ...Object.keys(pages)]
+  const seen = new Set(), copies = new Set()
+  assert.equal(map.match(/<loc>/g).length, ids.length)
+  for (const id of ids) {
+    const suffix = id ? id + '/' : ''
+    const path = root + suffix
+    const url = 'https://useequa.com' + path
+    const html = await readFile('dist' + path + 'index.html', 'utf8')
+    assert.ok(map.includes('<loc>' + url + '</loc>'), url)
+    assert.ok(html.includes('<html lang="' + lang + '">'), path)
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'), path)
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), path)
+    assert.equal(html.match(/<h1>/g)?.length, 1, path)
+    assert.doesNotMatch(html, /noindex|nosnippet|nofollow" content/i)
+    const title = html.match(/<title>(.+?)<\/title>/)?.[1]
+    assert.ok(title && !seen.has(title), path)
+    seen.add(title)
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
+    assert.ok(description && !copies.has(description), path)
+    copies.add(description)
+    for (const link of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
+      if (link[0].includes('hrefLang=') || html.slice(link.index,link.index+120).split('>')[0].includes('hrefLang=')) continue
+      assert.equal(link[1].startsWith('/en/'), lang === 'en', path + ' -> ' + link[1])
+    }
+    for (const [code, prefix] of [['de', '/'], ['en', '/en/']]) {
+      const target = prefix + suffix
+      assert.ok(html.includes('hreflang="' + code + '" href="https://useequa.com' + target + '"'), path)
+      if (code !== lang) assert.ok(html.includes('href="' + target + '" hrefLang="' + code + '"'), path)
+    }
+    for (const target of Object.keys(pages))
+      assert.ok(html.includes('href="' + root + target + '/"'), path + ' -> ' + target)
+    if (lang === 'en' && !id) assert.ok(html.includes('Coming soon') && html.includes('Breakfast'))
+  }
+}

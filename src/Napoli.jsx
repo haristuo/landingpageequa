@@ -21,7 +21,6 @@ import { appStoreUrl } from './lib/iphone'
 import { allocate } from './settle'
 import { pages } from './pages'
 import './napoli.css'
-const root = '/'
 import { stories } from './seasons'
 import { moments } from './napoli-day'
 import './seasons.css'
@@ -360,6 +359,7 @@ function Post() {
   )
 }
 function FAQ() {
+  const { root } = useLang()
   const w = useWords()
   const items = [
     [
@@ -443,7 +443,7 @@ function FAQ() {
                       ].includes(id),
                   )
                   .map((id) => (
-                    <a key={id} href={'/' + id + '/'}>
+                    <a key={id} href={root + id + '/'}>
                       {w(...pages[id][0])}
                     </a>
                   ))}
@@ -476,6 +476,7 @@ function Download({ n }) {
   )
 }
 export function HomeFooter({ brand }) {
+  const { root } = useLang()
   const w = useWords()
   const links = [
     [

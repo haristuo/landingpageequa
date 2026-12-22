@@ -391,7 +391,7 @@ export function Calculator({ kind }) {
             'Spare cents go to the largest remainders, then in list order. Leaving clears your inputs.',
           )}
         </small>
-        <a href="/hilfe/">
+        <a href={de ? '/hilfe/' : '/en/hilfe/'}>
           {t('Hilfe zum Rechner', 'Calculator help')} <ArrowRight size={15} />
         </a>
       </aside>
