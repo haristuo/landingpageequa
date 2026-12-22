@@ -181,6 +181,26 @@ function Legal({ privacy, de }) {
               'Vercel hosts this site and processes technical requests including IP address, time, requested page and browser information. Our legitimate interest in reliable, secure delivery and troubleshooting is the basis under GDPR Art. 6(1)(f). Technical data is needed only for operations and resolving incidents.',
             )}
           </p>
+          <h2 id="statistik">{t('Freiwillige Statistik', 'Optional analytics')}</h2>
+          <p>
+            {t(
+              'Nur mit deiner Einwilligung zählen wir Besuche auf öffentlichen Seiten mit Vercel Web Analytics. Vercel verarbeitet technische Anfragedaten, Seite, Herkunft, ungefähre Region sowie Browser und Gerät. Eine aus Anfragedaten berechnete Kennung unterscheidet Besuche für bis zu 24 Stunden. Der Bericht umfasst bis zu einen Monat. Konto- und Einladungslinks sind ausgeschlossen.',
+              'Only with your consent do we measure visits to public pages using Vercel Web Analytics. Vercel processes technical request data, page, referral source, approximate region, browser and device. An identifier derived from request data distinguishes visits for up to 24 hours. Reports cover up to one month. Account and invitation links are excluded.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Bei eigener Eingabe zählen wir mit Supabase den Start, ein gültiges Ergebnis und den Klick auf Teilen, Kopieren oder WhatsApp. Die Tabelle enthält nur Tageszahlen je Rechner, Sprache und Aktion. Der Dienst verarbeitet für die Verbindung technische Daten wie die IP-Adresse. Wir senden weder Namen noch Beträge, Texte oder Ergebnisse an die Statistik.',
+              'When you enter your own data we count starts, valid results and clicks on Share, Copy or WhatsApp using Supabase. The table stores only daily counts by calculator, language and action. The service processes technical data such as your IP address to handle the connection. We never send names, amounts, text or results to analytics.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Die Statistik hilft uns, die Website zu verbessern. Deine Wahl wird in diesem Browser gespeichert, bis du sie änderst oder die Websitedaten löschst. Du kannst unten auf jeder öffentlichen Seite ablehnen oder deine Einwilligung für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
+              'Analytics help us improve the website. Your choice stays in this browser until you change it or clear site data. Decline or withdraw consent for future visits at the bottom of any public page. All calculators work without consent.',
+            )}{' '}
+            <a href="#statistics">{t('Zur Auswahl', 'Your choice')}</a>
+          </p>
           <h2>{t('Rechner und lokaler Speicher', 'Calculators and local storage')}</h2>
           <p>
             {t(

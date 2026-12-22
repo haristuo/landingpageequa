@@ -1,3 +1,4 @@
+import { useCalculatorStats } from './lib/useCalculatorStats'
 import { guides } from './guides'
 import { dinnerItems, friends } from './restaurantBill'
 import { useState } from 'react'
@@ -48,7 +49,7 @@ function sample(kind, empty = false) {
     common: empty ? '' : '20',
   }
 }
-export function Share({ text, de }) {
+export function Share({ text, de, onShare }) {
   const [status, set] = useState('')
   async function send(copy) {
     try {
@@ -63,7 +64,7 @@ export function Share({ text, de }) {
     }
   }
   return (
-    <div className="export">
+    <div className="export" onClickCapture={e => { if (e.target.closest('button,a')) onShare() }}>
       <button onClick={() => send(true)}>
         <Copy size={17} />
         {de ? 'Kopieren' : 'Copy'}
@@ -168,6 +169,7 @@ export function Calculator({ kind }) {
     result?.transfers?.map(
       ({ to, from, amount }) => names[from] + ' → ' + names[to] + ' · ' + euro(amount),
     ) || []
+  const stats = useCalculatorStats(kind, de ? 'de' : 'en', state, Boolean(result))
   const summary =
     result &&
     [
@@ -182,7 +184,16 @@ export function Calculator({ kind }) {
     ].join('\n')
   return (
     <section className="calc" id="tool">
-      <div className="ledger">
+      <div
+        className="ledger"
+        onChangeCapture={e => {
+          if (e.target.matches('select, input[inputmode]')) stats.edit()
+        }}
+        onClickCapture={e => {
+          if (e.target.closest('button.reset')) stats.reset()
+          else if (e.target.closest('button[aria-pressed]')) stats.edit()
+        }}
+      >
         <div className="line">
           <h2>{t('Eure Gruppe', 'Your group')}</h2>
           <button className="reset" onClick={() => set(sample(kind, true))}>
@@ -395,7 +406,7 @@ export function Calculator({ kind }) {
             </>
           )}
         </div>
-        {result && <Share text={summary} de={de} key={summary} />}
+        {result && <Share onShare={stats.share} text={summary} de={de} key={summary} />}
         <small>
           {t(
             'Restcent verteilen wir nach Nachkommarest, bei Gleichstand nach Reihenfolge. Die Eingaben gehen beim Verlassen verloren.',

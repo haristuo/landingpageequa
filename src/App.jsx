@@ -1,3 +1,4 @@
+import { Statistics } from './components/Statistics'
 import { IPhoneDownload } from './components/IPhoneDownload'
 import { openingStory, stories } from './seasons'
 import { FriendInvite } from './FriendInvite'
@@ -170,6 +171,7 @@ export default function App({
       ) : (
         <HomeFooter brand={<Brand />} />
       )}
+      <Statistics />
     </div>
   )
 }

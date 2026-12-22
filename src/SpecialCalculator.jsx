@@ -1,3 +1,4 @@
+import { useCalculatorStats } from './lib/useCalculatorStats'
 import { useState } from 'react'
 import { ArrowRight, Plus, X } from 'lucide-react'
 import { cents } from './settle'
@@ -97,6 +98,7 @@ export function SpecialCalculator({ id, label }) {
         : (b > 0 ? t('bekommt ', 'gets back ') : t('zahlt noch ', 'owes ')) + euro(Math.abs(b))),
   )
   // A shared summary contains the resulting amounts, never incomes or raw form inputs.
+  const stats = useCalculatorStats(id, lang, state, Boolean(result))
   const summary =
     result &&
     [
@@ -107,7 +109,16 @@ export function SpecialCalculator({ id, label }) {
     ].join('\n')
   return (
     <section className="calc" id="tool">
-      <div className="ledger">
+      <div
+        className="ledger"
+        onChangeCapture={e => {
+          if (e.target.matches('select, input[inputmode]')) stats.edit()
+        }}
+        onClickCapture={e => {
+          if (e.target.closest('button.reset')) stats.reset()
+          else if (e.target.closest('button[aria-pressed]')) stats.edit()
+        }}
+      >
         <div className="line">
           <h2>{t('Eure Gruppe', 'Your group')}</h2>
           <button className="reset" onClick={() => set(initialSplit(id, true))}>
@@ -220,7 +231,7 @@ export function SpecialCalculator({ id, label }) {
             </>
           )}
         </div>
-        {result && <Share key={summary} text={summary} de={de} />}
+        {result && <Share onShare={stats.share} key={summary} text={summary} de={de} />}
         <small>
           {t(
             'Restcent gehen an die größten Nachkommareste, bei Gleichstand der Reihe nach. Kopiere das Ergebnis vor dem Schließen.',

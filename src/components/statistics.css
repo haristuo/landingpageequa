@@ -1,0 +1,23 @@
+.statistics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  color: #4d5261;
+  font: 500 14px/1.5 'DM Sans Variable', sans-serif;
+}
+.statistics p { margin: 0; max-width: 62ch; }
+.statistics a { text-decoration: underline; text-underline-offset: 3px; }
+.statistics div { display: flex; flex-wrap: wrap; gap: 8px; }
+.statistics button {
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.statistics button:hover { background: var(--mint); }
