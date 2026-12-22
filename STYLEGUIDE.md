@@ -1,6 +1,6 @@
 # Equa · Styleguide für die Website
 
-Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Konkrete Rechenbeispiele und Eingabefelder gehören auf die Rechnerseiten.
+Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Die Neapel-Demo und der Gruppenchat zeigen feste Beispiele. Eigene Beträge und Namen lassen sich auf den Rechnerseiten eingeben.
 
 ## Was bleibt
 
@@ -16,7 +16,8 @@ Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie de
 | Haupttext und dunkle Buttons | `#141928` |
 | Wichtigste Aktion auf dunklem Hintergrund | `#A4FFDC` mit dunkler Schrift |
 | Ergebnisse im Rechner | `#DCF7ED` mit `#0A403B` |
-| App-Abschnitt | `#E9F4F9` |
+| App-Vorschau | `#F1F5FA` |
+| Gruppenchat | `#0757B9` |
 | Aktive App-Funktion | `#075ABB` |
 | Fließtext | `#4D5261` |
 | Tastaturfokus | `#8657FC` |
@@ -25,9 +26,13 @@ Mint ist ein Akzent für Aktionen oder Ergebnisse. Fließtext bleibt kontrastrei
 
 ## Schrift und Bild
 
-DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Italic nur für den wichtigen Teil einer großen Überschrift. Kurze Abschnittsbezeichnungen stehen in Versalien mit 0,11 em Laufweite und ohne Punkt davor. Fließtext braucht etwa 1,5 Zeilenhöhe.
+DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Italic für den wichtigen Teil einer großen Überschrift und für persönliche Grüße auf Fotos und Karten. Kurze Abschnittsbezeichnungen stehen in Versalien mit 0,11 em Laufweite und ohne Punkt davor. Fließtext braucht etwa 1,5 Zeilenhöhe.
 
 Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Bei Bewertungen illustrieren als Symbolfoto gekennzeichnete Motive die Situation. Sie zeigen keine identifizierten Bewertenden. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
+
+## Startseite · Neapel
+
+Nach dem unveränderten Einstieg folgen drei Momente eines Tages, der Chat zum Wein, die Erfahrungsberichte als Postkarten, Fragen, Einladung und Footer. Die Fotomotive und die illustrierten Souvenirs in `src/assets/napoli-*.webp` sind jeweils in vier Quadranten angeordnet. Im Handy und auf dem Foto wird derselbe Moment gezeigt. Der Button auf der Einladung öffnet das bestehende Wartelistenformular.
 
 ## Verhalten und Sprache
 

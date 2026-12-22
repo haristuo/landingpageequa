@@ -1,0 +1,1318 @@
+:root {
+  --blue: #0658ba;
+  --radius: clamp(22px, 2.45vw, 48px);
+  --gap: clamp(72px, 8.5vw, 154px);
+  --edge: 6%;
+}
+.quadrant {
+  display: block;
+  aspect-ratio: 1;
+  background-size: 201% 201%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.photo {
+  background-image: url('./assets/napoli-day.webp');
+  width: 100%;
+}
+.souvenir {
+  background-image: url('./assets/napoli-stickers.webp');
+  position: absolute;
+  filter: drop-shadow(0 5px 4px #31241b25);
+}
+.q0 {
+  background-position: 0 0;
+}
+.q1 {
+  background-position: 100% 0;
+}
+.q2 {
+  background-position: 0 100%;
+}
+.q3 {
+  background-position: 100% 100%;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(12px, 1vw, 17px);
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.28;
+}
+.lead {
+  font-size: clamp(18px, 1.48vw, 26px);
+  font-weight: 460;
+  letter-spacing: -0.03em;
+  line-height: 1.42;
+  max-width: 23em;
+  text-wrap: pretty;
+  margin-top: 1.3em;
+}
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--blue);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.textlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.diary,
+.letters,
+.napoli-questions,
+.end {
+  max-width: 1580px;
+  margin: auto;
+  padding: var(--gap) var(--edge);
+}
+.diary {
+  /* Keep the entering print from extending the horizontal scroll range. */
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: 31% 32% 28%;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.diaryText .eyebrow,
+.diary em,
+.letters h2 em,
+.napoli-questions em {
+  color: var(--blue);
+}
+.diaryText h2 {
+  margin-top: 0.31em;
+  font-size: clamp(50px, 5.7vw, 100px);
+}
+.diaryText h2 em {
+  display: block;
+}
+.diary .lead {
+  max-width: 18em;
+  color: #484c56;
+}
+.chapters {
+  margin-top: clamp(26px, 3vw, 56px);
+  border-top: 1px solid var(--line);
+}
+.chapters button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7%;
+  font-size: clamp(17px, 1.52vw, 28px);
+  font-weight: 570;
+  letter-spacing: -0.034em;
+  padding: 0.95em 0;
+  border-bottom: 1px solid var(--line);
+}
+.chapters time,
+.activeprint figcaption span,
+.paging small {
+  font-size: 0.77em;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.chapters svg {
+  margin-left: auto;
+  width: 1em;
+  opacity: 0.3;
+  transition: 0.3s;
+}
+.chapters button[aria-pressed='true'],
+.chapters button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.chapters button[aria-pressed='true'] svg,
+.chapters button:hover svg {
+  opacity: 1;
+  transform: translateX(-4px);
+}
+.album {
+  position: relative;
+  align-self: center;
+  margin-top: 8%;
+  text-align: center;
+}
+.print {
+  padding: 4%;
+  background: #fff;
+  box-shadow:
+    0 1px 3px #201d1b14,
+    0 6px 12px #29211b12,
+    0 22px 40px #29211b19;
+}
+.backprint {
+  position: absolute;
+  width: 100%;
+  top: -4%;
+  transform: rotate(-8deg) translateX(-4%);
+  padding-bottom: 15%;
+}
+.activeprint {
+  position: relative;
+  transform: rotate(6deg);
+  animation: lay 0.5s ease both;
+}
+@keyframes lay {
+  from {
+    transform: translate(6%, -5%) rotate(12deg);
+    opacity: 0.2;
+  }
+}
+.activeprint figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5% 2% 2%;
+  font-size: clamp(15px, 1.55vw, 26px);
+}
+.activeprint figcaption span {
+  color: #51535e;
+  font-size: 0.62em;
+}
+.activeprint .souvenir {
+  width: 46%;
+  top: -18%;
+  right: -13%;
+  transform: rotate(9deg);
+}
+.album p {
+  font-size: clamp(16px, 1.28vw, 23px);
+  line-height: 1.4;
+  letter-spacing: -0.021em;
+  max-width: 17em;
+  margin: 19% auto 12px;
+  text-wrap: balance;
+}
+.album .textlink {
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+.deviceArea {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.mobile {
+  position: relative;
+  width: min(100%, 345px);
+  aspect-ratio: 440/901;
+  filter: drop-shadow(0 20px 20px #11172725) drop-shadow(0 4px 4px #14192816);
+}
+.napoli-bezel,
+.glass {
+  position: absolute;
+}
+.napoli-bezel {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.glass {
+  inset: 1.6% 4.1%;
+  background: #f1f5fa;
+  border-radius: 18%/8.5%;
+  container-type: inline-size;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.status,
+.status span,
+.apptop,
+.apptop span,
+.payer,
+.payer span,
+.apphead,
+.person,
+.divide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.status {
+  height: 13%;
+  max-height: 14cqw;
+  padding: 0 7.7cqw 0 11cqw;
+  font-size: 4cqw;
+  color: #09090b;
+}
+.status span {
+  gap: 1cqw;
+}
+.status svg {
+  width: 4.7cqw;
+  height: 5cqw;
+  stroke-width: 2.6;
+}
+.status svg:last-child {
+  width: 6cqw;
+  height: 6cqw;
+}
+.appview {
+  padding: 0 5.3cqw;
+  animation: enter 0.35s ease;
+}
+.apptop {
+  height: 16cqw;
+}
+.apptop img {
+  width: 23cqw;
+  filter: brightness(0);
+}
+.apptop span {
+  gap: 1cqw;
+  font-size: 4.3cqw;
+}
+.apptop svg,
+.payer svg,
+.apphead svg,
+.person svg,
+.divide svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.expense {
+  margin-top: 2cqw;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6cqw;
+  height: 46cqw;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  text-shadow: 0 1px 6px #0005;
+}
+.expense .photo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.expense > div + div {
+  isolation: isolate;
+  width: 100%;
+  padding: 12cqw 5cqw 4cqw;
+  background: linear-gradient(transparent, rgba(0, 14, 30, 0.8));
+  font-size: 4.2cqw;
+}
+.expense b {
+  display: block;
+  font-size: 10cqw;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+.payer {
+  position: relative;
+  font-size: 4.25cqw;
+  padding: 4cqw 4.5cqw;
+  background: white;
+  border-radius: 4cqw;
+  margin: 3.2cqw 0 4cqw;
+  height: 15cqw;
+}
+.payer span,
+.apphead span {
+  color: var(--blue);
+  gap: 1cqw;
+}
+.payer select {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  font-size: 16px;
+}
+.payer:focus-within {
+  outline: 2px solid var(--blue);
+}
+.apphead {
+  padding: 2cqw 1cqw 3cqw;
+  font-size: 5.2cqw;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.apphead span {
+  font-size: 4cqw;
+  letter-spacing: -0.01em;
+}
+.napoli-people {
+  border-radius: 5cqw;
+  overflow: hidden;
+  background: white;
+}
+.person {
+  width: 100%;
+  height: 16.5cqw;
+  font-size: 4.25cqw;
+  padding: 0 3.5cqw;
+  gap: 2.5cqw;
+  line-height: 1.18;
+}
+.person + .person {
+  border-top: 1px solid #14192810;
+}
+.person[aria-pressed='false'] {
+  color: #666d79;
+}
+.person:focus-visible {
+  outline-offset: -3px;
+}
+button.person:hover {
+  background: #edf5ff;
+}
+.person:disabled {
+  cursor: default;
+}
+.avatar,
+.tick {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.avatar {
+  width: 10cqw;
+  height: 10cqw;
+  color: #162037;
+  font-weight: 700;
+}
+.a0 {
+  background: #adf3db;
+}
+.a1 {
+  background: #ffd4bd;
+}
+.a2 {
+  background: #b4d7ff;
+}
+.a3 {
+  background: #ffdf88;
+}
+.person .name {
+  margin-right: auto;
+  text-align: left;
+}
+.person small {
+  display: block;
+  font-size: 3.45cqw;
+  color: #58606b;
+  font-weight: 500;
+  margin-top: 0.4cqw;
+}
+.person b {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.receive b {
+  color: #047456;
+}
+.tick {
+  width: 6.5cqw;
+  height: 6.5cqw;
+  box-shadow: inset 0 0 0 1.4px #adb4bf;
+}
+.person[aria-pressed='true'] .tick {
+  background: var(--blue);
+  box-shadow: none;
+  color: white;
+}
+.tick svg {
+  stroke-width: 3;
+  width: 4cqw;
+}
+.divide {
+  position: absolute;
+  width: 89.4%;
+  left: 5.3%;
+  bottom: 10cqw;
+  justify-content: center;
+  gap: 3cqw;
+  color: white;
+  background: var(--ink);
+  height: 15.5cqw;
+  font-size: 4.9cqw;
+  border-radius: 99px;
+  font-weight: 650;
+}
+.divide:hover {
+  background: var(--blue);
+}
+/* After dinner */
+.evening,
+.napoli-invitation {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 47% 47%;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gap) 9%;
+}
+.evening {
+  background: #0757b9;
+  color: white;
+}
+.evening .eyebrow,
+.evening h2 em {
+  color: var(--mint);
+}
+.liveDot {
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.evening h2,
+.napoli-invitation h2 {
+  font-size: clamp(55px, 6.65vw, 122px);
+  margin-top: 0.33em;
+}
+.evening .lead {
+  max-width: 19em;
+}
+.thread {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65em;
+  font-size: clamp(16px, 1.55vw, 28px);
+  letter-spacing: -0.019em;
+}
+.bubble {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 510;
+  padding: 0.7em 1.1em 0.74em;
+  border-radius: 1.25em 1.25em 1.25em 0.25em;
+  line-height: 1.3;
+  box-shadow: 0 4px 10px #00215622;
+  position: relative;
+}
+.bubble b {
+  display: block;
+  font-size: 0.75em;
+  color: #006953;
+  margin-bottom: 0.16em;
+}
+.bubble time {
+  display: inline-block;
+  font-size: 0.6em;
+  color: #626777;
+  margin-left: 1em;
+  letter-spacing: 0;
+}
+.b2 {
+  margin-left: 7%;
+  transform: rotate(2deg);
+}
+.b2 b {
+  color: #bc4022;
+}
+.b3 {
+  margin-left: 2%;
+  transform: rotate(-2deg);
+}
+.b3 b {
+  color: #1752be;
+}
+.chatpizza {
+  width: 39%;
+  right: -8%;
+  top: -13%;
+  transform: rotate(14deg);
+  z-index: 1;
+}
+.reply {
+  align-self: flex-end;
+  margin-top: 1em;
+  min-height: 6.8em;
+  text-align: right;
+  width: 100%;
+}
+.reply small {
+  display: block;
+  margin-bottom: 0.7em;
+  font-weight: 600;
+  font-size: 0.75em;
+}
+.reply > div {
+  display: flex;
+  gap: 0.45em;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.reply button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.85em 1.04em;
+  border-radius: 2em;
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.83em;
+  letter-spacing: -0.02em;
+}
+.reply button:hover {
+  transform: translateY(-3px);
+  background: white;
+}
+.outgoing {
+  background: var(--mint);
+  width: fit-content;
+  margin-left: auto;
+  border-radius: 1.25em 1.25em 0.25em 1.25em;
+  align-items: center;
+  animation: enter 0.32s ease;
+}
+.reply p {
+  font-size: 0.86em;
+  margin-top: 0.7em;
+}
+.reply p button {
+  background: #ffffff20;
+  color: white;
+  padding: 0.7em;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+.reply p button:hover {
+  color: var(--ink);
+}
+/* Postcards */
+.postHeading,
+.paging,
+.napoli-postcard,
+.posttop,
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.paging {
+  gap: 1.25em;
+}
+.paging button,
+.up {
+  display: grid;
+  place-items: center;
+  border: 1px solid #14192850;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+}
+.paging button:hover,
+.up:hover {
+  background: var(--ink);
+  color: white;
+}
+.paging small {
+  font-size: 14px;
+}
+.napoli-postcard {
+  width: 91%;
+  margin: 7% auto 1%;
+  position: relative;
+  justify-content: center;
+}
+.cardfront {
+  width: 48%;
+  padding: 1.4%;
+  transform: rotate(-6deg);
+  position: relative;
+  animation: paper 0.44s ease both;
+}
+.cardfront img {
+  aspect-ratio: 1.28;
+  width: 100%;
+  object-fit: cover;
+}
+.cardfront span {
+  position: absolute;
+  right: 5%;
+  bottom: 7%;
+  font-size: 10px;
+  color: white;
+  text-shadow: 0 1px 5px black;
+}
+.cardback {
+  width: 58%;
+  min-height: clamp(345px, 28vw, 490px);
+  background: #fffdf5;
+  box-shadow:
+    0 2px 6px #48382919,
+    0 17px 40px #33251b16;
+  padding: 3.7% 5%;
+  position: relative;
+  transform: rotate(4deg);
+  margin-left: -5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: paper 0.48s ease both;
+}
+@keyframes paper {
+  from {
+    translate: 0 12px;
+    opacity: 0.35;
+  }
+}
+.posttop {
+  margin-bottom: 7%;
+  min-height: 3em;
+  position: relative;
+  color: var(--blue);
+}
+.posttop .souvenir {
+  width: 28%;
+  right: -6%;
+  top: -55%;
+  transform: rotate(6deg);
+  filter: none;
+}
+.posttop svg {
+  position: absolute;
+  width: 20%;
+  right: 9%;
+  top: 41%;
+  opacity: 0.6;
+}
+.cardback blockquote {
+  font-size: clamp(21px, 2.03vw, 36px);
+  line-height: 1.26;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.cardback > em {
+  font-size: clamp(27px, 2.5vw, 42px);
+  display: block;
+  color: var(--blue);
+  margin-top: 5%;
+}
+.napoli-questions {
+  padding-top: 2%;
+  display: grid;
+  grid-template-columns: 40% 54%;
+  justify-content: space-between;
+}
+.napoli-questions h2 {
+  font-size: clamp(44px, 4.6vw, 84px);
+}
+.napoli-questions details {
+  border-top: 1px solid var(--line);
+  font-size: clamp(18px, 1.45vw, 25px);
+}
+.napoli-questions details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.napoli-questions summary {
+  list-style: none;
+  padding: 1.24em 0;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+  justify-content: space-between;
+  gap: 1em;
+}
+.napoli-questions summary::-webkit-details-marker {
+  display: none;
+}
+.napoli-questions summary svg {
+  flex-shrink: 0;
+  transition: 0.25s;
+}
+.napoli-questions details[open] svg:first-child {
+  transform: rotate(45deg);
+}
+.napoli-questions details p {
+  color: #484c56;
+  letter-spacing: -0.02em;
+  font-size: 0.95em;
+  max-width: 34em;
+}
+.napoli-questions .textlink {
+  margin: 1em 0 1.7em;
+  font-size: 0.9em;
+}
+/* Departure */
+.napoli-invitation {
+  background: var(--mint);
+  padding-block: 0;
+  grid-template-columns: 53% 40%;
+}
+.napoli-invitation > div:first-child {
+  padding-block: 17%;
+}
+.napoli-invitation h2 {
+  font-size: clamp(64px, 7.3vw, 130px);
+}
+.napoli-invitation .lead {
+  max-width: 18em;
+  margin-top: 1em;
+}
+.napoli-invitation > div:first-child .pill {
+  margin-top: 2em;
+  padding: 1em 1.65em;
+  font-size: clamp(16px, 1.3vw, 21px);
+}
+.sendoff {
+  position: relative;
+  transform: rotate(9deg) translateY(12%);
+  padding: 4%;
+  text-align: center;
+}
+.sendoff em {
+  display: block;
+  padding: 2% 0;
+  font-size: clamp(25px, 3vw, 52px);
+  color: var(--blue);
+}
+.sendoff .souvenir {
+  width: 39%;
+  left: -20%;
+  top: -6%;
+  transform: rotate(-32deg);
+}
+footer.end {
+  display: block;
+  padding-block: 6% 2.5%;
+  letter-spacing: -0.015em;
+}
+.sitemap {
+  display: grid;
+  grid-template-columns: 36% 22% 21% 21%;
+  font-size: clamp(15px, 1.17vw, 20px);
+}
+.sitemap > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+.sitemap .brand img {
+  width: clamp(120px, 11vw, 205px);
+}
+.sitemap em {
+  font-size: 1.6em;
+  color: var(--blue);
+}
+.sitemap b {
+  margin-bottom: 0.55em;
+}
+.legal {
+  margin-top: 5%;
+  padding-top: 2%;
+  border-top: 1px solid var(--line);
+  gap: 2em;
+  font-size: clamp(14px, 1.05vw, 19px);
+  font-weight: 500;
+}
+.legal span {
+  margin-right: auto;
+}
+.up {
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --edge: 4%;
+  }
+  .evening,
+  .napoli-invitation {
+    padding-inline: 6%;
+  }
+  .chatpizza {
+    right: -10%;
+    width: 35%;
+  }
+  .cardback {
+    padding-block: 5%;
+  }
+  .posttop {
+    margin-bottom: 4%;
+  }
+  .napoli-questions {
+    grid-template-columns: 37% 58%;
+  }
+  .sitemap {
+    grid-template-columns: 29% 27% 21% 23%;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .diary {
+    grid-template-columns: 47% 47%;
+    row-gap: 36px;
+  }
+  .deviceArea {
+    grid-area: 1/2/3/3;
+  }
+  .album .print {
+    display: none;
+  }
+  .album {
+    margin: 0;
+    text-align: left;
+  }
+  .album p {
+    margin: 0 0 10px;
+    text-wrap: pretty;
+    max-width: 100%;
+  }
+  .diaryText {
+    position: relative;
+  }
+  .diaryText .ministicker {
+    display: block;
+    width: 35%;
+    right: -2%;
+    top: 10%;
+    transform: rotate(12deg);
+  }
+  .evening {
+    grid-template-columns: 42% 52%;
+  }
+  .thread {
+    font-size: 15px;
+  }
+  .chatpizza {
+    width: 31%;
+    right: -5%;
+    top: -19%;
+  }
+  .napoli-postcard {
+    width: 100%;
+  }
+  .sitemap {
+    font-size: 14px;
+  }
+  .posttop .souvenir {
+    top: -30%;
+  }
+}
+@media (min-width: 981px) {
+  .ministicker {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --edge: 4%;
+    --gap: 65px;
+  }
+  .diary,
+  .napoli-questions,
+  .evening,
+  .napoli-invitation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .diary {
+    max-width: 520px;
+  }
+  .diaryText {
+    position: relative;
+  }
+  .diaryText h2 {
+    font-size: clamp(48px, 12.7vw, 72px);
+    line-height: 0.98;
+  }
+  .ministicker {
+    width: 36%;
+    right: 0;
+    top: 3%;
+    transform: rotate(12deg);
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .diary .lead {
+    max-width: 24em;
+    margin-top: 1.05em;
+  }
+  .chapters {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 21px;
+    gap: 0;
+    border: 0;
+  }
+  .chapters button {
+    flex-direction: column;
+    gap: 3px;
+    font-size: clamp(13px, 3.8vw, 18px);
+    padding: 8px 0 11px;
+    border-bottom-width: 2px;
+  }
+  .chapters svg {
+    display: none;
+  }
+  .deviceArea {
+    width: 100%;
+  }
+  .mobile {
+    width: min(82vw, 315px, 100%);
+  }
+  .album {
+    margin: 24px 0 0;
+  }
+  .album .print {
+    display: none;
+  }
+  .album p {
+    margin: 0 auto 9px;
+    max-width: 21em;
+  }
+  .evening {
+    padding: 48px 6.2% 28px;
+    gap: 47px;
+  }
+  .evening h2 {
+    font-size: clamp(52px, 13vw, 74px);
+  }
+  .evening .lead {
+    max-width: 25em;
+  }
+  .thread {
+    font-size: clamp(14px, 3.7vw, 18px);
+    gap: 0.8em;
+    width: 100%;
+  }
+  .chatpizza {
+    right: -6%;
+    width: 30%;
+    top: -8%;
+  }
+  .bubble {
+    padding: 0.75em 1em;
+  }
+  .reply button {
+    font-size: 0.92em;
+    padding: 0.95em 0.9em;
+    gap: 0.45em;
+  }
+  .reply small {
+    font-size: 0.9em;
+  }
+  .reply {
+    min-height: 7.6em;
+  }
+  .postHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .letters h2,
+  .napoli-questions h2 {
+    font-size: clamp(41px, 10.45vw, 63px);
+  }
+  .letters {
+    position: relative;
+    padding-bottom: calc(var(--gap) + 60px);
+    max-width: 540px;
+  }
+  .paging {
+    position: absolute;
+    bottom: calc(var(--gap) - 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    gap: 22px;
+  }
+  .paging button {
+    width: 45px;
+    height: 45px;
+  }
+  .paging svg {
+    width: 21px;
+  }
+  .napoli-postcard {
+    width: 100%;
+    flex-direction: column;
+    margin: 10% 0 5%;
+  }
+  .cardfront {
+    width: 85%;
+    padding: 3%;
+    align-self: flex-start;
+    transform: rotate(-5deg) translateX(4%);
+  }
+  .cardfront img {
+    aspect-ratio: 1.42;
+  }
+  .cardfront span {
+    top: 8%;
+    bottom: auto;
+  }
+  .cardback {
+    width: 93%;
+    margin: -18% 0 0 auto;
+    padding: 7%;
+    min-height: 300px;
+    transform: rotate(3deg);
+  }
+  .cardback blockquote {
+    font-size: clamp(19px, 5.1vw, 25px);
+  }
+  .posttop {
+    margin-bottom: 8%;
+  }
+  .posttop .souvenir {
+    width: 32%;
+    top: -32%;
+  }
+  .posttop .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .napoli-questions {
+    gap: 32px;
+    padding-top: 34px;
+  }
+  .napoli-questions details {
+    font-size: 17px;
+  }
+  .napoli-questions summary svg {
+    width: 21px;
+  }
+  .napoli-invitation {
+    padding: 0 7%;
+    gap: 0;
+  }
+  .napoli-invitation > div:first-child {
+    padding: 48px 0 0;
+  }
+  .napoli-invitation h2 {
+    font-size: clamp(50px, 13.2vw, 80px);
+  }
+  .napoli-invitation > div:first-child .pill {
+    margin-top: 24px;
+  }
+  .sendoff {
+    width: 78%;
+    margin: -2% 1% 0 auto;
+    transform: rotate(8deg) translateY(17%);
+  }
+  .sendoff .souvenir {
+    top: 2%;
+  }
+  footer.end {
+    padding-block: 50px 20px;
+  }
+  .sitemap {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 14px;
+    font-size: 15px;
+  }
+  .sitemap > div:first-child,
+  .sitemap > div:last-child {
+    grid-column: 1/-1;
+  }
+  .sitemap > div:last-child {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+  .sitemap > div:last-child b {
+    width: 100%;
+  }
+  .sitemap em {
+    font-size: 21px;
+  }
+  .legal {
+    margin-top: 30px;
+    gap: 12px;
+    padding-top: 20px;
+    font-size: 12px;
+  }
+  .up {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 390px) {
+  .chatpizza {
+    top: -13%;
+    width: 26%;
+  }
+  .reply button {
+    font-size: 12px;
+  }
+  .reply > div {
+    gap: 5px;
+  }
+  .thread {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Fit the complete device on a laptop and keep the postcard clear of the quote. */
+@media (min-width: 761px) {
+  .mobile {
+    width: min(100%, 345px, max(286px, 42svh));
+  }
+  .diary {
+    scroll-margin-top: calc(-1 * var(--gap) + 10px);
+  }
+  .posttop {
+    min-height: clamp(72px, 6.6vw, 120px);
+    margin-bottom: 3%;
+  }
+  .posttop .souvenir {
+    width: 26%;
+    top: -21%;
+  }
+  .sendoff {
+    width: 91%;
+    margin-inline: auto;
+    transform: rotate(8deg);
+  }
+  .napoli-invitation {
+    padding-block: 3.4%;
+  }
+  .napoli-invitation > div:first-child {
+    padding-block: 9%;
+  }
+  .sendoff .souvenir {
+    top: 0;
+  }
+  .cardfront span {
+    left: 5%;
+    right: auto;
+  }
+}
+@media (max-width: 760px) {
+  .sendoff {
+    transform: rotate(7deg);
+    margin: 14% auto 13%;
+  }
+  .sendoff .souvenir {
+    width: 36%;
+    left: -17%;
+  }
+  .posttop .souvenir {
+    width: min(32%, 83px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1070px) {
+  .chatpizza {
+    width: 30%;
+    top: -21%;
+    right: -6%;
+  }
+}
+
+.activeprint figcaption {
+  margin: 0;
+  font-weight: 400;
+}
+.cardback blockquote {
+  margin: 0;
+  max-width: none;
+  text-wrap: wrap;
+}
+footer.end {
+  font-weight: 400;
+}
+footer.end .legal span {
+  flex: none;
+  color: inherit;
+}
+.topic-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0.8em;
+  padding: 0 0 1.8em;
+  font-size: 0.86em;
+}
+.topic-links a:hover {
+  text-decoration: underline;
+}
+.napoli-dialog {
+  margin: auto;
+  padding: clamp(20px, 4vw, 44px);
+  color: var(--ink);
+  border-radius: 26px;
+  width: min(510px, 94vw);
+  max-height: 90svh;
+  background: var(--paper);
+}
+.napoli-dialog::backdrop {
+  background: #07162e91;
+  backdrop-filter: blur(5px);
+}
+.napoli-dialog .dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #edf0ec;
+  border-radius: 100%;
+}
+.napoli-dialog h2 {
+  font-size: clamp(42px, 8vw, 60px);
+  margin: 24px 0;
+}
+.napoli-dialog .join-field {
+  border: 1px solid var(--line);
+}
+.napoli-dialog .join-field:focus-within {
+  outline: 2px solid var(--blue);
+}
+.napoli-dialog .privacy-link {
+  display: block;
+  margin-top: 1.4em;
+}
+@media (max-width: 470px) {
+  .napoli-dialog .join-field {
+    display: grid;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .napoli-dialog .join-field input {
+    padding: 14px 18px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: white;
+  }
+  .napoli-dialog .join-field input:focus {
+    outline: 2px solid var(--blue);
+  }
+  .napoli-dialog .join-field:focus-within {
+    outline: none;
+  }
+  .napoli-dialog .join-field button {
+    width: 100%;
+  }
+}

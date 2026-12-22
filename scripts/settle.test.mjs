@@ -94,3 +94,9 @@ test('guides match their worked examples and only reference existing pages', () 
     )
   }
 })
+
+test('Napoli demo keeps excluded guests at zero and assigns spare cents in list order', () => {
+  assert.deepEqual(allocate(9600, [1, 1, 0, 1]), [3200, 3200, 0, 3200])
+  assert.deepEqual(allocate(8250, [1, 1, 1, 1]), [2063, 2063, 2062, 2062])
+  assert.deepEqual(allocate(1800, [0, 0, 1, 0]), [0, 0, 1800, 0])
+})

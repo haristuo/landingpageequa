@@ -28,8 +28,16 @@ for (const id of ['', ...Object.keys(pages)]) {
     assert.ok(order.every((pos, i) => pos !== -1 && (!i || pos > order[i - 1])))
     assert.ok(html.includes('src="/iphone-frame.svg"'))
     const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
-    assert.ok(scene.includes('/dinner.webp'))
-    assert.doesNotMatch(scene, /<input|<button|€|Bootstour/)
+    const diary = html.split('id="features"')[1].split('</section>')[0]
+    for (const label of ['Frühstück', 'Bootstour', 'Abendessen', 'Aufteilen', 'Bezahlt von']) {
+      assert.ok(diary.includes(label), label)
+    }
+    assert.equal(diary.match(/class="person"/g)?.length, 4)
+    assert.ok(scene.includes('Mia und ich') && scene.includes('Wir beide und Nina'))
+    assert.doesNotMatch(scene, /<input|Bootstour/)
+    assert.ok(html.includes('aria-haspopup="dialog"') && html.includes('id="signup-title"'))
+    assert.ok(html.includes('type="email"') || html.includes('mailto:info@useequa.com?subject='))
+    assert.ok(html.includes('Nächste Karte') && html.includes('Vorherige Karte'))
     assert.ok(html.includes('Symbolfoto'))
   }
   assert.equal(html.match(/<h1>/g)?.length, 1)
