@@ -20,6 +20,7 @@ const home = [
    'Split bills for trips, groceries and meals with friends. See who owes whom and share the result for free in your browser, without an account.'],
 ]
 const titles = {
+  presse: ['Equa Presse – Kontakt, Logo und Rechenbeispiele', 'Equa press kit – Contact, logo and worked examples'],
   ...Object.fromEntries(Object.entries(library).map(([id, entry]) => [id, entry.title])),
   'spritkosten-teilen': ['Spritkosten mit Mitfahrern nach Teilstrecken teilen – Equa', 'Split fuel costs by distance for each passenger – Equa'],
   'ferienhaus-kosten': ['Ferienhauskosten nach Nächten aufteilen – Equa', 'Holiday rental calculator – Split costs by night – Equa'],
@@ -50,6 +51,18 @@ const titles = {
   'tricount-alternative': ['Tricount-Alternative für Reisen ohne Anmeldung – Equa', 'Tricount alternative for trips without sign-up – Equa'],
   'datenschutz': ['Datenschutz bei Equa – Rechner, Website und E-Mails', 'Equa privacy notice – Calculators, website and email'],
   'impressum': ['Impressum und Kontakt – Equa | useequa.com', 'Legal notice and contact details – Equa | useequa.com'],
+}
+
+export function preview(lang, id) {
+  const english = lang === 'en'
+  const rental = ['ferienhaus-aufteilen', 'ferienhaus-kosten', 'personennaechte', 'presse'].includes(id)
+  const kind = rental ? 'ferienhaus' : id === 'miete' ? 'miete' : 'equa'
+  const alts = {
+    ferienhaus: ['Der später anreisende Gast zahlt 60 € nach Belegung oder 72 € nach Personennächten.', 'The late guest pays €60 by nightly occupancy or €72 by guest nights.'],
+    miete: ['WG-Miete mit Nebenkosten für drei Zimmer mit 14, 18 und 22 Quadratmetern.', 'Rent and bills for three bedrooms measuring 14, 18 and 22 square metres.'],
+    equa: ['Equa – 29 kostenlose Rechner für gemeinsame Ausgaben.', 'Equa – 29 free calculators for splitting expenses.'],
+  }
+  return { image: origin + '/media/' + kind + '-' + lang + '.png', alt: alts[kind][Number(english)] }
 }
 
 export function metadata(lang, id) {
@@ -106,6 +119,15 @@ export function structuredData(lang, id) {
         ? '/dinner.webp' : '/riviera.webp'),
     }
   }
+  if (id === 'presse') {
+    page.mainEntity = {
+      '@type': 'Dataset', '@id': url + '#material', url: url + '#material',
+      name: l ? 'Holiday rental costs for late arrivals' : 'Ferienhauskosten bei späterer Anreise',
+      description: l ? '126 calculated examples comparing two ways to divide a holiday rental at €180 per night.' : '126 Modellrechnungen zu zwei Aufteilungen eines Ferienhauses für 180 € pro Nacht.',
+      inLanguage: lang, creator: { '@id': publisher }, datePublished: '2026-12-22',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: origin + '/media/ferienhaus-' + lang + '.csv' },
+    }
+  }
   if (id === 'equa-split') {
     page.mainEntity = {
       '@type': 'ItemList',
@@ -114,10 +136,10 @@ export function structuredData(lang, id) {
       })),
     }
   }
-  if (!id || id === 'ueber-uns' || id === 'impressum') {
+  if (!id || id === 'ueber-uns' || id === 'impressum' || id === 'presse') {
     graph.push({
       '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/',
-      logo: origin + '/equa-favicon.png', email: 'info@useequa.com',
+      logo: origin + '/media/equa.png', email: 'info@useequa.com',
       sameAs: ['https://www.instagram.com/use.equa/', 'https://www.linkedin.com/company/equaappsplitpaydone/'],
     })
   }

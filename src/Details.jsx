@@ -1,3 +1,4 @@
+import { Press } from './Press'
 import { SpecialCalculator } from './SpecialCalculator'
 import { Reading } from './Reading'
 import { library, readingGroups, furtherReading } from './library'
@@ -108,6 +109,7 @@ const relatedPages = {
   'splitwise-alternative': ['restaurant', 'taxi-teilen', 'rechner'],
   'tricount-alternative': ['reisen', 'ferienhaus-kosten', 'spritkosten-teilen'],
   'ueber-uns': ['equa-split', 'reisen', 'wg'],
+  presse: ['ferienhaus-aufteilen', 'personennaechte', 'miete'],
   pro: ['restaurant', 'einkauf-teilen', 'brunch'],
   hilfe: ['rechner', 'restaurant', 'miete'],
 }
@@ -279,11 +281,11 @@ export function Details({ id }) {
     ...(furtherReading[id] ?? []),
   ]
   const primary = reading && entry.related[0]
-  const action = hub ? '#topics'
+  const action = id === 'presse' ? '#material' : hub ? '#topics'
     : calculator || compare || special ? '#tool'
     : reading ? root + primary + (primary === 'equa-split' ? '/#topics' : '/#tool')
     : root + (pro ? 'restaurant/' : 'rechner/')
-  const actionLabel = hub || primary === 'equa-split' ? t('Alle Rechner', 'All calculators')
+  const actionLabel = id === 'presse' ? t('Zum Pressematerial', 'View press materials') : hub || primary === 'equa-split' ? t('Alle Rechner', 'All calculators')
     : calculator || compare || special ? t('Jetzt rechnen', 'Calculate now')
     : pro ? t('Rechnung aufteilen', 'Split a bill')
     : t('Rechner öffnen', 'Open calculator')
@@ -474,6 +476,7 @@ export function Details({ id }) {
           {(calculator || compare) && <Calculator kind={id} />}
           {example && <WorkedExample id={id} example={example} l={l} />}
           {id === 'hilfe' && <HelpQuestions t={t} />}
+          {id === 'presse' && <Press />}
           {id === 'ueber-uns' && (
             <article className="reading">
               <h2>{t('Was macht Equa?', 'What does Equa do?')}</h2>
@@ -490,6 +493,7 @@ export function Details({ id }) {
                   'Haris Turko is building Equa in Munich. The calculators on useequa.com are free to use without an account. The iPhone app is in development. Which bill did your group find hardest to split?',
                 )}
               </p>
+              <p><a href={root + 'presse/'}>{t('Presse, Logo und Grafiken', 'Press, logo and graphics')}</a></p>
               <a href="mailto:info@useequa.com">info@useequa.com ↗</a>
             </article>
           )}
@@ -514,7 +518,7 @@ export function Details({ id }) {
           )}
           {!hub && (
             <section className="related">
-              <h2>{entry || furtherReading[id] ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
+              <h2>{entry || furtherReading[id] || id === 'presse' ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
               {related.map((k) => (
                 <a key={k} href={root + k + '/'}>
                   {pages[k][0][l]}

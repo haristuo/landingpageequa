@@ -1,18 +1,21 @@
 import { useState } from 'react'
 import { translations } from './i18n'
 import { LanguageContext } from './LanguageContext'
-import { languageRoot, metadata, pagePath, route, structuredData } from './lib/seo'
+import { languageRoot, metadata, pagePath, preview, route, structuredData } from './lib/seo'
 
 function switchPublicPage(lang, id) {
   // Keep the open calculator, its unsaved inputs and the current section intact.
   const path = pagePath(lang, id)
   window.history.replaceState(window.history.state, '', path + location.search + location.hash)
   const { url, title, description } = metadata(lang, id)
+  const { image, alt } = preview(lang, id)
   document.title = title
   document.querySelector('link[rel="canonical"]').href = url
   for (const tag of document.querySelectorAll('meta[property], meta[name]')) {
     const key = tag.getAttribute('property') || tag.name
     if (key === 'og:url') tag.content = url
+    if (key === 'og:image' || key === 'twitter:image') tag.content = image
+    if (key === 'og:image:alt' || key === 'twitter:image:alt') tag.content = alt
     if (/^(og|twitter):title$/.test(key)) tag.content = title
     if (/^((og|twitter):)?description$/.test(key)) tag.content = description
   }

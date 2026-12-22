@@ -1,4 +1,5 @@
-import { metadata, origin, pagePath, structuredData } from '../src/lib/seo.js'
+import { asCSV } from './rental-cases.mjs'
+import { metadata, origin, pagePath, preview, structuredData } from '../src/lib/seo.js'
 import { pages } from '../src/pages.js'
 import { build } from 'vite'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -22,10 +23,12 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').r
 if (!shell.includes(slot)) throw Error('Missing root element')
 
 for (const lang of ['de', 'en']) {
+  await writeFile('dist/media/ferienhaus-' + lang + '.csv', asCSV(lang))
   const urls = []
   for (const id of ['', ...Object.keys(pages)]) {
     const path = pagePath(lang, id)
     const { url, title, description } = metadata(lang, id)
+    const { image, alt } = preview(lang, id)
     const alternates = ['de', 'en'].map(code =>
       '<link rel="alternate" hreflang="' + code + '" href="' + origin + pagePath(code, id) + '" />'
     ).join('\n    ')
@@ -37,6 +40,8 @@ for (const lang of ['de', 'en']) {
       .replace(/<link rel="canonical" [^>]+>/, () =>
         '<link rel="canonical" href="' + url + '" />\n    ' + alternates)
       .replace(/(property="og:url" content=")[^"]+/, '$1' + url)
+      .replace(/((?:og|twitter):image" content=")[^"]+/g, (_, key) => key + image)
+      .replace(/((?:og|twitter):image:alt" content=")[^"]+/g, (_, key) => key + escape(alt))
       .replace(/<title>.*?<\/title>/, () => '<title>' + escape(title) + '</title>')
       .replace(/((?:og:title|twitter:title)" content=")[^"]+/g, (_, key) => key + escape(title))
       .replace(/(description" content=")[^"]+/g, (_, key) => key + escape(description))

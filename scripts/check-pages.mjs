@@ -1,5 +1,5 @@
 import { calculatorAnswers } from '../src/calculatorAnswers.js'
-import { metadata, pagePath, structuredData } from '../src/lib/seo.js'
+import { metadata, pagePath, preview, structuredData } from '../src/lib/seo.js'
 import { guides } from '../src/guides.js'
 import { appStoreUrl } from '../src/lib/iphone.js'
 import { readFile } from 'node:fs/promises'
@@ -215,6 +215,26 @@ for (const lang of ['de', 'en']) {
     for (const anchor of ['rounding', id === 'restaurant' ? 'items' : 'guests']) {
       assert.ok(html.includes('href="' + root + 'hilfe/#' + anchor + '"'), id)
       assert.ok(help.includes('<details id="' + anchor + '"'), anchor)
+    }
+  }
+}
+
+// Every public social preview and press download must be present in the build.
+for (const lang of ['de', 'en']) {
+  for (const id of ['', ...Object.keys(pages)]) {
+    const html = await readFile('dist' + pagePath(lang,id) + 'index.html', 'utf8')
+    const { image, alt } = preview(lang,id)
+    for (const network of ['twitter', 'og']) {
+      assert.ok(html.includes('"' + network + ':image" content="' + image + '"'))
+      assert.ok(html.includes('"' + network + ':image:alt" content="' + alt + '"'))
+    }
+    const png = await readFile('dist' + new URL(image).pathname)
+    assert.equal(png.readUInt32BE(16),1200)
+    assert.equal(png.readUInt32BE(20),630)
+    if (id === 'presse') {
+      const downloads = [...html.matchAll(/href="https:\/\/useequa.com(\/media\/[^"]+)" download/g)]
+      assert.equal(downloads.length,5)
+      for (const [, path] of downloads) assert.ok((await readFile('dist'+path)).length > 1000)
     }
   }
 }

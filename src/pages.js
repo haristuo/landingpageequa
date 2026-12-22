@@ -107,6 +107,14 @@ export const pages = {
       'Find out how the calculators handle names and amounts, what happens when you share a result and how Equa processes website visits and email.',
     ],
   ],
+  presse: [
+    ['Presse', 'Press'],
+    ['Equa für |Redaktionen.', 'Equa |press kit.'],
+    [
+      'Pressekontakt, Logo und Grafiken von Equa. Vergleiche an 126 Beispielen, wie eine spätere Anreise den Kostenanteil im Ferienhaus verändert.',
+      'Equa press contact, logo and graphics. Explore 126 examples showing how arriving late affects a guest’s share of a holiday rental.',
+    ],
+  ],
   impressum: [
     ['Impressum', 'Legal notice'],
     ['Impressum', 'Legal notice'],
@@ -127,7 +135,7 @@ export const sections = [
   ],
   [
     ['Equa', 'Equa'],
-    ['ueber-uns', 'pro', 'hilfe'],
+    ['ueber-uns', 'pro', 'hilfe', 'presse'],
   ],
   [
     ['Vergleichen', 'Compare'],

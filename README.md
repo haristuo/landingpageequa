@@ -1,16 +1,43 @@
-# React + Vite
+# [Equa](https://useequa.com/) · Split. Pay. Done.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Deutsch** · Equa hilft Freunden, Paaren und WGs, gemeinsame Ausgaben zu teilen. Die [29 kostenlosen Rechner](https://useequa.com/equa-split/) funktionieren ohne Anmeldung im Browser. Trage ein, wer gezahlt hat und wer beteiligt war. Die Abrechnung lässt sich als Text teilen. Geld überweist ihr selbst.
 
-Currently, two official plugins are available:
+**English** · Equa helps friends, couples and flatmates split expenses. Choose from [29 free web calculators](https://useequa.com/en/equa-split/), enter who paid and who shared each cost, then send the result as text. No account is needed. You handle the payments.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Deutsch | English |
+| --- | --- |
+| [Wer schuldet wem wie viel?](https://useequa.com/rechner/) | [Who owes whom?](https://useequa.com/en/rechner/) |
+| [Rechnung nach Bestellung teilen](https://useequa.com/restaurant/) | [Split a restaurant bill by item](https://useequa.com/en/restaurant/) |
+| [Miete nach Zimmergröße aufteilen](https://useequa.com/miete/) | [Calculate rent by room size](https://useequa.com/en/miete/) |
+| [Ferienhaus bei später Anreise](https://useequa.com/ferienhaus-aufteilen/) | [Split a rental when someone arrives late](https://useequa.com/en/ferienhaus-aufteilen/) |
+| [Presse und Beispieldaten](https://useequa.com/presse/) | [Press kit and example data](https://useequa.com/en/presse/) |
 
-## React Compiler
+## Warum 60 € oder 72 €? / Why €60 or €72?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Zwei Nächte kosten je 180 €. Zwei Gäste bleiben beide Nächte, einer nur die zweite. Nach Belegung bezahlt der dritte Gast 180 € ÷ 3 = 60 €. Bei einem einheitlichen Preis pro Personennacht bezahlt er 360 € ÷ 5 = 72 €.
 
-## Expanding the ESLint configuration
+Two nights cost €180 each. Two people stay both nights and a third joins for one. Splitting each night among those present gives the late guest a €60 share. Dividing the full price across five guest nights gives that guest a €72 share.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The [reproducible examples](scripts/rental-cases.mjs) cover 126 combinations of group size, stay length and arrival day. They use modelled expenses, with no customer or booking data.
+
+## Development
+
+This repository contains the React and Vite website. Use Node.js 22.12+ and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Read [the style guide](STYLEGUIDE.md) before changing the interface. Check both languages before publishing.
+
+```sh
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
+The build prerenders German and English HTML and generates two sitemaps and two CSV files. [Automated checks](scripts/check-pages.mjs) validate localized links, metadata and visible answers. Private account and invitation paths stay out of the public sitemaps.
+
+[LinkedIn](https://www.linkedin.com/company/equaappsplitpaydone/) · [Instagram](https://www.instagram.com/use.equa/) · [Contact](mailto:info@useequa.com)
