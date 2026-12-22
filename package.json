@@ -8,7 +8,7 @@
     "build": "vite build && node scripts/prerender.mjs && node scripts/check-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test scripts/settle.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

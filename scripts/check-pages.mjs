@@ -47,3 +47,7 @@ const icon = await readFile('dist/equa-favicon.png')
 assert.equal(icon.readUInt32BE(16), 192)
 assert.equal(icon.readUInt32BE(20), 192)
 assert.ok((await readFile('dist/favicon.ico')).length > 100)
+
+const account = await readFile('dist/konto/index.html', 'utf8')
+assert.ok(account.includes('noindex,nofollow') && account.includes('no-referrer'))
+assert.ok(!sitemap.includes('/konto/') && !account.includes('localhost'))

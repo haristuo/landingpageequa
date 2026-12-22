@@ -1,0 +1,50 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+* { box-sizing: border-box }
+body {
+  color: #141928;
+  background: #e9f4f9;
+  font: 500 17px/1.5 "DM Sans Variable", sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: clamp(14px,4vw,36px);
+}
+main {
+  --side: clamp(21px,6.8vw,42px);
+  width: min(100%, 524px);
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 15px 48px -24px #06386b32;
+}
+header, .wordmark, footer { display: flex; align-items: center }
+header { padding: 21px var(--side); justify-content: space-between; border-bottom: 1px solid #e6eced }
+.wordmark { font-weight: 780; font-size: 30px; letter-spacing: -.06em; gap: 5px; margin-left: -4px; color: black }
+section { padding: 32px var(--side) 24px }
+p, h1 { margin: 0 }
+#label { font-size: 12px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: #075abb }
+h1 { margin-block: 16px 18px; font-size: clamp(30px,8.5vw,51px); line-height: 1.04; letter-spacing: -.058em; font-weight: 690; text-wrap: balance; overflow-wrap: anywhere }
+em { display: block; color: #075abb; font: italic 1.18em/1 "Instrument Serif",serif; letter-spacing: -.035em }
+#detail { color: #4d5261; text-wrap: pretty }
+.controls { padding: 0 var(--side) 30px }
+button, .controls a { font: inherit; cursor: pointer; border: 0; border-radius: 40px; font-weight: 680 }
+#language { background: #eef5fa; color: #141928; font-size: 14px; width: 44px; height: 44px }
+#confirm, .controls a { width: 100%; padding: 15px 12px; text-align: center; background: #141928; color: white; text-decoration: none }
+.controls a:not([hidden]) { display: block }
+#confirm:disabled { background: #dcf7ed; color: #0a403b }
+#confirm:enabled:hover, .controls a:hover { background: #075abb }
+:focus-visible { outline: 3px solid #8657fc; outline-offset: 3px }
+.sea { background: #dcf7ed url('/bootstour.webp') center 66%/cover; height: clamp(104px,30vw,166px) }
+footer { margin-top: 21px; gap: clamp(12px,4vw,24px); font-size: 14px; flex-wrap: wrap; justify-content: center }
+footer a { color: #4d5261; text-underline-offset: 3px }
+@media (max-width: 380px), (max-height: 640px) {
+  header { padding-block: 13px }
+  section { padding-block: 22px 18px }
+  .controls { padding-bottom: 21px }
+  body { font-size: 16px }
+}
