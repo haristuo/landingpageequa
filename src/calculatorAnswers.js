@@ -33,8 +33,8 @@ export const calculatorAnswers = {
   paare: {
     question: ['Wie teilen wir unsere Ausgaben 50/50?', 'How do we split expenses 50/50 as a couple?'],
     answer: [
-      'Wenn ihr alle Kosten halbiert, zahlt die Person mit den geringeren Auslagen die halbe Differenz. Lou hat 57,60 € für den Einkauf bezahlt, Alex 34 € fürs Abendessen. Von 91,60 € trägt jeder 45,80 €. Alex gibt Lou 11,80 €.',
-      'If you share everything equally, the person who spent less pays half the difference. Lou paid €57.60 for groceries and Alex paid €34 for dinner. Each owes half of €91.60, or €45.80. Alex sends Lou €11.80.',
+      'Wenn ihr alle Kosten halbiert, zahlt die Person mit den geringeren Auslagen die halbe Differenz. Lou hat 57,60 € für den Einkauf bezahlt, Alex 34 € fürs Abendessen. Von 91,60 € trägt jeder 45,80 €. Alex gibt Lou 11,80 €. Euer Einkommen spielt bei dieser Aufteilung keine Rolle.',
+      'If you share everything equally, the person who spent less pays half the difference. Lou paid €57.60 for groceries and Alex paid €34 for dinner. Each owes half of €91.60, or €45.80. Alex sends Lou €11.80. This calculation gives both partners an equal share regardless of income.',
     ],
     followUp: {
       question: ['Wie behandle ich einen privaten Einkauf?', 'How do I handle a personal purchase?'],

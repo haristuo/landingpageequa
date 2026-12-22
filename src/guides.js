@@ -22,8 +22,8 @@ export const guides = {
     ['Spritkosten teilen', 'Split fuel costs'],
     ['Ein Auto, |zwei Etappen.', 'One car, |two legs.'],
     [
-      'Wer steigt wo ein? Teile Benzin, Maut und Parkgebühren pro Etappe auf. Der Spritkostenrechner zeigt, wer nach der Fahrt noch Geld bekommt.',
-      'Split petrol, tolls and parking by leg of the trip. Select who was in the car for each stretch to see how much each passenger owes.',
+      'Teile Spritkosten mit Mitfahrern, die unterschiedlich weit fahren. Gib pro Teilstrecke die Kosten für Benzin und Maut ein und wähle die Mitfahrer aus.',
+      'Split fuel costs when passengers travel different distances. Enter petrol costs and tolls for each leg, then select who was in the car.',
     ],
     [
       'Wie teile ich die Spritkosten, wenn jemand später zusteigt?',
@@ -49,11 +49,11 @@ export const guides = {
     ['taxi-teilen', 'reisen', 'ferienhaus-kosten'],
   ),
   'ferienhaus-kosten': guide(
-    ['Ferienhaus aufteilen', 'Holiday rental'],
+    ['Ferienhauskosten teilen', 'Split rental costs'],
     ['Nicht alle bleiben |gleich lang.', 'Different stays, |one house.'],
     [
-      'Teile die Kosten der Ferienwohnung nach Anreise und Abreise auf. Im Rechner wählst du pro Nacht die Gäste aus und verteilst die Endreinigung separat.',
-      'Split a holiday rental when friends stay different numbers of nights. Choose guests for each night and decide who shares the cleaning fee.',
+      'Teile die Kosten der Ferienwohnung nach Nächten auf. Wähle für jede Nacht die anwesenden Gäste aus und verteile die Endreinigung separat.',
+      'Split a holiday rental when friends stay different numbers of nights. Divide each night’s price among the guests present and share the cleaning fee separately.',
     ],
     [
       'Wie teilen wir das Ferienhaus bei unterschiedlicher Aufenthaltsdauer?',
@@ -170,7 +170,7 @@ export const guides = {
     ['festival-kosten', 'grillabend', 'reisen'],
   ),
   'taxi-teilen': guide(
-    ['Taxikosten teilen', 'Taxi fare'],
+    ['Taxikosten teilen', 'Split a taxi fare'],
     ['Drei Stopps. |Ein Taxi.', 'Three stops. |One taxi.'],
     [
       'Teile eine Taxifahrt nach Ausstiegen. Gib die Kosten jeder Teilstrecke ein und sieh, wie viel die Mitfahrenden bis zu ihrem Stopp zahlen.',

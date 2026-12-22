@@ -5,49 +5,49 @@ export const pages = {
     ['Equa Split', 'Equa Split'],
     ['Was teilt |ihr heute?', 'What are you |splitting?'],
     [
-      'Ob eine Pizza für zwei oder ein Ferienhaus für acht, hier findest du den passenden Rechner. Alle funktionieren kostenlos im Browser, ohne Konto.',
-      'From pizza for two to a holiday home for eight, choose a calculator for your group. All Equa calculators are free to use online without an account.',
+      'Wähle aus 21 kostenlosen Rechnern für gemeinsame Ausgaben. Vom Essen zu zweit bis zum Ferienhaus für acht rechnest du direkt im Browser ohne Anmeldung.',
+      'Choose from 21 free bill splitters for meals, trips and shared living costs. Split a pizza for two or a holiday home for eight online without signing up.',
     ],
   ],
   ...Object.fromEntries(Object.entries(guides).map(([id, guide]) => [id, guide.page])),
   rechner: [
-    ['Kostenlose Rechner', 'Free calculators'],
+    ['Gruppenrechner', 'Group calculator'],
     ['Wer zahlt |wem?', 'Who owes |whom?'],
     [
-      'Mehrere Freunde haben bezahlt? Trag eure Ausgaben ein und wähle pro Posten aus, wer dabei war. Equa berechnet, wer wem noch Geld schuldet.',
-      'Several friends paid for the group? Enter each expense, choose who shared it and see who needs to pay whom. No sign-up needed.',
+      'Wer schuldet wem wie viel? Trage im Gruppenrechner ein, wer gezahlt hat und wer dabei war. Equa verrechnet eure Ausgaben kostenlos ohne Anmeldung.',
+      'Use the free group expense calculator to work out who owes whom. Enter who paid each bill and who shared it. No account needed.',
     ],
   ],
   reisen: [
-    ['Reisekosten', 'Travel'],
+    ['Reisekosten teilen', 'Split trip expenses'],
     ['Ein Tag am |Meer.', 'A day at |sea.'],
     [
-      'Rechne euren Urlaub mit Freunden ab. Trage Unterkunft, Essen und Ausflüge ein und teile die Kosten jeder Aktivität nur mit denen, die dabei waren.',
-      'Settle up after a group trip. Split accommodation, meals and activities among the people who joined in, even if a different friend paid each time.',
+      'Teile eure Reisekosten ohne Anmeldung. Trage für Unterkunft, Essen und Ausflüge jeweils ein, wer gezahlt hat und wer dabei war. So rechnet ihr den Urlaub ab.',
+      'Split travel expenses with friends without signing up. Enter who paid for each stay, meal or activity and select only the people who joined in.',
     ],
   ],
   paare: [
-    ['Für Paare', 'Couples'],
+    ['Ausgaben zu zweit', 'Couples’ expenses'],
     ['Deins, meins, |unseres.', 'Yours, mine, |ours.'],
     [
-      'Teilt eure Ausgaben zu zweit. Tragt ein, wer den Einkauf oder das Essen bezahlt hat. Equa berechnet, wie ihr die Kosten 50/50 ausgleicht.',
-      'Split shared expenses 50/50 with your partner. Enter what each of you paid for groceries, meals or a trip to see who owes the difference.',
+      'Teilt eure Ausgaben als Paar 50/50. Gebt ein, wer wie viel für euch beide bezahlt hat. Der Rechner zeigt, wer noch die halbe Differenz bekommt.',
+      'Split expenses 50/50 as a couple. Enter what each partner paid for groceries, meals or trips together to see who owes half the difference.',
     ],
   ],
   wg: [
-    ['Für WGs', 'Flatmates'],
+    ['WG-Kosten teilen', 'Split household bills'],
     ['Eine WG, |eine Rechnung.', 'One flat, |one bill.'],
     [
-      'Teilt Strom und Waschmittel in der ganzen WG, den Kaffee nur zu zweit. Der WG-Rechner zeigt, wer welchen Anteil zahlt und wer Geld zurückbekommt.',
-      'Share electricity and detergent across the flat, then split coffee between just two people. See each flatmate’s share and who needs paying back.',
+      'Teile laufende WG-Kosten wie Strom und Einkäufe. Wähle pro Ausgabe die Mitbewohner aus, die sich beteiligen. So zahlen nur die Kaffeetrinker den Kaffee.',
+      'Split household bills with flatmates. Share electricity and detergent across the flat, charge coffee only to those who drink it and see who gets paid back.',
     ],
   ],
   restaurant: [
-    ['Restaurant & Trinkgeld', 'Dinner & tip'],
+    ['Restaurant & Trinkgeld', 'Restaurant bill & tip'],
     ['Getrennt oder |zusammen?', 'Together or |separate?'],
     [
-      'Teile die Restaurantrechnung nach Bestellung. Wähle pro Gericht und Getränk die Gäste aus. Equa verteilt das Trinkgeld im Verhältnis zu ihren Anteilen.',
-      'Split the bill by what each guest ordered. Assign shared dishes and drinks to the right people and divide the tip in proportion to each person’s share.',
+      'Teile die Restaurantrechnung nach Bestellung auf. Wähle für jedes Gericht und Getränk die Gäste aus. Equa verteilt das Trinkgeld anteilig.',
+      'Split a restaurant bill by item. Select the guests who shared each dish or drink and split the tip in proportion to what each person ordered.',
     ],
   ],
   miete: [
@@ -86,7 +86,7 @@ export const pages = {
     ['Splitwise-Alternative', 'Splitwise alternative'],
     ['Eine Alternative zu |Splitwise.', 'An alternative to |Splitwise.'],
     [
-      'Ein Abendessen, ein Taxi und zwei Leute, die bezahlt haben. Rechne den Abend mit Equa kostenlos im Browser ab und schick das Ergebnis in den Gruppenchat.',
+      'Suchst du eine kostenlose Splitwise-Alternative ohne Anmeldung? Rechne Essen und Taxi im Browser ab und schick das Ergebnis in den Gruppenchat.',
       'One dinner, a taxi and two friends who paid. Use Equa as a free Splitwise alternative for a one-off bill and send the result to your group chat.',
     ],
   ],
@@ -94,7 +94,7 @@ export const pages = {
     ['Tricount-Alternative', 'Tricount alternative'],
     ['Eine Alternative zu |Tricount.', 'An alternative to |Tricount.'],
     [
-      'Alle Reisebelege liegen vor? Mit Equa kannst du die Urlaubskosten ohne Anmeldung verrechnen und die offenen Beträge als Nachricht teilen.',
+      'Eine Tricount-Alternative für das Ende der Reise. Rechne alle Belege ohne Anmeldung im Browser ab und teile die offenen Beträge als Nachricht.',
       'Have all your trip receipts? Use Equa as a Tricount alternative to settle travel costs in one sitting and share the balances without signing up.',
     ],
   ],

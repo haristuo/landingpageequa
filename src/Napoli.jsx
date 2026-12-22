@@ -237,10 +237,12 @@ function Diary() {
   )
 }
 function Chat({ n }) {
+  const { root } = useLang()
   const w = useWords()
   const [choice, answer] = useState(null)
   const m = stories[n]
   const { title, intro, messages, replies, answers } = m.chat
+  const [calculator, de, en] = m.calculator
   const [line, em] = w(...title)
   return (
     <>
@@ -253,7 +255,10 @@ function Chat({ n }) {
           <br />
           <em>{em}</em>
         </h2>
-        <p className="lead">{w(...intro)}</p>
+        <p className="lead">
+          {w(...intro)}{' '}
+          <a href={root + calculator + '/#tool'}><u>{w(de, en)}</u> ↗</a>
+        </p>
       </div>
       <div className="thread">
         <Souvenir n={n} cls="chatpizza" />
@@ -491,16 +496,16 @@ export function HomeFooter({ brand }) {
     [
       w('Entdecken', 'Explore'),
       ['#features', w('Die App', 'The app')],
-      ['reisen', w('Reisen', 'Trips')],
-      ['restaurant', w('Restaurant', 'Dining')],
-      ['wg', w('Wohngemeinschaft', 'Flatmates')],
+      ['reisen', w('Reisekosten', 'Trip expenses')],
+      ['restaurant', w('Restaurantrechnung', 'Restaurant bill')],
+      ['wg', w('WG-Kosten', 'Household bills')],
       ['paare', w('Paare', 'Couples')],
     ],
     [
       'Equa',
       ['ueber-uns', w('Über uns', 'About us')],
       ['hilfe', w('Hilfe', 'Help')],
-      ['rechner', w('Rechner', 'Calculator')],
+      ['rechner', w('Gruppenrechner', 'Group calculator')],
       ['miete', w('Miete teilen', 'Split rent')],
       ['pro', 'Equa Pro'],
     ],

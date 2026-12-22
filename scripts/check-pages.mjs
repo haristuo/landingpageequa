@@ -204,3 +204,16 @@ for (const lang of ['de', 'en']) {
     }
   }
 }
+
+// Cross-page links must land on an existing calculator or a specific help answer.
+for (const lang of ['de', 'en']) {
+  const root = pagePath(lang, '')
+  const help = await readFile('dist' + root + 'hilfe/index.html', 'utf8')
+  for (const id of ['restaurant', 'splitwise-alternative', 'tricount-alternative']) {
+    const html = await readFile('dist' + pagePath(lang, id) + 'index.html', 'utf8')
+    for (const anchor of ['rounding', id === 'restaurant' ? 'items' : 'guests']) {
+      assert.ok(html.includes('href="' + root + 'hilfe/#' + anchor + '"'), id)
+      assert.ok(help.includes('<details id="' + anchor + '"'), anchor)
+    }
+  }
+}

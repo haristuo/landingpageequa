@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { guides } from './guides'
@@ -7,59 +8,91 @@ import { calculatorAnswers } from './calculatorAnswers'
 
 const faq = [
   [
+    'guests',
     'Brauchen alle ein Konto oder die App?',
     'Does everyone need an account or the app?',
     'Nein. Eine Person kann die ganze Gruppe kostenlos im Browser abrechnen und das Ergebnis teilen. Niemand muss sich dafür anmelden. Die iPhone-App ist in Entwicklung. Für Android gibt es noch keinen Starttermin.',
     'No. One person can enter the group’s expenses in a browser and share the result for free. Nobody needs to sign up. The iPhone app is in development. There’s no release date for Android yet.',
   ],
   [
+    'start',
     'Wie starte ich meine eigene Gruppe?',
     'How do I start a group?',
     'Wähle „Leer starten“, gib die Namen ein und erfasse je Ausgabe den Betrag und die Person, die vorgestreckt hat. Tippe auf einen Namen unter „Für“, um ihn auszuschließen.',
     'Choose “Start blank”, enter names, then enter an amount and payer for each item. Tap a name under “For” to exclude them.',
   ],
   [
+    'payments',
     'Überweist Equa das Geld für mich?',
     'Does Equa transfer money for me?',
     'Nein. Der Rechner zeigt, wer wem noch Geld schuldet. Weil Equa alle Auslagen verrechnet, kann die Person, der du Geld überweist, eine andere sein als die, die dein Essen bezahlt hat.',
     'No. The calculator shows who should pay whom. You make the payments yourselves. Equa combines all expenses, so you might repay a different friend from the one who covered your meal.',
   ],
   [
+    'rounding',
     'Wo bleibt der letzte Cent?',
     'Where does the extra cent go?',
     'Bei 10 € für drei Personen sind es 3,34 €, 3,33 € und 3,33 €. Bei gleichem Rest erhält die erste Person in der Liste den zusätzlichen Cent auf ihren Anteil.',
     'Splitting €10 three ways gives €3.34, €3.33 and €3.33. Ties are settled in list order.',
   ],
   [
+    'edit',
     'Kann meine Gruppe mitbearbeiten?',
     'Can others edit the split?',
     'Nur du bearbeitest die Rechnung in diesem Tab. Kopiere oder teile das Ergebnis vor dem Schließen. Die Empfänger sehen eine Textnachricht.',
     'Only you edit the split in this tab. Copy or share before closing. Recipients receive a text summary.',
   ],
   [
+    'save',
     'Wie sichere ich das Ergebnis?',
     'How do I keep a copy of the result?',
     'Kopiere die Abrechnung vor dem Schließen des Tabs in eine Notiz oder teile sie als Nachricht. Der Rechner speichert keine Gruppenliste. Wer den Text bekommt, sieht die Namen und Beträge.',
     'Copy the result into a note or share it as a message before closing the tab. The calculator doesn’t save a group ledger. Anyone who receives the summary can see the names and amounts.',
   ],
   [
+    'items',
     'Wie teile ich ein Gericht nur mit einem Teil der Gruppe?',
     'How do I split a dish between just a few people?',
     'Lege für das Gericht einen eigenen Posten an. Lass unter „Für“ nur die Namen der Gäste ausgewählt, die es bestellt haben. Unter „Bezahlt von“ bleibt die Person, die die Rechnung übernommen hat.',
     'Add the dish as a separate item. Under “For”, select only the guests who ordered it. Under “Paid by”, keep the person who covered the bill.',
   ],
   [
+    'email',
     'Wie melde ich mich ab?',
     'How do I unsubscribe?',
     'Schreib von deiner eingetragenen Adresse an info@useequa.com und sag uns, ob du die Startinfo, die Produktupdates oder beides abbestellen möchtest.',
     'Email info@useequa.com from your registered address and tell us whether you want to stop the launch email, product updates or both.',
   ],
 ]
-function WorkedExample({ example, l }) {
+function WorkedExample({ example, l, id }) {
+  const { root } = useLang()
   return (
     <article className="reading">
       <h2>{example.question[l]}</h2>
       <p>{example.answer[l]}</p>
+      {id === 'reisen' && (
+        <p>
+          {l ? 'Did someone arrive later? ' : 'Jemand ist später angereist? '}
+          <a href={root + 'ferienhaus-kosten/'}>
+            {l ? 'Split the rental by night' : 'Teile die Ferienhauskosten nach Nächten'}
+          </a>
+          {l ? '. If passengers changed, ' : '. Bei wechselnden Mitfahrern kannst du die '}
+          <a href={root + 'spritkosten-teilen/'}>
+            {l ? 'split fuel costs by leg' : 'Spritkosten pro Etappe aufteilen'}
+          </a>.
+        </p>
+      )}
+      {id === 'restaurant' && (
+        <p>
+          <a href={root + 'hilfe/#items'}>
+            {l ? 'How to select guests for each dish' : 'Gäste pro Gericht auswählen'}
+          </a>
+          {' · '}
+          <a href={root + 'hilfe/#rounding'}>
+            {l ? 'How rounding works' : 'Restcent verteilen'}
+          </a>
+        </p>
+      )}
       <details>
         <summary>{example.followUp.question[l]}</summary>
         <p>{example.followUp.answer[l]}</p>
@@ -182,6 +215,32 @@ function Legal({ privacy, de }) {
     </article>
   )
 }
+function HelpQuestions({ t }) {
+  useEffect(() => {
+    const reveal = () => {
+      const target = document.getElementById(location.hash.slice(1))
+      if (!target?.matches('.questions details')) return
+      target.open = true
+      target.scrollIntoView({ behavior: 'instant' })
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [])
+
+  return (
+    <article className="reading questions">
+      {faq.map(([key, q, en, a, answer]) => (
+        <details key={key} id={key}>
+          <summary>{t(q, en)}</summary>
+          <p>{t(a, answer)}</p>
+        </details>
+      ))}
+      <a href="mailto:info@useequa.com">info@useequa.com ↗</a>
+    </article>
+  )
+}
+
 export function Details({ id }) {
   const { root, lang } = useLang()
   const de = lang === 'de',
@@ -269,16 +328,27 @@ export function Details({ id }) {
                       ' tracks ongoing group balances and supports splits by percentage or shares. Equa’s web calculator divides each item equally among the people you select. You can send the result as a text summary.',
                     )}
                   </p>
+                  <p>
+                    <a href="https://www.splitwise.com/pro">Splitwise Pro</a>
+                    {t(' bietet einen Belegscan. Im ', ' offers receipt scanning. In the ')}
+                    <a href={root + 'restaurant/#tool'}>
+                      {t('Restaurantrechner von Equa', 'Equa restaurant bill splitter')}
+                    </a>
+                    {t(
+                      ' trägst du Speisen und Getränke von Hand ein. Für Equa Pro ist ein Scanner geplant.',
+                      ' you enter dishes and drinks by hand. Receipt scanning is planned for Equa Pro.',
+                    )}
+                  </p>
                 </>
               ) : (
                 <>
                   <h2>{t('Gemeinsam unterwegs eintragen oder am Ende abrechnen?', 'Log expenses together or settle up after the trip?')}</h2>
                   <p>
-                    {t('In ', 'In ')}
+                    {'In '}
                     <a href="https://help.tricount.com/en/articles/tricount-faqs">Tricount</a>
                     {t(
-                      ' kann jeder in der Gruppe unterwegs eigene Ausgaben ergänzen. Wenn eure Belege schon vorliegen, kann eine Person sie hier in Equa abrechnen. Teilt das Ergebnis vor dem Schließen des Tabs. Es ist eine Nachricht, keine gemeinsam bearbeitbare Liste.',
-                      ' everyone in the group can add expenses along the way. If you already have the receipts, one person can enter them here in Equa. Share the result before closing the tab. Your friends receive a text summary. Only you can edit the entries in your tab.',
+                      ' kann jeder in der Gruppe eigene Ausgaben ergänzen. Auch ungleiche Anteile sind möglich. Wenn eure Belege schon vorliegen, kann eine Person sie hier in Equa abrechnen. Teilt das Ergebnis vor dem Schließen des Tabs. Es ist eine Nachricht, keine gemeinsam bearbeitbare Liste.',
+                      ' everyone can add expenses along the way and assign unequal shares. If you already have the receipts, one person can enter them here in Equa. Share the result before closing the tab. Your friends receive a text summary. Only you can edit the entries in your tab.',
                     )}
                   </p>
                   <p>
@@ -306,6 +376,19 @@ export function Details({ id }) {
                   )}
                 </p>
               </details>
+              <p>
+                <a href={root + 'hilfe/#guests'}>
+                  {t('Brauchen Gäste ein Konto?', 'Do guests need an account?')}
+                </a>
+                {' · '}
+                <a href={root + 'hilfe/#rounding'}>
+                  {t('Wer zahlt den letzten Cent?', 'Who pays the extra cent?')}
+                </a>
+              </p>
+              <small>
+                {t('Anbieterangaben geprüft am ', 'Provider information checked on ')}
+                <time dateTime="2026-12-22">{t('22. Dezember 2026', '22 December 2026')}</time>
+              </small>
             </article>
           )}
           {hub && (
@@ -350,20 +433,10 @@ export function Details({ id }) {
               </article>
             </>
           )}
-          {guide && <WorkedExample example={guide} l={l} />}
+          {guide && <WorkedExample id={id} example={guide} l={l} />}
           {(calculator || compare) && <Calculator kind={id} />}
-          {example && <WorkedExample example={example} l={l} />}
-          {id === 'hilfe' && (
-            <article className="reading questions">
-              {faq.map(([q, en, a, answer]) => (
-                <details key={q}>
-                  <summary>{t(q, en)}</summary>
-                  <p>{t(a, answer)}</p>
-                </details>
-              ))}
-              <a href="mailto:info@useequa.com">info@useequa.com ↗</a>
-            </article>
-          )}
+          {example && <WorkedExample id={id} example={example} l={l} />}
+          {id === 'hilfe' && <HelpQuestions t={t} />}
           {id === 'ueber-uns' && (
             <article className="reading">
               <h2>{t('Was macht Equa?', 'What does Equa do?')}</h2>

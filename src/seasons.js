@@ -2,6 +2,7 @@ export const stories = [
   {
     id: '01-wg',
     sign: 'berlin',
+    calculator: ['einkauf-teilen', 'WG-Einkauf aufteilen', 'Split a grocery bill'],
     city: ['Berlin', 'Berlin'],
     season: ['Herbst', 'Autumn'],
     time: '18:10',
@@ -34,6 +35,7 @@ export const stories = [
   {
     id: '02-trattoria',
     sign: 'napoli',
+    calculator: ['restaurant', 'Restaurantrechnung teilen', 'Split a restaurant bill'],
     city: ['Neapel', 'Naples'],
     season: ['Sommer', 'Summer'],
     time: '20:30',
@@ -66,6 +68,7 @@ export const stories = [
   {
     id: '03-muenchen',
     sign: 'muenchen',
+    calculator: ['rechner', 'Gruppenausgaben teilen', 'Split group expenses'],
     city: ['München', 'Munich'],
     season: ['Winter', 'Winter'],
     time: '17:45',
@@ -104,6 +107,7 @@ export const stories = [
   {
     id: '04-koh-tao',
     sign: 'koh-tao',
+    calculator: ['reisen', 'Reisekosten aufteilen', 'Split trip expenses'],
     city: ['Koh Tao', 'Koh Tao'],
     season: ['Frühling', 'Spring'],
     time: '09:15',
