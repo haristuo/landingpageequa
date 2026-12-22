@@ -185,20 +185,63 @@ h1 em {
   text-wrap: balance;
 }
 .ticket {
-  background: #ffffffec;
+  background: #fffef9f5;
   color: var(--ink);
-  border: 1px solid #fff9;
+  border: 1px solid #fffc;
   backdrop-filter: blur(14px);
-  gap: 14px;
-  padding: 14px 19px 14px 14px;
+  gap: 16px;
+  padding: 0 15px 0 0;
   position: absolute;
   right: 3%;
   bottom: 6%;
-  border-radius: 22px;
-  box-shadow: 0 12px 40px #0f173329;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px #081c3a30;
   animation: enter 0.66s 0.18s ease-out backwards;
 }
-.boat,
+.ticket-photo {
+  flex: none;
+  width: 72px;
+  height: 78px;
+  margin: -5px 0 -5px -5px;
+  border: 5px solid white;
+  border-bottom-width: 11px;
+  border-radius: 3px;
+  box-shadow: 0 3px 9px #15223835;
+  transform: rotate(-8deg);
+  transition: transform 0.25s ease-out;
+}
+.ticket-copy {
+  display: grid;
+  gap: 4px;
+  line-height: 1.2;
+}
+.ticket small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--blue);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+}
+.ticket b {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  font-weight: 660;
+}
+.ticket-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--mint);
+  border-radius: 50%;
+}
+.ticket-arrow svg {
+  transition: transform 0.25s ease-out;
+}
 .controls button,
 footer > a:last-child {
   display: grid;
@@ -207,21 +250,6 @@ footer > a:last-child {
   width: 46px;
   height: 46px;
   background: #d6edff;
-}
-.ticket b,
-.ticket small {
-  display: block;
-  font-size: 16px;
-  letter-spacing: -0.028em;
-  font-weight: 670;
-}
-.ticket small {
-  font-size: 13px;
-  font-weight: 500;
-  color: #505669;
-}
-.ticket > svg {
-  margin-left: 3px;
 }
 .content {
   margin: 0 auto;
@@ -663,6 +691,12 @@ footer .brand img {
   .ticket:hover {
     transform: translateY(-3px);
   }
+  .ticket:hover .ticket-photo {
+    transform: rotate(-3deg) translateY(-2px);
+  }
+  .ticket:hover .ticket-arrow svg {
+    transform: rotate(45deg);
+  }
   .dark:hover {
     background: #34384b;
   }
@@ -690,10 +724,16 @@ footer .brand img {
     object-position: 60% center;
   }
   .ticket {
-    gap: 10px;
-    padding: 10px 14px;
-    bottom: 4%;
-    border-radius: 18px;
+    gap: 13px;
+    padding-right: 12px;
+    bottom: 5%;
+  }
+  .ticket-photo {
+    width: 64px;
+    height: 70px;
+  }
+  .ticket b {
+    font-size: 16px;
   }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -747,9 +787,6 @@ footer .brand img {
   }
   .device {
     width: 53%;
-  }
-  .ticket b {
-    font-size: 14px;
   }
 }
 @media (max-width: 760px) {
@@ -812,21 +849,19 @@ footer .brand img {
   }
   .ticket {
     right: auto;
-    bottom: 2.4%;
-    width: min(92%, 350px);
-    justify-content: space-between;
-    padding: 9px 14px;
-    gap: 8px;
+    bottom: 3.5%;
+    max-width: 90%;
+    margin-left: 5px;
   }
   .ticket small {
-    font-size: 12px;
+    font-size: 10px;
   }
-  .boat {
-    height: 38px;
-    width: 38px;
+  .ticket b {
+    font-size: 15px;
   }
-  .boat svg {
-    width: 20px;
+  .ticket-arrow {
+    width: 32px;
+    height: 32px;
   }
   .signup {
     grid-template-columns: minmax(0, 1fr);
@@ -949,11 +984,16 @@ footer .brand img {
     width: 17px;
   }
   .ticket {
-    gap: 6px;
-    padding: 8px 10px;
+    gap: 10px;
+    padding-right: 9px;
   }
-  .ticket small {
-    font-size: 11px;
+  .ticket b {
+    font-size: 14px;
+  }
+  .ticket-photo {
+    width: 56px;
+    height: 62px;
+    border-width: 4px 4px 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

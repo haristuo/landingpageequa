@@ -244,7 +244,7 @@ function Chat({ n }) {
   const { title, intro, messages, replies, answers } = m.chat
   const [line, em] = w(...title)
   return (
-    <section id="how-it-works" className="evening">
+    <>
       <div className="question">
         <p className="eyebrow">
           <MapPin size={16} /> {w(...m.city)} · {m.time}
@@ -297,7 +297,7 @@ function Chat({ n }) {
           )}
         </div>
       </div>
-    </section>
+    </>
   )
 }
 function Post() {
@@ -537,7 +537,9 @@ export function Seasons({ selected, select }) {
       <Diary />
       <div className={'year season-' + stories[selected].sign}>
         <Cinema selected={selected} select={select} />
-        <Chat key={selected} n={selected} />
+        <section id="how-it-works" className="evening" tabIndex={-1}>
+          <Chat key={selected} n={selected} />
+        </section>
         <Post />
         <FAQ />
         <Download n={selected} />
