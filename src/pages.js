@@ -5,8 +5,8 @@ export const pages = {
     ['Equa Split', 'Equa Split'],
     ['Was teilt |ihr heute?', 'What are you |splitting?'],
     [
-      'Mit Equa Split findest du den passenden Rechner für euren Tisch, eure Reise oder eure WG. Kostenlos auf useequa.com, ohne Anmeldung.',
-      'Find an Equa Split calculator for your table, trip or home. Free on useequa.com, no account needed.',
+      'Ob eine Pizza für zwei oder ein Ferienhaus für acht, hier findest du den passenden Rechner. Alle funktionieren kostenlos im Browser, ohne Konto.',
+      'From pizza for two to a holiday home for eight, choose a calculator for your group. All Equa calculators are free to use online without an account.',
     ],
   ],
   ...Object.fromEntries(Object.entries(guides).map(([id, guide]) => [id, guide.page])),
@@ -14,104 +14,104 @@ export const pages = {
     ['Kostenlose Rechner', 'Free calculators'],
     ['Wer zahlt |wem?', 'Who owes |whom?'],
     [
-      'Probier die Bootstour aus oder starte eine eigene Abrechnung. Alle Rechner funktionieren kostenlos und ohne Konto.',
-      'Try the boat trip or start your own split. Every calculator is free to use without an account.',
+      'Mehrere Freunde haben bezahlt? Trag eure Ausgaben ein und wähle pro Posten aus, wer dabei war. Equa berechnet, wer wem noch Geld schuldet.',
+      'Several friends paid for the group? Enter each expense, choose who shared it and see who needs to pay whom. No sign-up needed.',
     ],
   ],
   reisen: [
     ['Reisekosten', 'Travel'],
     ['Ein Tag am |Meer.', 'A day at |sea.'],
     [
-      'Liv bucht das Boot, Ben übernimmt das Essen und Ada das Taxi. Trag eure Reisekosten ein und sieh, wer noch etwas bekommt.',
-      'Liv books the boat, Ben covers dinner and Ada pays for the taxi. Enter your travel expenses to see who gets money back.',
+      'Rechne euren Urlaub mit Freunden ab. Trage Unterkunft, Essen und Ausflüge ein und teile die Kosten jeder Aktivität nur mit denen, die dabei waren.',
+      'Settle up after a group trip. Split accommodation, meals and activities among the people who joined in, even if a different friend paid each time.',
     ],
   ],
   paare: [
     ['Für Paare', 'Couples'],
     ['Deins, meins, |unseres.', 'Yours, mine, |ours.'],
     [
-      'Eine Person zahlt den Einkauf, die andere das Abendessen. Teilt die Kosten für zwei und verrechnet beide Zahlungen.',
-      'One of you buys groceries, the other pays for dinner. Split the costs for two and offset what you each paid.',
+      'Teilt eure Ausgaben zu zweit. Tragt ein, wer den Einkauf oder das Essen bezahlt hat. Equa berechnet, wie ihr die Kosten 50/50 ausgleicht.',
+      'Split shared expenses 50/50 with your partner. Enter what each of you paid for groceries, meals or a trip to see who owes the difference.',
     ],
   ],
   wg: [
     ['Für WGs', 'Flatmates'],
     ['Eine WG, |eine Rechnung.', 'One flat, |one bill.'],
     [
-      'Wer hat den Strom bezahlt und wer das Waschmittel? Wähle für jede Ausgabe aus, wer sich beteiligt.',
-      'Who paid for electricity and who bought detergent? Choose who shares each expense.',
+      'Teilt Strom und Waschmittel in der ganzen WG, den Kaffee nur zu zweit. Der WG-Rechner zeigt, wer welchen Anteil zahlt und wer Geld zurückbekommt.',
+      'Share electricity and detergent across the flat, then split coffee between just two people. See each flatmate’s share and who needs paying back.',
     ],
   ],
   restaurant: [
     ['Restaurant & Trinkgeld', 'Dinner & tip'],
     ['Getrennt oder |zusammen?', 'Together or |separate?'],
     [
-      'Ordne Gerichte den Gästen zu und ergänze das Trinkgeld. Wer nur ein Getränk hatte, zahlt auch nur dafür.',
-      'Assign each dish to your guests and add a tip. Anyone who only had a drink pays just for that.',
+      'Teile die Restaurantrechnung nach Bestellung. Wähle pro Gericht und Getränk die Gäste aus. Equa verteilt das Trinkgeld im Verhältnis zu ihren Anteilen.',
+      'Split the bill by what each guest ordered. Assign shared dishes and drinks to the right people and divide the tip in proportion to each person’s share.',
     ],
   ],
   miete: [
     ['WG-Mietrechner', 'Rent calculator'],
     ['Wie viel kostet |mein Zimmer?', 'What’s my |rent?'],
     [
-      'Wir teilen die Kaltmiete nach Fläche auf. Gemeinschaftsflächen und Nebenkosten zählen für alle zu gleichen Teilen.',
-      'We split rent by floor area. Everyone gets an equal share of common space and utilities.',
+      'Berechne die WG-Miete nach Zimmergröße. Gib Kaltmiete, Nebenkosten und Flächen ein. Der Rechner teilt Gemeinschaftsräume und Nebenkosten gleich auf.',
+      'Calculate rent by bedroom size. Enter the rent, utilities and floor areas to give each flatmate an equal share of common space and bills.',
     ],
   ],
   'ueber-uns': [
     ['Über uns', 'About us'],
     ['Der Tag bleibt. |Die Rechnung geht.', 'Keep the day. |Settle the bill.'],
     [
-      'Equa entsteht in München für alle, die sich nach dem Urlaub lieber an den Sprung ins Wasser erinnern als an offene Beträge.',
-      'We’re building Equa in Munich for people who would rather remember the dive than the outstanding bills.',
+      'Haris Turko entwickelt Equa in München. Mit Equa seht ihr nach dem Urlaub, wer noch Geld zurückbekommt und wer wem etwas schuldet.',
+      'Haris Turko is building Equa in Munich for friends who would rather remember the trip than keep track of who paid for every meal.',
     ],
   ],
   hilfe: [
     ['FAQ & Hilfe', 'FAQ & help'],
     ['Noch |Fragen?', 'Any |questions?'],
     [
-      'Hier findest du Antworten zum Rechner und zur iOS-App.',
-      'Find answers about the calculators and the iOS app.',
+      'Wie startest du eine Abrechnung, wohin geht der letzte Cent und wie teilst du das Ergebnis? Hier findest du Hilfe zu den Equa-Rechnern und zur iPhone-App.',
+      'Learn how to split a bill in Equa, check rounding, share your results and contact support. Find out what works in the browser and what’s coming to iPhone.',
     ],
   ],
   pro: [
     ['Equa Pro', 'Equa Pro'],
     ['Aus dem Beleg |zur Rechnung.', 'From receipt |to split.'],
     [
-      'Ein langer Kassenbon, fünf Freunde und zwei geteilte Vorspeisen. Dafür entwickeln wir Equa Pro.',
-      'A long receipt, five friends and two shared starters. That’s what we’re building Equa Pro for.',
+      'Für Equa Pro planen wir einen Belegscanner und eine Währungsumrechnung. Rechnungen kannst du heute schon kostenlos im Browser von Hand aufteilen.',
+      'Receipt scanning and currency conversion are planned for Equa Pro. You can already enter a bill by hand and split it for free in your browser.',
     ],
   ],
   'splitwise-alternative': [
     ['Splitwise-Alternative', 'Splitwise alternative'],
     ['Eine Alternative zu |Splitwise.', 'An alternative to |Splitwise.'],
     [
-      'Für ein Wochenende mit Freunden reicht oft eine einmalige Abrechnung. Hier kannst du sie direkt im Browser erstellen.',
-      'For a weekend away, a one-off settlement can be enough. Try it directly in your browser.',
+      'Ein Abendessen, ein Taxi und zwei Leute, die bezahlt haben. Rechne den Abend mit Equa kostenlos im Browser ab und schick das Ergebnis in den Gruppenchat.',
+      'One dinner, a taxi and two friends who paid. Use Equa as a free Splitwise alternative for a one-off bill and send the result to your group chat.',
     ],
   ],
   'tricount-alternative': [
     ['Tricount-Alternative', 'Tricount alternative'],
     ['Eine Alternative zu |Tricount.', 'An alternative to |Tricount.'],
     [
-      'Du hast alle Belege schon vor dir? Verteile die Kosten für eine Reise, zu zweit oder in der WG direkt auf dieser Seite.',
-      'Already have all the receipts? Split costs for a trip, as a couple or with flatmates right here.',
+      'Alle Reisebelege liegen vor? Mit Equa kannst du die Urlaubskosten ohne Anmeldung verrechnen und die offenen Beträge als Nachricht teilen.',
+      'Have all your trip receipts? Use Equa as a Tricount alternative to settle travel costs in one sitting and share the balances without signing up.',
     ],
   ],
   datenschutz: [
     ['Datenschutz', 'Privacy'],
     ['Deine |Daten.', 'Your |data.'],
     [
-      'Diese Hinweise gelten für useequa.com, die Rechner und den E-Mail-Versand.',
-      'This notice covers useequa.com, its calculators and email communications.',
+      'Was passiert mit Namen und Beträgen im Rechner? Hier erfährst du, welche Daten beim Besuch von useequa.com, beim Teilen und beim E-Mail-Versand anfallen.',
+      'Find out how the calculators handle names and amounts, what happens when you share a result and how Equa processes website visits and email.',
     ],
   ],
   impressum: [
     ['Impressum', 'Legal notice'],
     ['Impressum', 'Legal notice'],
     [
-      'Angaben gemäß § 5 DDG für useequa.com.',
-      'Provider information for useequa.com under section 5 DDG.',
+      'Wer betreibt useequa.com? Hier findest du den Namen, die Anschrift in München und die E-Mail-Adresse des Anbieters gemäß § 5 DDG.',
+      'Who runs useequa.com? Find the operator’s name, postal address in Munich and contact email under section 5 DDG.',
     ],
   ],
 }

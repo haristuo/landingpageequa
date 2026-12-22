@@ -363,31 +363,40 @@ function FAQ() {
   const w = useWords()
   const items = [
     [
-      w('Wie teilen wir unsere erste Rechnung?', 'How do we split our first bill?'),
+      w('Was ist Equa?', 'What is Equa?'),
       w(
-        'Erstelle eine Gruppe, lade deine Freunde ein und trage die Ausgabe ein. Wähle aus, wer bezahlt hat und wer sich beteiligt. Equa zeigt euch die Anteile.',
-        'Create a group, invite friends and enter the bill. Pick who paid and who took part. Equa shows each person’s share.',
+        'Mit Equa teilst du gemeinsame Ausgaben mit Freunden, zu zweit oder in der WG. Du trägst ein, wer bezahlt hat und wer dabei war. Equa zeigt dir, wer wem noch Geld schuldet. Ihr überweist das Geld selbst.',
+        'Equa helps friends, couples and flatmates split expenses. Enter who paid and who shared each cost. Equa shows who owes whom, and you make the payments yourselves.',
       ),
       '#features',
-      w('Im Handy ausprobieren', 'Try the demo'),
+      w('Ein Beispiel aus Neapel', 'See the Naples example'),
     ],
     [
-      w('Geht das auch für unsere WG?', 'Can we use it for our flat?'),
+      w('Wie teilen wir das Essen, wenn nur manche Wein hatten?', 'How do we split dinner if only some of us had wine?'),
       w(
-        'Ja. Miete, Strom und Einkäufe könnt ihr in einer Gruppe festhalten. Beim Einkauf für zwei lässt du die anderen einfach raus.',
-        'Yes. Keep rent, utilities and groceries in one group. For a grocery run for two, just leave your other flatmates out.',
+        'Trage den Wein getrennt ein und wähle nur die Gäste aus, die ihn getrunken haben. Ein gemeinsames Gericht könnt ihr zu sechst teilen. Das Trinkgeld verteilt der Rechner anteilig.',
+        'Enter the wine separately and select just the people who drank it. All six of you can still share a dish. The calculator divides the tip in proportion to each guest’s share.',
       ),
-      root + 'wg/',
-      w('Equa für WGs', 'Equa for flatmates'),
+      root + 'restaurant/',
+      w('Restaurantrechnung teilen', 'Split a restaurant bill'),
     ],
     [
-      w('Kann ich schon etwas aufteilen?', 'Can I split something today?'),
+      w('Kann ich Ausgaben ohne App und Konto teilen?', 'Can I split expenses without an app or account?'),
       w(
-        'Mit dem Rechner auf unserer Website kannst du eine Rechnung auch ohne die App aufteilen.',
-        'You can use the calculator on our website to split a bill without the app.',
+        'Ja. Auf useequa.com rechnet eine Person für alle kostenlos im Browser ab. Kopiere das Ergebnis oder teile es als Nachricht, bevor du den Tab schließt.',
+        'Yes. One person can settle the group’s expenses for free at useequa.com. Copy the result or share it as a message before you close the tab.',
       ),
       root + 'rechner/',
-      w('Rechner öffnen', 'Open calculator'),
+      w('Gruppenrechner öffnen', 'Open the group calculator'),
+    ],
+    [
+      w('Wie teilen wir Einkäufe in der WG?', 'How do we split groceries between flatmates?'),
+      w(
+        'Fasse zusammen, was alle nutzen. Was nur einer Person gehört, trägst du separat ein. So können alle das Waschmittel teilen, während Ben sein Shampoo selbst zahlt.',
+        'Group the items everyone uses and enter personal purchases separately. That way everyone shares the detergent and Ben covers his own shampoo.',
+      ),
+      root + 'einkauf-teilen/',
+      w('WG-Einkauf aufteilen', 'Split a grocery receipt'),
     ],
     [
       appStoreUrl

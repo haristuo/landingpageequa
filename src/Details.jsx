@@ -3,13 +3,14 @@ import { useLang } from './LanguageContext'
 import { guides } from './guides'
 import { pages, sections, topics } from './pages'
 import { Calculator } from './Calculator'
+import { calculatorAnswers } from './calculatorAnswers'
 
 const faq = [
   [
-    'Brauche ich die App?',
-    'Do I need the app?',
-    'Alle Rechner laufen kostenlos und ohne Konto im Browser. Die iOS-App ist in Entwicklung. Einen Starttermin für Android gibt es noch nicht.',
-    'All calculators work for free in your browser without an account. The iOS app is in development. There is no Android release date yet.',
+    'Brauchen alle ein Konto oder die App?',
+    'Does everyone need an account or the app?',
+    'Nein. Eine Person kann die ganze Gruppe kostenlos im Browser abrechnen und das Ergebnis teilen. Niemand muss sich dafür anmelden. Die iPhone-App ist in Entwicklung. Für Android gibt es noch keinen Starttermin.',
+    'No. One person can enter the group’s expenses in a browser and share the result for free. Nobody needs to sign up. The iPhone app is in development. There’s no release date for Android yet.',
   ],
   [
     'Wie starte ich meine eigene Gruppe?',
@@ -18,10 +19,10 @@ const faq = [
     'Choose “Start blank”, enter names, then enter an amount and payer for each item. Tap a name under “For” to exclude them.',
   ],
   [
-    'Warum zahle ich an jemand anderen?',
-    'Why am I paying someone else?',
-    'Equa verrechnet alle Ausgaben zuerst. Wer insgesamt 10 € zu wenig gezahlt hat, überweist die 10 € an eine Person mit Guthaben. Die Überweisung erledigt ihr selbst.',
-    'Equa offsets expenses first. If you paid €10 less than your share, you pay €10 to someone who advanced money. You make the actual transfers yourselves.',
+    'Überweist Equa das Geld für mich?',
+    'Does Equa transfer money for me?',
+    'Nein. Der Rechner zeigt, wer wem noch Geld schuldet. Weil Equa alle Auslagen verrechnet, kann die Person, der du Geld überweist, eine andere sein als die, die dein Essen bezahlt hat.',
+    'No. The calculator shows who should pay whom. You make the payments yourselves. Equa combines all expenses, so you might repay a different friend from the one who covered your meal.',
   ],
   [
     'Wo bleibt der letzte Cent?',
@@ -36,13 +37,44 @@ const faq = [
     'Only you edit the split in this tab. Copy or share before closing. Recipients receive a text summary.',
   ],
   [
+    'Wie sichere ich das Ergebnis?',
+    'How do I keep a copy of the result?',
+    'Kopiere die Abrechnung vor dem Schließen des Tabs in eine Notiz oder teile sie als Nachricht. Der Rechner speichert keine Gruppenliste. Wer den Text bekommt, sieht die Namen und Beträge.',
+    'Copy the result into a note or share it as a message before closing the tab. The calculator doesn’t save a group ledger. Anyone who receives the summary can see the names and amounts.',
+  ],
+  [
+    'Wie teile ich ein Gericht nur mit einem Teil der Gruppe?',
+    'How do I split a dish between just a few people?',
+    'Lege für das Gericht einen eigenen Posten an. Lass unter „Für“ nur die Namen der Gäste ausgewählt, die es bestellt haben. Unter „Bezahlt von“ bleibt die Person, die die Rechnung übernommen hat.',
+    'Add the dish as a separate item. Under “For”, select only the guests who ordered it. Under “Paid by”, keep the person who covered the bill.',
+  ],
+  [
     'Wie melde ich mich ab?',
     'How do I unsubscribe?',
     'Schreib von deiner eingetragenen Adresse an info@useequa.com und sag uns, ob du die Startinfo, die Produktupdates oder beides abbestellen möchtest.',
     'Email info@useequa.com from your registered address and tell us whether you want to stop the launch email, product updates or both.',
   ],
 ]
-const tools = ['rechner', 'reisen', 'paare', 'wg', 'restaurant', 'miete']
+function WorkedExample({ example, l }) {
+  return (
+    <article className="reading">
+      <h2>{example.question[l]}</h2>
+      <p>{example.answer[l]}</p>
+      <details>
+        <summary>{example.followUp.question[l]}</summary>
+        <p>{example.followUp.answer[l]}</p>
+      </details>
+    </article>
+  )
+}
+
+const relatedPages = {
+  'splitwise-alternative': ['restaurant', 'taxi-teilen', 'rechner'],
+  'tricount-alternative': ['reisen', 'ferienhaus-kosten', 'spritkosten-teilen'],
+  'ueber-uns': ['equa-split', 'reisen', 'wg'],
+  pro: ['restaurant', 'einkauf-teilen', 'brunch'],
+  hilfe: ['rechner', 'restaurant', 'miete'],
+}
 export function Directory() {
   const { root, lang } = useLang()
   const l = Number(lang === 'en')
@@ -158,16 +190,15 @@ export function Details({ id }) {
   const [name, title, copy] = pages[id],
     [lead, end] = title[l].split('|')
   const guide = guides[id]
+  const example = calculatorAnswers[id]
   const hub = id === 'equa-split'
   const food = ['restaurant', 'brunch', 'grillabend', 'lieferdienst', 'geburtstag'].includes(id)
-  const calculator = tools.includes(id) || !!guide,
+  const calculator = !!example || !!guide,
     legal = ['datenschutz', 'impressum'].includes(id),
     compare = id.endsWith('-alternative'),
     split = id.startsWith('splitwise'),
     pro = id === 'pro'
-  const related =
-    guide?.related ??
-    (calculator ? ['equa-split', ...tools.filter((x) => x !== id)] : ['equa-split', 'paare', 'wg'])
+  const related = guide?.related ?? example?.related ?? relatedPages[id]
   return (
     <main className="sub">
       <section
@@ -222,43 +253,53 @@ export function Details({ id }) {
         <>
           {compare && (
             <article className="reading">
-              <h2>{t('Was passt zu euch?', 'Which fits your group?')}</h2>
-              <p>
-                {split ? (
-                  <>
-                    <a href="https://www.splitwise.com/calculators">Splitwise</a>
+              {split ? (
+                <>
+                  <h2>{t('Wann reicht ein Rechner statt einer Splitwise-Gruppe?', 'When is a calculator enough for a group bill?')}</h2>
+                  <p>
                     {t(
-                      ' bietet spezialisierte Rechner zum Beispiel für Reisen und Miete. In der App könnt ihr laufende Ausgaben in Gruppen verwalten.',
-                      ' offers dedicated travel and rent calculators. Its app lets groups manage ongoing shared expenses.',
+                      'Wenn eure Ausgaben feststehen, kann eine Person alles hier eintragen. Im Beispiel zahlt Liv 72 € fürs Essen zu dritt. Ben bezahlt das Taxi für sich und Ada für 18 €. Ben überweist Liv noch 15 €, Ada überweist ihr 33 €.',
+                      'Once you have all the bills, one person can enter them here. In this example Liv pays €72 for dinner for three. Ben pays €18 for a taxi with Ada. Ben sends Liv €15 and Ada sends her €33.',
                     )}
-                  </>
-                ) : (
-                  <>
-                    <a href="https://tricount.com/">Tricount</a>
+                  </p>
+                  <p>
+                    <a href="https://www.splitwise.com/">Splitwise</a>
                     {t(
-                      ' eignet sich für gemeinsame Listen. Ihr könnt eure Gruppe einladen und unterwegs Ausgaben hinzufügen.',
-                      ' supports shared lists. Invite your group and add expenses as you go.',
+                      ' führt laufende Gruppensalden und unterstützt Aufteilungen nach Prozenten oder Anteilen. Im Equa-Webrechner teilst du jeden Posten gleich unter den ausgewählten Personen. Du kannst das Ergebnis als Text verschicken.',
+                      ' tracks ongoing group balances and supports splits by percentage or shares. Equa’s web calculator divides each item equally among the people you select. You can send the result as a text summary.',
                     )}
-                  </>
-                )}
-              </p>
-              <p>
-                {t(
-                  'Bei Equa trägt eine Person alle Beträge ohne Konto ein und teilt das Ergebnis als Text. Wer gemeinsam an einer dauerhaft gespeicherten Liste arbeiten möchte, braucht dafür ein anderes Werkzeug.',
-                  'In Equa one person enters all amounts without signing up and shares a text result. For ongoing collaborative editing you’ll need a different tool.',
-                )}
-              </p>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2>{t('Gemeinsam unterwegs eintragen oder am Ende abrechnen?', 'Log expenses together or settle up after the trip?')}</h2>
+                  <p>
+                    {t('In ', 'In ')}
+                    <a href="https://help.tricount.com/en/articles/tricount-faqs">Tricount</a>
+                    {t(
+                      ' kann jeder in der Gruppe unterwegs eigene Ausgaben ergänzen. Wenn eure Belege schon vorliegen, kann eine Person sie hier in Equa abrechnen. Teilt das Ergebnis vor dem Schließen des Tabs. Es ist eine Nachricht, keine gemeinsam bearbeitbare Liste.',
+                      ' everyone in the group can add expenses along the way. If you already have the receipts, one person can enter them here in Equa. Share the result before closing the tab. Your friends receive a text summary. Only you can edit the entries in your tab.',
+                    )}
+                  </p>
+                  <p>
+                    {t(
+                      'Im Beispiel zahlt Liv 150 € für die Unterkunft zu dritt. Ben legt 24 € für den Bus für sich und Ada aus. Ada kauft für alle für 36 € ein. Ben gibt Liv noch 50 €, Ada gibt ihr 38 €.',
+                      'In this example Liv pays €150 for accommodation for three. Ben covers €24 in bus fares for himself and Ada. Ada buys €36 of groceries for everyone. Ben sends Liv €50 and Ada sends her €38.',
+                    )}
+                  </p>
+                </>
+              )}
               <details>
                 <summary>
                   {t('Weitere Rechner ohne Anmeldung', 'Other tools without signup')}
                 </summary>
                 <p>
-                  <a href="https://www.kittysplit.com/en">Kittysplit</a>
+                  <a href={de ? "https://www.kittysplit.com/de" : "https://www.kittysplit.com/en"}>Kittysplit</a>
                   {t(
-                    ' zeigt eine Beispielreise, die ihr ohne Konto ausprobieren könnt. Bei ',
-                    ' offers a sample trip you can try without an account. With ',
+                    ' lässt sich ohne Registrierung nutzen. Bei ',
+                    ' works without an account. With ',
                   )}
-                  <a href="https://billzer.com/en/">Billzer</a>
+                  <a href={de ? "https://billzer.com/de" : "https://billzer.com/en"}>Billzer</a>
                   {t(
                     ' könnt ihr Ausgaben im Browser erfassen und einzelne Personen aus einer Ausgabe herausnehmen.',
                     ' you can enter expenses in the browser and exclude people from individual items.',
@@ -285,10 +326,12 @@ export function Details({ id }) {
               <article className="reading">
                 <h2>{t('Welcher Rechner passt zu euch?', 'Which calculator should you use?')}</h2>
                 <p>
-                  {t(
-                    'Ihr habt einen Bon mit mehreren Gerichten? Im Restaurantrechner wählt ihr pro Gericht die Gäste aus und gebt das Trinkgeld einmal ein. Haben mehrere Freunde etwas vorgestreckt, nutzt den Gruppenrechner und wählt für jeden Beleg aus, wer bezahlt hat.',
-                    'Splitting a receipt? Select the guests for each dish in the restaurant calculator and add the tip once. If several friends paid, choose the group calculator and enter the payer for each receipt.',
-                  )}
+                  {t('Für einen gemeinsamen Bon wählst du im ', 'For a single receipt, use the ')}
+                  <a href={root + 'restaurant/'}>{t('Restaurantrechner', 'restaurant bill splitter')}</a>
+                  {t(' die Gäste pro Gericht aus. Bei mehreren Belegen verrechnet der ', ' to assign each dish to its guests. For several receipts, the ')}
+                  <a href={root + 'rechner/'}>{t('Gruppenrechner', 'group calculator')}</a>
+                  {t(' alle Auslagen. Die Miete nach Zimmergröße berechnet der ', ' works out who owes whom. For bedrooms of different sizes, try the ')}
+                  <a href={root + 'miete/'}>{t('WG-Mietrechner', 'rent calculator')}</a>.
                 </p>
                 <p>
                   {t(
@@ -307,13 +350,9 @@ export function Details({ id }) {
               </article>
             </>
           )}
-          {guide && (
-            <article className="reading">
-              <h2>{guide.question[l]}</h2>
-              <p>{guide.answer[l]}</p>
-            </article>
-          )}
+          {guide && <WorkedExample example={guide} l={l} />}
           {(calculator || compare) && <Calculator kind={id} />}
+          {example && <WorkedExample example={example} l={l} />}
           {id === 'hilfe' && (
             <article className="reading questions">
               {faq.map(([q, en, a, answer]) => (
@@ -327,7 +366,7 @@ export function Details({ id }) {
           )}
           {id === 'ueber-uns' && (
             <article className="reading">
-              <h2>{t('Warum Equa?', 'Why Equa?')}</h2>
+              <h2>{t('Was macht Equa?', 'What does Equa do?')}</h2>
               <p>
                 {t(
                   'Am Ende einer Reise hat eine Person das Hotel bezahlt, jemand anderes die Zugtickets. Und wer war beim letzten Abendessen überhaupt dabei? Equa bringt die einzelnen Ausgaben zusammen und zeigt, welche Zahlungen noch offen sind.',
@@ -337,8 +376,8 @@ export function Details({ id }) {
               <h2>{t('Wer dahintersteht', 'Who’s behind it')}</h2>
               <p>
                 {t(
-                  'Haris Turko entwickelt Equa in München. Die Rechner kannst du heute schon nutzen. Für die iOS-App arbeiten wir an Gruppen, Belegen und einer Übersicht nach Personen. Welche Situation fehlt dir noch?',
-                  'Haris Turko is building Equa in Munich. The calculators are available today. The iOS app is being developed with groups, receipts and per-person balances. What would help your group?',
+                  'Haris Turko entwickelt Equa in München. Die Rechner auf useequa.com kannst du kostenlos ohne Konto nutzen. Die iPhone-App ist in Arbeit. Welche Abrechnung hat euch zuletzt Kopfzerbrechen gemacht?',
+                  'Haris Turko is building Equa in Munich. The calculators on useequa.com are free to use without an account. The iPhone app is in development. Which bill did your group find hardest to split?',
                 )}
               </p>
               <a href="mailto:info@useequa.com">info@useequa.com ↗</a>
@@ -346,18 +385,18 @@ export function Details({ id }) {
           )}
           {pro && (
             <article className="reading">
-              <h2>{t('Was wir planen', 'What we’re planning')}</h2>
+              <h2>{t('Wie soll der Belegscanner funktionieren?', 'How will receipt scanning work?')}</h2>
               <p>
                 {t(
-                  'Fotografiere die Rechnung, prüfe die erkannten Posten und ordne sie deinen Freunden zu. Eine Vorspeise könnt ihr teilen, ein Getränk einer Person zuweisen. Auch Währungsumrechnung und mehr Platz für Gruppen und Freunde sind geplant.',
-                  'Take a photo, check the items and assign them to friends. Share a starter or assign a drink to one person. Currency conversion and more room for groups and friends are also planned.',
+                  'Geplant ist, dass du den Bon fotografierst und die erkannten Posten prüfst. Dann ordnest du zum Beispiel die Vorspeise dem ganzen Tisch und ein Getränk nur einer Person zu. Im Webrechner gibst du die Posten selbst ein.',
+                  'The plan is to let you take a photo and check the items the scanner finds. You could then split a starter across the table and assign one drink to a single guest. In the web calculator you enter items by hand.',
                 )}
               </p>
-              <h2>{t('Wann geht’s los?', 'When will Equa launch?')}</h2>
+              <h2>{t('Brauche ich Pro für den Rechner?', 'Do I need Pro to split a bill online?')}</h2>
               <p>
                 {t(
-                  'Preise und Starttermin stehen noch nicht fest. Für unsere Web-Rechner brauchst du kein Abo.',
-                  'Pricing and launch date are still open. Web calculators require no subscription.',
+                  'Nein. Alle Webrechner sind kostenlos und ohne Abo nutzbar. Equa Pro ist noch nicht erhältlich. Einen festen Starttermin gibt es noch nicht.',
+                  'No. All web calculators are free to use without a subscription. Equa Pro is still in development and has no confirmed release date.',
                 )}
               </p>
               <a href={root + '#download'}>{t('Equa für iPhone', 'Equa for iPhone')} ↗</a>

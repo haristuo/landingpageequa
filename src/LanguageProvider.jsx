@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { translations } from './i18n'
 import { LanguageContext } from './LanguageContext'
-import { languageRoot, metadata, pagePath, route } from './lib/seo'
+import { languageRoot, metadata, pagePath, route, structuredData } from './lib/seo'
 
 function switchPublicPage(lang, id) {
   // Keep the open calculator, its unsaved inputs and the current section intact.
@@ -17,14 +17,7 @@ function switchPublicPage(lang, id) {
     if (/^((og|twitter):)?description$/.test(key)) tag.content = description
   }
   const script = document.querySelector('script[type="application/ld+json"]')
-  if (!id && script) {
-    const data = JSON.parse(script.textContent)
-    data.description = description
-    data.about.description = lang === 'de'
-      ? 'Equa für iPhone ist in Entwicklung.'
-      : 'Equa for iPhone is in development.'
-    script.textContent = JSON.stringify(data)
-  }
+  if (script) script.textContent = structuredData(lang, id)
 }
 
 export function LanguageProvider({ children, path = window.location.pathname }) {

@@ -1,4 +1,4 @@
-import { metadata, origin, pagePath } from '../src/lib/seo.js'
+import { metadata, origin, pagePath, structuredData } from '../src/lib/seo.js'
 import { pages } from '../src/pages.js'
 import { build } from 'vite'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -33,15 +33,7 @@ for (const lang of ['de', 'en']) {
     if (!content.includes('<h1>')) throw Error(path)
     const html = shell
       .replace('<html lang="de">', '<html lang="' + lang + '">')
-      .replace(schema, (_, json) => {
-        if (id) return ''
-        const data = JSON.parse(json)
-        data.description = description
-        data.about.description = lang === 'de'
-          ? 'Equa für iPhone ist in Entwicklung.'
-          : 'Equa for iPhone is in development.'
-        return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>'
-      })
+      .replace(schema, () => '<script type="application/ld+json">' + structuredData(lang, id) + '</script>')
       .replace(/<link rel="canonical" [^>]+>/, () =>
         '<link rel="canonical" href="' + url + '" />\n    ' + alternates)
       .replace(/(property="og:url" content=")[^"]+/, '$1' + url)

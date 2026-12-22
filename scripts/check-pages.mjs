@@ -1,3 +1,6 @@
+import { calculatorAnswers } from '../src/calculatorAnswers.js'
+import { metadata, pagePath, structuredData } from '../src/lib/seo.js'
+import { guides } from '../src/guides.js'
 import { appStoreUrl } from '../src/lib/iphone.js'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -149,5 +152,55 @@ for (const lang of ['de', 'en']) {
     for (const target of Object.keys(pages))
       assert.ok(html.includes('href="' + root + target + '/"'), path + ' -> ' + target)
     if (lang === 'en' && !id) assert.ok(html.includes('Coming soon') && html.includes('Breakfast'))
+  }
+}
+
+const exampleResults = {
+  'splitwise-alternative': ['Ben → Liv · ', 15],
+  'tricount-alternative': ['Ada → Liv · ', 38],
+  rechner: ['Ada → Liv · ', 40],
+  reisen: ['Ben → Liv · ', 10],
+  paare: ['Alex → Lou · ', 11.8],
+  wg: ['Ada → Ben · ', 32],
+  restaurant: ['', 216.48],
+  miete: ['', 563.33],
+}
+
+// Search previews, the rendered answers and the language-specific graph must agree.
+for (const lang of ['de', 'en']) {
+  for (const id of ['', ...Object.keys(pages)]) {
+    const { title, description, url } = metadata(lang, id)
+    const html = await readFile('dist' + pagePath(lang, id) + 'index.html', 'utf8')
+    const encoded = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+    for (const key of ['og', 'twitter']) {
+      assert.ok(html.includes('"' + key + ':title" content="' + encoded(title) + '"'), url)
+      assert.ok(html.includes('"' + key + ':description" content="' + encoded(description) + '"'), url)
+    }
+    const graph = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1]
+    assert.equal(graph, structuredData(lang, id), url)
+    const [page] = JSON.parse(graph)['@graph']
+    assert.equal(page.inLanguage, lang)
+    assert.equal(page.url, url)
+    if (id) {
+      assert.equal(page.breadcrumb.itemListElement[1].item, url)
+      assert.ok(html.includes('<p class="body">' + encoded(description) + '</p>'), url)
+    }
+    if (id === 'equa-split') assert.equal(page.mainEntity.itemListElement.length, 21)
+    if (exampleResults[id]) {
+      const [transfer, amount] = exampleResults[id]
+      const formatted = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-IE', {
+        style: 'currency', currency: 'EUR',
+      }).format(amount)
+      const bill = html.split('<aside class="bill">')[1]?.split('</aside>')[0]
+      assert.ok(bill?.includes(transfer + formatted), url + ' expected ' + transfer + formatted)
+    }
+    const item = guides[id] ?? calculatorAnswers[id]
+    if (item) {
+      for (const answer of [item, item.followUp]) {
+        const l = Number(lang === 'en')
+        assert.ok(html.includes(encoded(answer.question[l])), url)
+        assert.ok(html.includes(encoded(answer.answer[l])), url)
+      }
+    }
   }
 }

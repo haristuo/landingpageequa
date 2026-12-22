@@ -1,10 +1,11 @@
 // The people are ordered as in each example. Each expense carries a payer and
 // optionally a subset of participants. Omit the subset for the whole group.
-function guide(label, heading, description, question, answer, people, rows, related) {
+function guide(label, heading, description, question, answer, followUp, people, rows, related) {
   return {
     page: [label, heading, description],
     question,
     answer,
+    followUp,
     people: people.split(' '),
     items: rows.map(([de, en, amount, payer, members]) => ({
       title: [de, en],
@@ -21,14 +22,24 @@ export const guides = {
     ['Spritkosten teilen', 'Split fuel costs'],
     ['Ein Auto, |zwei Etappen.', 'One car, |two legs.'],
     [
-      'Teile Spritkosten, Maut und Parkgebühren auf die Mitfahrer jeder Etappe auf. Auch wenn jemand später zusteigt.',
-      'Share fuel, tolls and parking with the passengers on each leg, including late arrivals.',
+      'Wer steigt wo ein? Teile Benzin, Maut und Parkgebühren pro Etappe auf. Der Spritkostenrechner zeigt, wer nach der Fahrt noch Geld bekommt.',
+      'Split petrol, tolls and parking by leg of the trip. Select who was in the car for each stretch to see how much each passenger owes.',
     ],
-    ['Wie rechnet ihr einen Zustieg ab?', 'What if a passenger joins halfway?'],
     [
-      'Von München bis Innsbruck teilen sich Liv und Ben die 36 € Sprit. Erst dort steigt Ada zu. Für die Weiterfahrt zahlt sie ein Drittel von 48 € plus 4 € Maut. Bei nur einem Tankbeleg könnt ihr die Summe vorher nach Streckenkilometern auf die Etappen verteilen.',
-      'Liv and Ben share €36 of fuel up to Innsbruck. Ada gets in there and pays a third of the next €48 plus €4 in tolls. If you have one fuel receipt, divide it between legs by distance first.',
+      'Wie teile ich die Spritkosten, wenn jemand später zusteigt?',
+      'How do we split fuel costs if someone joins halfway?',
     ],
+    [
+      'Lege für jede Besetzung eine eigene Etappe an. Bis Innsbruck teilen Liv und Ben 36 € durch zwei. Danach kommt Ada dazu. Von 48 € Benzin und 12 € Maut zahlt sie ein Drittel, also 20 €. Liv und Ben kommen mit der ersten Etappe auf je 38 €.',
+      'Start a new leg whenever a passenger joins or leaves. Liv and Ben split €36 to Innsbruck. Ada joins them for the next €48 of fuel and €12 in tolls. Her third comes to €20. Including the first leg, Liv and Ben owe €38 each.',
+    ],
+    {
+      question: ['Wie rechne ich mit nur einem Tankbeleg?', 'What if I only have one fuel receipt?'],
+      answer: [
+        'Wenn ihr den Verbrauch nach Strecke schätzt, teilt den Beleg zuerst nach Kilometern auf. Bei 300 von 500 km entfallen 60 % der Tankkosten auf die erste Etappe. Die Maut erfasst du dort, wo sie anfällt.',
+        'To estimate fuel use by distance, split the receipt by mileage first. If you drove 300 of 500 km on the first leg, assign 60% of the fuel bill to that leg. Add tolls separately where you paid them.',
+      ],
+    },
     'Liv Ben Ada',
     [
       ['Bis Innsbruck', 'To Innsbruck', 36, 0, [0, 1]],
@@ -41,14 +52,24 @@ export const guides = {
     ['Ferienhaus aufteilen', 'Holiday rental'],
     ['Nicht alle bleiben |gleich lang.', 'Different stays, |one house.'],
     [
-      'Teilt die Kosten eurer Ferienwohnung nach Übernachtungen auf und verteilt die Endreinigung separat.',
-      'Split a holiday home by nights stayed and share cleaning separately.',
+      'Teile die Kosten der Ferienwohnung nach Anreise und Abreise auf. Im Rechner wählst du pro Nacht die Gäste aus und verteilst die Endreinigung separat.',
+      'Split a holiday rental when friends stay different numbers of nights. Choose guests for each night and decide who shares the cleaning fee.',
     ],
-    ['Wer zahlt für die erste Nacht?', 'Who pays for the first night?'],
     [
-      'Die Wohnung kostet 180 € pro Nacht. Am Freitag sind nur Liv und Ben da, am Samstag kommt Ada dazu. Pro Nacht teilt ihr den Preis durch die anwesenden Gäste. Die Reinigung kostet alle drei je 15 €. Damit zahlt Ada 75 € und die anderen je 165 €.',
-      'The flat costs €180 a night. Only Liv and Ben stay on Friday. Ada joins on Saturday. Divide each night by the guests present, then add €15 per person for cleaning. Ada pays €75 and the other two pay €165 each.',
+      'Wie teilen wir das Ferienhaus bei unterschiedlicher Aufenthaltsdauer?',
+      'How do we split a rental if one guest arrives a day later?',
     ],
+    [
+      'Teilt jede Nacht durch die Gäste, die da waren. Am Freitag zahlen Liv und Ben je 90 € für die Wohnung. Am Samstag teilen sie die 180 € mit Ada und zahlen je 60 €. Dazu kommen für alle je 15 € Reinigung. Von 405 € entfallen damit je 165 € auf Liv und Ben und 75 € auf Ada.',
+      'Divide each night’s price by the guests staying that night. Liv and Ben pay €90 each on Friday. Ada joins on Saturday, so the €180 night costs €60 each. With €15 each for cleaning, Liv and Ben pay €165 apiece and Ada pays €75. That covers the full €405.',
+    ],
+    {
+      question: ['Muss ich jede Nacht einzeln eintragen?', 'Do I need a separate entry for every night?'],
+      answer: [
+        'Fasse Nächte mit denselben Gästen und derselben zahlenden Person zusammen. Sobald jemand anreist oder abreist, beginnst du einen neuen Posten.',
+        'Combine nights with the same guests and payer into one expense. Start a new entry when someone arrives or leaves.',
+      ],
+    },
     'Liv Ben Ada',
     [
       ['Freitagnacht', 'Friday night', 180, 0, [0, 1]],
@@ -61,14 +82,24 @@ export const guides = {
     ['Festivalkosten', 'Festival costs'],
     ['Ein Camp, |viele Belege.', 'One camp, |many receipts.'],
     [
-      'Rechne Campingplatz, Proviant und Shuttle für euer Festival ab. Nur die Mitfahrenden teilen sich den Transfer.',
-      'Settle campsite fees, supplies and the festival shuttle. Only riders pay for the transfer.',
+      'Rechne Camping, Proviant und Shuttle für euer Festival ab. Zieh erstattetes Pfand ab und teile die Fahrt nur unter denen, die im Bus saßen.',
+      'Settle festival costs for your group. Deduct refunded deposits, split food and camping, and charge the shuttle only to the friends who rode it.',
     ],
-    ['Wie behandelt ihr das Müllpfand?', 'What about refundable deposits?'],
     [
-      'Vom Campingpreis von 116 € sind 20 € erstattetes Pfand schon abgezogen. Trage dafür 96 € ein. Zusammen mit 56 € für Proviant sind das je 38 €. Der Shuttle kostet die beiden Mitfahrenden weitere 9 € pro Person.',
-      'The €116 campsite charge included a €20 deposit that was returned. Enter €96. With €56 in food, each camper pays €38. The two shuttle passengers each add €9.',
+      'Wie rechne ich das Müllpfand beim Festival ab?',
+      'How do we account for a returned festival deposit?',
     ],
+    [
+      'Zieh das zurückgezahlte Pfand vom ursprünglichen Betrag ab. Ben hat 116 € bezahlt und 20 € zurückbekommen. Trage 96 € für den Platz ein. Mit 56 € Proviant sind das für vier Freunde je 38 €. Ida und Noa zahlen für den Shuttle zusätzlich je 9 €.',
+      'Subtract the refund from the original charge. Ben paid €116 and got €20 back, so enter €96 for camping. Add €56 for supplies and each of the four friends owes €38. Ida and Noa also owe €9 each for the shuttle.',
+    ],
+    {
+      question: ['Was passiert, wenn eine andere Person das Pfand zurückbekommt?', 'What if a different friend collects the refund?'],
+      answer: [
+        'Gib das Pfand zuerst der Person zurück, die es ausgelegt hat. Dann passt der reduzierte Betrag im Rechner zu dem, was diese Person tatsächlich bezahlt hat.',
+        'Pass the refund back to the friend who paid the deposit first. The reduced amount in the calculator will then match what that friend actually spent.',
+      ],
+    },
     'Ben Ida Leo Noa',
     [
       ['Camp nach Pfand', 'Camp after refund', 96, 0],
@@ -81,14 +112,24 @@ export const guides = {
     ['Skiurlaub abrechnen', 'Ski trip'],
     ['Hütte für alle. |Skipass für drei.', 'One chalet. |Three ski passes.'],
     [
-      'Verteile Hütte, Skipässe und Leihski getrennt. Wer wandert oder eigene Ski mitbringt, spart sich die Leihgebühr.',
-      'Split the chalet, ski passes and rentals separately. Hikers and guests with their own skis skip the rental fee.',
+      'Teile die Hütte mit allen und die Skipässe nur mit den Skifahrern. Der Rechner trennt Unterkunft, Ausrüstung und Liftkosten für eure Gruppe.',
+      'Divide chalet costs among all guests, then assign lift passes and ski hire separately. Friends who hike or bring their own skis only pay for what they use.',
     ],
-    ['Wer braucht welche Ausrüstung?', 'Who needs to rent gear?'],
     [
-      'Die Hütte kostet 90 € pro Kopf. Max wandert und zahlt nur diesen Anteil. Kim hat eigene Ski und zahlt mit Pass 151 €. Für Liv und Jan kommen je 29 € Leihgebühr dazu. Unterschiedliche Passpreise erfasst ihr einzeln.',
-      'The chalet is €90 per guest. Max goes hiking and only pays for the chalet. Kim owns skis and pays €151 including a pass. Liv and Jan each add €29 for rentals. Enter different pass prices as separate items.',
+      'Wie teilen wir die Kosten, wenn nicht alle Ski fahren?',
+      'How do we split a ski trip with non-skiers?',
     ],
+    [
+      'Teilt die Unterkunft durch alle Gäste und wählt für die Skipässe nur die Skifahrer aus. Max wandert und zahlt 90 € für die Hütte. Kim zahlt mit Skipass 151 €. Liv und Jan leihen für je 29 € Ski und kommen damit auf je 180 €.',
+      'Split the chalet among everyone and select only the skiers for lift passes. Max goes hiking and pays €90 for the chalet. Kim adds a pass and pays €151. Liv and Jan rent skis for €29 each, bringing their totals to €180 each.',
+    ],
+    {
+      question: ['Wie trage ich verschieden teure Skipässe ein?', 'What if lift passes cost different amounts?'],
+      answer: [
+        'Erfasse Tageskarten und Wochenpässe getrennt. Wähle bei jedem Preis nur die Personen aus, die genau diesen Pass haben.',
+        'Enter day passes and week passes separately. For each price, select just the people who bought that type of pass.',
+      ],
+    },
     'Liv Jan Kim Max',
     [
       ['Hütte', 'Chalet', 360, 0],
@@ -101,14 +142,24 @@ export const guides = {
     ['Campingkosten', 'Camping costs'],
     ['Zwei Zelte, |ein Platz.', 'Two tents, |one campsite.'],
     [
-      'Rechne Stellplatz, Gebühren pro Gast und Strom getrennt ab. Teile Extras nur mit dem Zelt, das sie nutzt.',
-      'Split pitch fees, visitor charges and electricity. Assign extras to the tent that used them.',
+      'Berechne die Campingkosten für unterschiedlich belegte Zelte. Teile Platzgebühr, Strom und Zeltpauschalen unter den jeweiligen Gästen auf.',
+      'Work out each camper’s share when tents have different numbers of guests. Split pitch fees, electricity and per-person charges separately.',
     ],
-    ['Wie verteilt ihr die Zeltpauschale?', 'How do tent fees work?'],
     [
-      'Auf der Rechnung stehen zwei Zelte für je 24 €. Liv und Pia teilen ihr Zelt, Noa schläft allein. Die Platzgebühr für drei liegt bei 27 €. Mit 8 € Strom für das erste Zelt sind das je 25 € für Liv und Pia und 33 € für Noa.',
-      'Both tents cost €24 each. Liv and Pia share a tent, Noa sleeps alone. The visitor fee for all three is €27. With €8 for electricity in the first tent, Liv and Pia pay €25 each and Noa pays €33.',
+      'Wie teilen wir den Campingplatz, wenn jemand allein zeltet?',
+      'How do we split campsite fees if one person has a tent to themselves?',
     ],
+    [
+      'Verteile die Pauschale pro Zelt auf seine Gäste. Liv und Pia teilen sich 24 € fürs Zelt und 8 € Strom. Mit je 9 € Platzgebühr zahlen sie je 25 €. Noa hat ein eigenes Zelt und zahlt 24 € plus 9 €, also 33 €.',
+      'Split each tent fee among the people sleeping in it. Liv and Pia share a €24 tent fee and €8 for electricity. With the €9 guest fee, each pays €25. Noa sleeps alone and pays €24 plus €9, or €33.',
+    ],
+    {
+      question: ['Wie teilen wir einen gemeinsamen Stromanschluss?', 'How do we split a shared electricity hookup?'],
+      answer: [
+        'Trage den Anschluss einmal ein. Wähle alle aus, die ihn nutzen, auch wenn sie in verschiedenen Zelten schlafen.',
+        'Enter the hookup fee once and select everyone using it, even if they sleep in different tents.',
+      ],
+    },
     'Liv Pia Noa',
     [
       ['Zelt 1', 'Tent 1', 24, 0, [0, 1]],
@@ -122,14 +173,24 @@ export const guides = {
     ['Taxikosten teilen', 'Taxi fare'],
     ['Drei Stopps. |Ein Taxi.', 'Three stops. |One taxi.'],
     [
-      'Berechne den Anteil an einer Taxifahrt für mehrere Ausstiege. Nutze den Stand des Taxameters an jedem Stopp.',
-      'Divide a taxi fare across multiple drop-offs using meter readings at each stop.',
+      'Teile eine Taxifahrt nach Ausstiegen. Gib die Kosten jeder Teilstrecke ein und sieh, wie viel die Mitfahrenden bis zu ihrem Stopp zahlen.',
+      'Split a taxi fare when friends get out at different stops. Use the meter readings to work out each leg and see how much each passenger owes.',
     ],
-    ['Was tragt ihr pro Abschnitt ein?', 'What goes into each leg?'],
     [
-      'Beim ersten Ausstieg zeigt das Taxameter 18 €, beim zweiten 30 € und am Ziel 39 €. Trage nur die Differenzen ein. Ben zahlt 6 € bis zum ersten Stopp, Liv insgesamt 12 € und Ada für die längste Strecke 21 €.',
-      'The meter reads €18 at the first stop, €30 at the second and €39 at the end. Enter only the differences. Ben pays €6 up to the first stop, Liv pays €12 in total and Ada pays €21 for the longest ride.',
+      'Wie teile ich ein Taxi, wenn alle woanders aussteigen?',
+      'How do I split a taxi fare when friends get out at different stops?',
     ],
+    [
+      'Teile jede Teilstrecke durch die Personen, die noch im Taxi sitzen. Zeigt das Taxameter 18 €, 30 € und 39 €, trägst du 18 €, 12 € und 9 € ein. Ben steigt zuerst aus und zahlt 6 €, Liv zahlt 12 € und Ada für die ganze Fahrt 21 €.',
+      'Divide each leg among the passengers still in the taxi. If the meter reads €18, €30 and €39, enter €18, €12 and €9. Ben gets out first and pays €6. Liv pays €12 and Ada pays €21 for riding all the way.',
+    ],
+    {
+      question: ['Was mache ich bei einem Festpreis?', 'What if the driver charged a flat fare?'],
+      answer: [
+        'Vereinbart vorab, ob ihr gleich teilt oder die Abschnitte nach Entfernung gewichtet. Bei einem Festpreis von 40 € und zwei gleich langen Etappen kannst du zum Beispiel zweimal 20 € eintragen.',
+        'Agree on an equal split or divide the fare by distance. For a €40 ride with two equally long legs, you could enter €20 for each leg and select the passengers separately.',
+      ],
+    },
     'Ben Liv Ada',
     [
       ['Bis zu Ben', 'To Ben', 18, 2],
@@ -142,14 +203,24 @@ export const guides = {
     ['Geschenkkosten', 'Group gift'],
     ['Alle legen |zusammen.', 'One gift |from everyone.'],
     [
-      'Sammle die Kosten für ein Gruppengeschenk, eine Karte und den Versand. Sieh, wem noch Geld fehlt.',
-      'Combine a group gift, a card and postage to see who needs paying back.',
+      'Berechne den Beitrag zum Gruppengeschenk. Wenn mehrere Leute Gutschein, Karte und Versand bezahlt haben, zeigt Equa, wer noch wem Geld gibt.',
+      'Work out each person’s contribution to a group gift. Include the card and postage to see who needs paying back when several friends chipped in.',
     ],
-    ['Wer kommt in die Gruppe?', 'Who belongs in the group?'],
     [
-      'Nimm nur die vier Schenkenden auf. Kim zahlt 78 € für den Gutschein, Lin besorgt die Karte für 4 € und Ada zahlt 6 € Versand. Insgesamt gibt jeder 22 €. Weil Kim 78 € vorgestreckt hat, bekommt Kim noch 56 € zurück.',
-      'Include only the four contributors. Kim covers the €78 voucher, Lin buys a €4 card and Ada pays €6 postage. Each contributes €22. Having advanced €78, Kim gets €56 back.',
+      'Wie viel gibt jeder zum Gruppengeschenk dazu?',
+      'How much should each person contribute to a group gift?',
     ],
+    [
+      'Addiert alle Kosten und teilt sie durch die Zahl der Schenkenden. Gutschein, Karte und Versand kosten 78 €, 4 € und 6 €. Zu viert zahlt ihr je 22 €. Kim hat bereits 78 € ausgelegt und bekommt deshalb noch 56 € zurück.',
+      'Add up the costs and divide by the number of people giving the gift. A €78 voucher, a €4 card and €6 postage total €88. Four friends contribute €22 each. Kim paid €78 up front, so the others owe Kim €56 altogether.',
+    ],
+    {
+      question: ['Muss die beschenkte Person mit in die Gruppe?', 'Should I include the person receiving the gift?'],
+      answer: [
+        'Nimm nur die Schenkenden auf. Wer schon die Karte gekauft hat, bleibt dabei und trägt die Karte als eigene Ausgabe ein.',
+        'Include only the contributors. If someone already bought the card, add them to the group and record the card as their expense.',
+      ],
+    },
     'Kim Lin Ada Leo',
     [
       ['Gutschein', 'Voucher', 78, 0],
@@ -162,14 +233,24 @@ export const guides = {
     ['Geburtstag abrechnen', 'Birthday dinner'],
     ['Heute laden |wir dich ein.', 'Tonight is |on us.'],
     [
-      'Teile das Essen des Geburtstagskinds auf die Gäste auf. Getränke lassen sich unabhängig davon einzeln abrechnen.',
-      'Treat the birthday guest to dinner. Split the food among friends and assign drinks separately.',
+      'Teile das Geburtstagsessen unter den Gästen auf, auch wenn das Geburtstagskind bezahlt hat. Getränke kannst du einzelnen Personen zuordnen.',
+      'Split a birthday dinner among friends even if the guest of honour paid the bill. Assign drinks separately and see who should pay them back.',
     ],
-    ['Wie bleibt das Geburtstagskind eingeladen?', 'How do you treat the guest of honour?'],
     [
-      'Ada hat die ganze Rechnung bezahlt und wird eingeladen. Lass Ada als zahlende Person stehen und nimm sie unter „Für“ aus allen Posten heraus. Das Essen kostet die drei anderen je 32 €. Die beiden Cocktails übernehmen Liv und Ben zusätzlich.',
-      'Ada paid the whole bill, but dinner is on her friends. Keep Ada as payer and deselect her under “For” on every item. The other three each pay €32 for food. Liv and Ben cover the cocktails too.',
+      'Wie laden wir das Geburtstagskind ein, wenn es schon bezahlt hat?',
+      'How do we treat the birthday guest if they already paid?',
     ],
+    [
+      'Lass Ada unter „Bezahlt von“ stehen und wähle sie bei „Für“ ab. Drei Freunde teilen sich die 96 € fürs Essen. Liv und Ben zahlen je 11 € für die Cocktails dazu. Ada bekommt 43 € von Liv, 43 € von Ben und 32 € von Max zurück.',
+      'Keep Ada under “Paid by” and deselect her under “For”. Three friends split €96 for food. Liv and Ben each add €11 for cocktails. Ada gets €43 from Liv, €43 from Ben and €32 from Max.',
+    ],
+    {
+      question: ['Und wenn wir nur das Essen schenken?', 'What if we only want to cover the food?'],
+      answer: [
+        'Erfasse die Getränke als eigene Posten. Wähle Ada bei ihrem Getränk wieder aus, damit sie diesen Teil selbst übernimmt.',
+        'Enter drinks separately. Select Ada for her own drink so she covers that part of the bill herself.',
+      ],
+    },
     'Ada Liv Ben Max',
     [
       ['Essen zu viert', 'Dinner for four', 96, 0, [1, 2, 3]],
@@ -181,14 +262,24 @@ export const guides = {
     ['Grillabend', 'Barbecue'],
     ['Ein Grill, |zwei Menüs.', 'One grill, |two menus.'],
     [
-      'Teile Kohle, Salate und Getränke mit allen. Ordne Grillkäse oder Fleisch nur denen zu, die davon gegessen haben.',
-      'Share charcoal, salads and drinks with everyone. Split cheese or meat only between those who ate it.',
+      'Teile beim Grillen Kohle und Beilagen mit allen. Fleisch und Grillkäse zahlen nur die Gäste, die davon gegessen haben.',
+      'Split charcoal and sides across the whole barbecue. Assign meat and grilling cheese to the friends who ate them, even on a single receipt.',
     ],
-    ['Was gehört auf einen gemeinsamen Posten?', 'What goes in the shared pot?'],
     [
-      'Kohle, Brot und Salate kosten zusammen 28 €, also 7 € pro Person. Für zwei kommen je 5 € Grillkäse dazu, für die anderen je 9 € Fleisch. Bei einem gemischten Kassenbon fasst ihr Artikel mit denselben Beteiligten zusammen.',
-      'Charcoal, bread and salads cost €28, or €7 each. Two people add €5 each for cheese and the others add €9 each for meat. Group items from a mixed receipt by who shared them.',
+      'Wie teilen wir Grillkosten bei unterschiedlichen Menüs?',
+      'How do we split barbecue costs when people eat different things?',
     ],
+    [
+      'Fasse Artikel zusammen, die dieselben Personen teilen. Kohle, Brot und Salate kosten für vier Gäste 28 €, also je 7 €. Liv und Ben zahlen mit Grillkäse je 12 €. Noa und Pia teilen sich das Fleisch und kommen auf je 16 €.',
+      'Group items by who shared them. Charcoal, bread and salads cost €28 for four people, or €7 each. With the cheese, Liv and Ben pay €12 each. Noa and Pia share the meat and pay €16 each.',
+    ],
+    {
+      question: ['Was, wenn zwei Leute eingekauft haben?', 'What if two friends did the shopping?'],
+      answer: [
+        'Lege pro Einkauf eigene Posten an, auch für gemeinsame Zutaten. So kannst du bei jedem Posten die richtige Person unter „Bezahlt von“ auswählen.',
+        'Keep purchases from different shoppers separate, even for shared ingredients. Choose the correct person under “Paid by” for each expense.',
+      ],
+    },
     'Liv Noa Ben Pia',
     [
       ['Für alle', 'Shared supplies', 28, 1],
@@ -201,14 +292,24 @@ export const guides = {
     ['Einkauf aufteilen', 'Groceries'],
     ['Ein Bon, |drei Körbe.', 'One receipt, |three baskets.'],
     [
-      'Zieh private Artikel vom WG-Einkauf ab und verteile gemeinsame Lebensmittel auf die richtigen Personen.',
-      'Separate personal purchases from shared groceries and work out each flatmate’s share.',
+      'Wer zahlt den Kaffee und wem gehört das Shampoo? Trenne private Artikel vom gemeinsamen WG-Einkauf und prüfe die Summe am Kassenbon.',
+      'Separate personal items from shared groceries on a single receipt. Choose who shares the coffee, who bought shampoo and what everyone owes.',
     ],
-    ['Wie vermeidet ihr doppelte Beträge?', 'How do you avoid counting an item twice?'],
     [
-      'Auf dem 54-€-Bon stehen 9 € für Bens Shampoo und 12 € für Kaffee für Liv und Ada. Die restlichen 33 € teilen alle. Prüfe, dass die Posten zusammen dem Kassenbon entsprechen. Ben zahlt 20 €, Liv und Ada je 17 €.',
-      'A €54 receipt includes €9 for Ben’s shampoo and €12 for coffee for Liv and Ada. Everyone shares the remaining €33. Check the entries add up to the receipt. Ben pays €20, Liv and Ada €17 each.',
+      'Wie teile ich einen Kassenbon mit privaten Einkäufen?',
+      'How do I split a grocery receipt that includes personal items?',
     ],
+    [
+      'Zieh private Artikel vom Gesamtbetrag ab und trage sie einzeln ein. Vom 54-€-Bon gehen 9 € für Bens Shampoo und 12 € für Kaffee für Liv und Ada ab. Die übrigen 33 € teilen alle drei. Ben zahlt 20 €, Liv und Ada je 17 €.',
+      'Subtract personal items from the total and enter them separately. Take Ben’s €9 shampoo and €12 of coffee for Liv and Ada off a €54 receipt. All three share the remaining €33. Ben pays €20, Liv and Ada €17 each.',
+    ],
+    {
+      question: ['Wie vermeide ich, dass etwas doppelt zählt?', 'How can I check for double counting?'],
+      answer: [
+        'Vergleiche die Summe der Posten mit dem Bon. Hier ergeben 33 € Haushalt, 9 € Shampoo und 12 € Kaffee genau 54 €. Der Gesamtbon ist damit schon erfasst.',
+        'Check the entries against the receipt. The €33 household shop, €9 shampoo and €12 coffee already add up to €54, so leave out the receipt total.',
+      ],
+    },
     'Liv Ben Ada',
     [
       ['Haushalt', 'Household', 33, 0],
@@ -221,14 +322,24 @@ export const guides = {
     ['Umzugskosten', 'Moving costs'],
     ['Eine Fahrt, |zwei Wohnungen.', 'One van, |two homes.'],
     [
-      'Verteile Transporter und Benzin gemeinsam. Umzugskartons und zusätzliche Fahrten lassen sich getrennt zuordnen.',
-      'Share van hire and fuel, then allocate boxes and extra trips separately.',
+      'Teile die Kosten für einen gemeinsamen Umzug. Rechne Transporter und Benzin zusammen ab und ordne Kartons oder Extras einzelnen Personen zu.',
+      'Share the cost of a moving van and fuel. Assign boxes to one person and see how much is left to repay after both people have paid part of the bill.',
     ],
-    ['Was passiert mit der Kaution?', 'What about the deposit?'],
     [
-      'Wenn die Kaution vollständig zurückkommt, bleibt sie aus der Rechnung. Liv und Tom teilen den Transporter für 85 € und 27 € Benzin. Die 16 € für Kartons betreffen nur Tom. Sein Anteil beträgt 72 €, davon hat er 43 € selbst bezahlt.',
-      'Leave out a fully refunded deposit. Liv and Tom share the €85 van and €27 fuel. Tom alone needs €16 of boxes. His share is €72, of which he already paid €43.',
+      'Wie teilen wir einen Umzugswagen, wenn beide etwas bezahlt haben?',
+      'How do we settle moving costs if we both paid for something?',
     ],
+    [
+      'Teilt gemeinsame Kosten zuerst und verrechnet dann eure Auslagen. Liv zahlt 85 € für den Transporter, Tom 27 € für Benzin. Das sind je 56 €. Tom kauft für sich Kartons für 16 €. Von seinen 72 € hat er 43 € bezahlt. Er gibt Liv noch 29 €.',
+      'Split shared costs first, then subtract what each person paid. Liv spends €85 on the van and Tom pays €27 for fuel. That works out to €56 each. Tom adds €16 for his own boxes. He owes €72, has paid €43 and sends Liv €29.',
+    ],
+    {
+      question: ['Zählt die Kaution zu den Umzugskosten?', 'Does the van deposit count as a moving expense?'],
+      answer: [
+        'Eine vollständig erstattete Kaution kostet euch am Ende nichts. Falls die Vermietung einen Teil einbehält, tragt nur diesen Betrag bei den Beteiligten ein.',
+        'Leave out a deposit you get back in full. If the rental company keeps part of it, enter only the amount withheld and choose who shares it.',
+      ],
+    },
     'Liv Tom',
     [
       ['Transporter', 'Van hire', 85, 0],
@@ -241,14 +352,24 @@ export const guides = {
     ['Platzmiete teilen', 'Court fees'],
     ['Doppel mit |Wechsel.', 'Doubles |with a sub.'],
     [
-      'Verteile die Platzmiete beim Tennis oder Padel nach Spielzeiten. Leihschläger zahlen nur die Spieler, die einen brauchen.',
-      'Split tennis or padel fees by time played and charge racket rentals to the players who needed them.',
+      'Berechne die Platzmiete für Tennis oder Padel bei einem Spielerwechsel. Teile jede Stunde nach Besetzung und rechne Leihschläger einzeln ab.',
+      'Split court fees when someone leaves a doubles match early. Select the players for each hour and add racket hire only for those who need it.',
     ],
-    ['Wie rechnet ihr einen Wechsel ab?', 'What if a player swaps out?'],
     [
-      'Der Platz kostet 32 € je Stunde. Nach der ersten Stunde übernimmt Ada für Ben. Die drei durchgängigen Spieler zahlen je 16 €, Ben und Ada je 8 €. Ada leiht noch einen Schläger für 4 € und kommt so auf 12 €.',
-      'The court costs €32 per hour. Ada replaces Ben after the first hour. The three regulars pay €16 each, Ben and Ada €8 each. Ada rents a €4 racket for a total of €12.',
+      'Wie teilen wir die Platzmiete bei einem Spielerwechsel?',
+      'How do we split court fees if a player swaps out?',
     ],
+    [
+      'Lege für jede Besetzung eine eigene Spielzeit an. Eine Stunde kostet 32 €, im Doppel also 8 € pro Person. Nach der ersten Stunde löst Ada Ben ab. Die drei, die durchspielen, zahlen je 16 €, Ben 8 € und Ada mit Leihschläger 12 €.',
+      'Start a new entry when the line-up changes. A €32 hour costs €8 per player in doubles. Ada replaces Ben for the second hour. The three who play both hours pay €16 each. Ben pays €8 and Ada pays €12 including racket hire.',
+    ],
+    {
+      question: ['Wie rechne ich eine halbe Stunde ab?', 'What if someone plays for half an hour?'],
+      answer: [
+        'Bei 32 € Stundenpreis kostet eine halbe Stunde 16 €. Trage für diesen Abschnitt 16 € ein und wähle nur die Personen aus, die dann auf dem Platz waren.',
+        'At €32 an hour, half an hour costs €16. Enter €16 for that period and select the players who were on court then.',
+      ],
+    },
     'Liv Ida Jan Ben Ada',
     [
       ['1. Stunde', 'First hour', 32, 0, [0, 1, 2, 3]],
@@ -261,14 +382,24 @@ export const guides = {
     ['Brunch aufteilen', 'Brunch'],
     ['Alle frühstücken, |zwei trinken Kaffee.', 'Brunch for all. |Coffee for two.'],
     [
-      'Berechne Buffet, Heißgetränke und Extras beim gemeinsamen Frühstück. Kinderpreise kannst du separat eintragen.',
-      'Split a breakfast buffet, coffees and extras. Enter reduced children’s prices separately.',
+      'Teile die Brunchrechnung mit Buffet, Kinderpreis und Kaffee. Im Rechner wählst du, wer für die Kinder zahlt und wer die Getränke teilt.',
+      'Split a brunch buffet with different prices for adults and children. Assign a child’s meal to one adult and share coffee only among those who ordered it.',
     ],
-    ['Wie teilt ihr einen Familientisch?', 'How do you split a family breakfast?'],
     [
-      'Drei Erwachsene zahlen je 18 € für das Buffet. Alex übernimmt den Kinderpreis von 8 € zusätzlich zum eigenen Anteil. Die beiden Kaffees teilen sich Mila und Tom. Prüft vor dem Eintragen, ob Getränke im Buffetpreis enthalten sind.',
-      'Three adults pay €18 each for the buffet. Alex covers an extra €8 child ticket. Mila and Tom share the coffee bill. Check which drinks are included in the buffet price before entering them.',
+      'Wie teile ich beim Brunch Kinderpreise und Getränke auf?',
+      'How do I split brunch when children pay less?',
     ],
+    [
+      'Trage das Kinderbuffet bei der Person ein, die es übernimmt. Drei Erwachsene zahlen je 18 €. Alex zahlt mit dem Kinderpreis von 8 € insgesamt 26 €. Mila und Tom teilen sich Kaffee für 7 € und zahlen damit je 21,50 €.',
+      'Assign the child’s buffet to the adult covering it. Three adults pay €18 each. Alex covers an extra €8 for a child and pays €26 in total. Mila and Tom share €7 of coffee, bringing their totals to €21.50 each.',
+    ],
+    {
+      question: ['Wie teilen sich zwei Eltern den Kinderpreis?', 'How can two parents share the cost of a child’s meal?'],
+      answer: [
+        'Wähle beim Kinderbuffet beide Elternteile aus. Bei einem Preis von 8 € erhöht sich ihr Anteil jeweils um 4 €.',
+        'Select both parents for the child’s buffet. An €8 meal adds €4 to each parent’s share.',
+      ],
+    },
     'Alex Mila Tom',
     [
       ['3 × Buffet', '3 × Buffet', 54, 1],
@@ -281,14 +412,24 @@ export const guides = {
     ['Lieferkosten teilen', 'Food delivery'],
     ['Eine Bestellung, |drei Wünsche.', 'One order, |three choices.'],
     [
-      'Rechne verschiedene Gerichte, Liefergebühr und einen gemeinsamen Rabatt für eure Bestellung ab.',
-      'Split individual dishes, delivery fees and a shared discount for one takeaway order.',
+      'Teile eine Sammelbestellung nach Gerichten auf. Rechne einen Gutschein ein, verteile die Liefergebühr und prüfe, wer dir noch Geld schuldet.',
+      'Split a food delivery order by dish. Deduct a shared discount, divide the delivery fee and check how much each friend needs to pay back.',
     ],
-    ['Wie verteilt ihr einen Gutschein?', 'How do you share a voucher?'],
     [
-      'Bei 6 € Rabatt für drei zieht ihr vor dem Eintragen je 2 € von den Gerichten ab. Aus 14 €, 12 € und 18 € werden 12 €, 10 € und 16 €. Die Liefergebühr von 3 € teilen alle drei. Prüft die Endsumme von 41 € gegen den Beleg.',
-      'For a €6 voucher split evenly, subtract €2 from each dish first. €14, €12 and €18 become €12, €10 and €16. All three share the €3 delivery fee. Check the €41 total against the receipt.',
+      'Wie teile ich einen Gutschein und die Liefergebühr auf?',
+      'How do I split a discount and the delivery fee?',
     ],
+    [
+      'Wenn ihr den Gutschein gleich teilt, zieh den Rabatt vor der Eingabe ab. Bei 6 € für drei werden aus 14 €, 12 € und 18 € jeweils 12 €, 10 € und 16 €. Dazu kommt je 1 € Liefergebühr. Kim zahlt 13 €, Ben 11 € und Lea 17 €.',
+      'For an equal split, deduct the discount before entering prices. A €6 voucher takes €2 off each dish, so €14, €12 and €18 become €12, €10 and €16. Add €1 each for delivery. Kim pays €13, Ben €11 and Lea €17.',
+    ],
+    {
+      question: ['Und wenn nur ein Gericht reduziert war?', 'What if only one dish was discounted?'],
+      answer: [
+        'Trage für dieses Gericht den reduzierten Preis ein. Lass die anderen Preise unverändert und erfasse die Liefergebühr einmal für die ganze Gruppe.',
+        'Enter the reduced price for that dish and leave the other prices as they are. Add the delivery fee once for the whole group.',
+      ],
+    },
     'Kim Ben Lea',
     [
       ['Pizza', 'Pizza', 12, 0, [0]],
@@ -302,14 +443,24 @@ export const guides = {
     ['WG-Nachzahlung', 'Utility adjustment'],
     ['Nachzahlung nach |dem Auszug.', 'A bill after |moving out.'],
     [
-      'Verteilt eine Nebenkostennachzahlung nach belegten Monaten, wenn im Laufe des Jahres jemand in eurer WG gewechselt hat.',
-      'Split a utility adjustment by months of occupancy when a flatmate moves out during the year.',
+      'Teile eine WG-Nachzahlung nach Monaten auf. Wähle für jeden Zeitraum die damaligen Mitbewohner aus und berechne den Anteil nach einem Auszug.',
+      'Divide a utility bill between former and current flatmates. Choose who lived in the flat during each period to calculate their share of the balance.',
     ],
-    ['Wie zählt ihr die Monate bei einem Wechsel?', 'How do you count occupancy months?'],
     [
-      'Bei einer gleichmäßigen Verteilung von 240 € auf zwölf Monate entfallen 20 € auf jeden Monat. Ben zieht Ende März aus, Ada im April ein. Mit Liv als zweiter Person zahlt Ben 30 €, Ada 90 € und Liv 120 €. Nutzt für ungleichen Verbrauch die tatsächlichen Teilbeträge.',
-      'Spreading €240 evenly over twelve months gives €20 a month. Ben leaves in March and Ada arrives in April. With Liv there throughout, Ben pays €30, Ada €90 and Liv €120. For uneven usage enter actual period costs instead.',
+      'Wie teilen wir eine Nachzahlung nach einem WG-Wechsel?',
+      'How do we divide a utility bill after a flatmate moves out?',
     ],
+    [
+      'Bei gleichmäßiger Verteilung teilt ihr 240 € durch zwölf Monate. Von Januar bis März teilen Ben und Liv 60 €. Von April bis Dezember teilen Ada und Liv 180 €. Ben übernimmt damit 30 €, Ada 90 € und Liv für das ganze Jahr 120 €.',
+      'For an even monthly split, divide €240 by twelve. Ben and Liv split €60 for January to March. Ada and Liv split €180 for April to December. That comes to €30 for Ben, €90 for Ada and €120 for Liv, who stayed all year.',
+    ],
+    {
+      question: ['Wie nutze ich unterschiedliche Verbrauchswerte?', 'What if usage varies over the year?'],
+      answer: [
+        'Wenn dir die Kosten pro Zeitraum vorliegen, nimm diese Eurobeträge statt des Monatsdurchschnitts. Ordne jede Summe den Personen zu, die damals dort gewohnt haben.',
+        'If you have the actual cost for each period, use those amounts instead of a monthly average. Assign each charge to the people living there at the time.',
+      ],
+    },
     'Liv Ben Ada',
     [
       ['Januar bis März', 'January to March', 60, 0, [0, 1]],

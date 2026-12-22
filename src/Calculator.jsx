@@ -5,9 +5,9 @@ import { ArrowRight, Plus, X, Copy, Share2 } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { allocate, cents, settle } from './settle'
 
-function sample(kind, empty = false, de = true) {
+function sample(kind, empty = false) {
   if (!empty && kind === 'restaurant')
-    return { people: [de ? 'Du' : 'You', ...friends], items: dinnerItems(), tip: '10' }
+    return { people: [null, ...friends], items: dinnerItems(), tip: '10' }
   if (!empty && guides[kind])
     return { people: guides[kind].people, items: guides[kind].items, tip: '0' }
   const people = empty ? ['', ''] : kind === 'paare' ? ['Lou', 'Alex'] : ['Liv', 'Ben', 'Ada']
@@ -15,6 +15,15 @@ function sample(kind, empty = false, de = true) {
   const rows = empty
     ? [[['', ''], '', 0]]
     : {
+        'splitwise-alternative': [
+          [['Abendessen', 'Dinner'], '72', 0],
+          [['Taxi', 'Taxi'], '18', 1, [1, 2]],
+        ],
+        'tricount-alternative': [
+          [['Unterkunft', 'Accommodation'], '150', 0],
+          [['Bus', 'Bus'], '24', 1, [1, 2]],
+          [['Einkauf', 'Groceries'], '36', 2],
+        ],
         paare: [
           [['Einkauf', 'Groceries'], '57.60', 0],
           [['Abendessen', 'Dinner'], '34', 1],
@@ -84,7 +93,7 @@ export function Calculator({ kind }) {
     t = (a, b) => (de ? a : b)
   const rentMode = kind === 'miete',
     food = kind === 'restaurant'
-  const [state, set] = useState(() => sample(kind, false, de))
+  const [state, set] = useState(() => sample(kind))
   const { people, items, tip, rent, rooms = [], utilities, common } = state
   const patch = (changes) => set({ ...state, ...changes })
   const change = (i, data) =>
@@ -93,7 +102,9 @@ export function Calculator({ kind }) {
     new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(
       n / 100,
     )
-  const names = people.map((p, i) => p.trim() || t('Person ', 'Person ') + (i + 1))
+  // Only the untouched example name follows the selected language.
+  const displayName = (p) => p ?? t('Du', 'You')
+  const names = people.map((p, i) => displayName(p).trim() || t('Person ', 'Person ') + (i + 1))
   const duplicate = new Set(names.map((n) => n.toLowerCase())).size !== names.length
   function add() {
     const peopleNext = [...people, '']
@@ -183,7 +194,7 @@ export function Calculator({ kind }) {
             <div key={i}>
               <input
                 aria-label={'Name ' + (i + 1)}
-                value={p}
+                value={displayName(p)}
                 placeholder={'Person ' + (i + 1)}
                 maxLength={22}
                 onChange={(e) =>
@@ -326,7 +337,7 @@ export function Calculator({ kind }) {
             )}
           </>
         )}
-        <button className="reset" onClick={() => set(sample(kind, false, de))}>
+        <button className="reset" onClick={() => set(sample(kind))}>
           {t('Beispiel laden', 'Load example')}
         </button>
       </div>
