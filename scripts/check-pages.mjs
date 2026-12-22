@@ -1,3 +1,4 @@
+import { translations } from '../src/i18n.js'
 import { films } from '../src/films.js'
 import { readCaptions } from './film-cues.mjs'
 import { calculatorAnswers } from '../src/calculatorAnswers.js'
@@ -98,8 +99,6 @@ for (const id of ['', ...Object.keys(pages)]) {
       const badge = await readFile('dist/app-store/' + language + '.svg', 'utf8')
       assert.match(badge, /Download_on_the_App_Store_Badge/)
     }
-    assert.ok(html.includes('Nächste Karte') && html.includes('Vorherige Karte'))
-    assert.ok(html.includes('Symbolfoto'))
   }
   assert.doesNotMatch(html, /warteliste|waitlist|signup-dialog/i)
   assert.equal(html.match(/<h1>/g)?.length, 1)
@@ -134,6 +133,17 @@ for (const lang of ['de', 'en']) {
     const path = root + suffix
     const url = 'https://useequa.com' + path
     const html = await readFile('dist' + path + 'index.html', 'utf8')
+    if (!id) {
+      const feedback = html.split('id="testimonials"')[1].split('</section>')[0]
+      const items = translations[lang].testimonials.items
+      assert.equal(items.length, 3)
+      assert.equal(feedback.match(/<blockquote>/g)?.length, items.length)
+      assert.doesNotMatch(feedback, /<(?:img|svg|picture|button)\b|Symbolfoto|Illustrative photo/)
+      for (const { name, role } of items) {
+        assert.match(role, lang === 'de' ? /^Pilottester(in)?$/ : /^Pilot tester$/)
+        assert.ok(feedback.includes(name) && feedback.includes(role), name)
+      }
+    }
     const legal = legalPages.has(id)
     assert.equal(map.includes('<loc>' + url + '</loc>'), !legal, url)
     assert.ok(html.includes('<html lang="' + lang + '">'), path)

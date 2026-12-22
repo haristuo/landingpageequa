@@ -65,20 +65,22 @@ export const translations = {
       heading: 'Designed für Klarheit',
     },
     testimonials: {
-      heading: 'Was Nutzer sagen',
-      subheading: 'Vertrauen durch echte Erfahrungen.',
+      heading: ['Erste', 'Stimmen.'],
       items: [
         {
           quote: 'Wir testen Equa seit 2 Wochen in der WG. Klappt super – jeder trägt seine Ausgaben ein und wir sehen sofort wer wem was schuldet.',
           name: 'Lukas M.',
+          role: 'Pilottester',
         },
         {
           quote: 'Für unseren Urlaub mit 4 Freunden super praktisch. Nach dem Setup lief alles reibungslos. Absolute Empfehlung!',
           name: 'Sarah K.',
+          role: 'Pilottesterin',
         },
         {
           quote: 'Einfach gehalten, genau das was ich brauche. Teile Miete und Einkäufe mit meinem Mitbewohner – kein Stress mehr.',
           name: 'Alex T.',
+          role: 'Pilottester',
         },
       ],
     },
@@ -160,20 +162,22 @@ export const translations = {
       heading: 'Designed for clarity',
     },
     testimonials: {
-      heading: 'What users say',
-      subheading: 'Trust through real experiences.',
+      heading: ['Early', 'feedback.'],
       items: [
         {
           quote: "We've been testing Equa for 2 weeks in our flat. Works great – everyone logs their expenses and we instantly see who owes whom.",
           name: 'Lukas M.',
+          role: 'Pilot tester',
         },
         {
           quote: 'Super handy for our vacation with 4 friends. After setup everything ran smoothly. Highly recommended!',
           name: 'Sarah K.',
+          role: 'Pilot tester',
         },
         {
           quote: 'Simple and exactly what I need. Splitting rent and groceries with my roommate – no more stress.',
           name: 'Alex T.',
+          role: 'Pilot tester',
         },
       ],
     },

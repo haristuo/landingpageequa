@@ -28,11 +28,11 @@ Mint ist ein Akzent für Aktionen oder Ergebnisse. Fließtext bleibt kontrastrei
 
 DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Italic für den wichtigen Teil einer großen Überschrift und für persönliche Grüße auf Fotos und Karten. Kurze Abschnittsbezeichnungen stehen in Versalien mit 0,11 em Laufweite und ohne Punkt davor. Fließtext braucht etwa 1,5 Zeilenhöhe.
 
-Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Bei Bewertungen illustrieren als Symbolfoto gekennzeichnete Motive die Situation. Sie zeigen keine identifizierten Bewertenden. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
+Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Rückmeldungen aus dem Pilottest stehen als Originalzitate mit Namen und Rolle auf reinen Textkarten. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
 
 ## Startseite · Ein Jahr zu viert
 
-Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, Stimmen aus dem Pilottest, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
 
 | Folge | Ort | Thema | Musik | Sticker |
 |---|---|---|---|---|

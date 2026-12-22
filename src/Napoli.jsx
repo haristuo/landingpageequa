@@ -1,9 +1,9 @@
 import { Cinema } from './Cinema'
+import { Testimonials } from './sections/Testimonials'
 import { useState, useEffect, useRef } from 'react'
 import {
   ArrowUpRight,
   ArrowUp,
-  ArrowLeft,
   ArrowRight,
   Check,
   Plus,
@@ -326,66 +326,6 @@ function Chat({ n }) {
     </>
   )
 }
-function Post() {
-  const art = useArtwork()
-  const w = useWords(),
-    { t } = useLang(),
-    [n, set] = useState(0),
-    idx = [1, 0, 2][n],
-    item = t.testimonials.items[idx]
-  const scenes = ['/flat-story.webp', '/coast-story.webp', '/shop-story.webp'],
-    locations = [
-      w('Aus der WG', 'From the flat'),
-      w('Aus dem Urlaub', 'From the trip'),
-      w('Vom Wochenmarkt', 'From the market'),
-    ]
-  return (
-    <section ref={art} className="letters" id="testimonials">
-      <div className="postHeading">
-        <h2>
-          {w('Post für', 'Mail for')} <em>Equa.</em>
-        </h2>
-        <div className="paging">
-          <button
-            aria-label={w('Vorherige Karte', 'Previous card')}
-            onClick={() => set((n + 2) % 3)}
-          >
-            <ArrowLeft />
-          </button>
-          <small>0{n + 1} / 03</small>
-          <button aria-label={w('Nächste Karte', 'Next card')} onClick={() => set((n + 1) % 3)}>
-            <ArrowRight />
-          </button>
-        </div>
-      </div>
-      <div className="napoli-postcard" aria-live="polite">
-        <div className="print cardfront" key={'f' + n}>
-          <img loading="lazy" decoding="async" src={scenes[idx]} alt="" />
-          <span>{w('Symbolfoto', 'Illustrative photo')}</span>
-        </div>
-        <div className="cardback" key={n}>
-          <div className="posttop">
-            <span className="eyebrow">{locations[idx]}</span>
-            <Souvenir n={[0, 3, 0][idx]} />
-            <svg aria-hidden="true" viewBox="0 0 120 50">
-              {[8, 17, 26, 35].map((y) => (
-                <path
-                  key={y}
-                  d={'M0 ' + y + 'q15 -9 30 0t30 0t30 0t30 0'}
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="1.6"
-                />
-              ))}
-            </svg>
-          </div>
-          <blockquote>{w('„', '“') + item.quote + w('“', '”')}</blockquote>
-          <em>{item.name}</em>
-        </div>
-      </div>
-    </section>
-  )
-}
 function FAQ() {
   const { root } = useLang()
   const w = useWords()
@@ -580,7 +520,7 @@ export function Seasons({ selected, select }) {
         <section ref={art} id="how-it-works" className="evening" tabIndex={-1}>
           <Chat key={selected} n={selected} />
         </section>
-        <Post />
+        <Testimonials />
         <FAQ />
         <Download n={selected} />
       </div>

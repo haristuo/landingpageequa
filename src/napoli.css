@@ -64,7 +64,7 @@
   text-underline-offset: 4px;
 }
 .diary,
-.letters,
+.pilot-feedback,
 .napoli-questions,
 .end {
   max-width: 1580px;
@@ -82,7 +82,7 @@
 }
 .diaryText .eyebrow,
 .diary em,
-.letters h2 em,
+.pilot-feedback h2 em,
 .napoli-questions em {
   color: var(--blue);
 }
@@ -113,8 +113,7 @@
   border-bottom: 1px solid var(--line);
 }
 .chapters time,
-.activeprint figcaption span,
-.paging small {
+.activeprint figcaption span {
   font-size: 0.77em;
   font-weight: 600;
   letter-spacing: 0.025em;
@@ -594,20 +593,64 @@ button.person:hover {
 .reply p button:hover {
   color: var(--ink);
 }
-/* Postcards */
-.postHeading,
-.paging,
-.napoli-postcard,
-.posttop,
+/* Pilot feedback */
+.pilot-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 32px);
+  margin-top: clamp(32px, 4vw, 68px);
+}
+.pilot-quotes figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6em;
+  padding: clamp(22px, 2.45vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: white;
+  animation: none;
+}
+.pilot-quotes blockquote {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.pilot-quotes figcaption {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  line-height: 1.1;
+}
+.pilot-quotes figcaption em {
+  color: var(--blue);
+  font-size: clamp(29px, 2.3vw, 39px);
+}
+.pilot-quotes figcaption span {
+  color: #4d5261;
+  font-size: 15px;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .pilot-quotes {
+    grid-template-columns: 1fr;
+  }
+  .pilot-quotes figure {
+    gap: 1.15em;
+  }
+}
+/* Footer controls */
 .legal {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.paging {
-  gap: 1.25em;
-}
-.paging button,
 .up {
   display: grid;
   place-items: center;
@@ -616,93 +659,9 @@ button.person:hover {
   width: 52px;
   height: 52px;
 }
-.paging button:hover,
 .up:hover {
   background: var(--ink);
   color: white;
-}
-.paging small {
-  font-size: 14px;
-}
-.napoli-postcard {
-  width: 91%;
-  margin: 7% auto 1%;
-  position: relative;
-  justify-content: center;
-}
-.cardfront {
-  width: 48%;
-  padding: 1.4%;
-  transform: rotate(-6deg);
-  position: relative;
-  animation: paper 0.44s ease both;
-}
-.cardfront img {
-  aspect-ratio: 1.28;
-  width: 100%;
-  object-fit: cover;
-}
-.cardfront span {
-  position: absolute;
-  right: 5%;
-  bottom: 7%;
-  font-size: 10px;
-  color: white;
-  text-shadow: 0 1px 5px black;
-}
-.cardback {
-  width: 58%;
-  min-height: clamp(345px, 28vw, 490px);
-  background: #fffdf5;
-  box-shadow:
-    0 2px 6px #48382919,
-    0 17px 40px #33251b16;
-  padding: 3.7% 5%;
-  position: relative;
-  transform: rotate(4deg);
-  margin-left: -5%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  animation: paper 0.48s ease both;
-}
-@keyframes paper {
-  from {
-    translate: 0 12px;
-    opacity: 0.35;
-  }
-}
-.posttop {
-  margin-bottom: 7%;
-  min-height: 3em;
-  position: relative;
-  color: var(--blue);
-}
-.posttop .souvenir {
-  width: 28%;
-  right: -6%;
-  top: -55%;
-  transform: rotate(6deg);
-  filter: none;
-}
-.posttop svg {
-  position: absolute;
-  width: 20%;
-  right: 9%;
-  top: 41%;
-  opacity: 0.6;
-}
-.cardback blockquote {
-  font-size: clamp(21px, 2.03vw, 36px);
-  line-height: 1.26;
-  letter-spacing: -0.035em;
-  font-weight: 500;
-}
-.cardback > em {
-  font-size: clamp(27px, 2.5vw, 42px);
-  display: block;
-  color: var(--blue);
-  margin-top: 5%;
 }
 .napoli-questions {
   padding-top: 2%;
@@ -841,12 +800,6 @@ footer.end {
     right: -10%;
     width: 35%;
   }
-  .cardback {
-    padding-block: 5%;
-  }
-  .posttop {
-    margin-bottom: 4%;
-  }
   .napoli-questions {
     grid-template-columns: 37% 58%;
   }
@@ -895,14 +848,8 @@ footer.end {
     right: -5%;
     top: -19%;
   }
-  .napoli-postcard {
-    width: 100%;
-  }
   .sitemap {
     font-size: 14px;
-  }
-  .posttop .souvenir {
-    top: -30%;
   }
 }
 @media (min-width: 981px) {
@@ -1013,73 +960,9 @@ footer.end {
   .reply {
     min-height: 7.6em;
   }
-  .postHeading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 25px;
-  }
-  .letters h2,
+  .pilot-feedback h2,
   .napoli-questions h2 {
     font-size: clamp(41px, 10.45vw, 63px);
-  }
-  .letters {
-    position: relative;
-    padding-bottom: calc(var(--gap) + 60px);
-    max-width: 540px;
-  }
-  .paging {
-    position: absolute;
-    bottom: calc(var(--gap) - 12px);
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    gap: 22px;
-  }
-  .paging button {
-    width: 45px;
-    height: 45px;
-  }
-  .paging svg {
-    width: 21px;
-  }
-  .napoli-postcard {
-    width: 100%;
-    flex-direction: column;
-    margin: 10% 0 5%;
-  }
-  .cardfront {
-    width: 85%;
-    padding: 3%;
-    align-self: flex-start;
-    transform: rotate(-5deg) translateX(4%);
-  }
-  .cardfront img {
-    aspect-ratio: 1.42;
-  }
-  .cardfront span {
-    top: 8%;
-    bottom: auto;
-  }
-  .cardback {
-    width: 93%;
-    margin: -18% 0 0 auto;
-    padding: 7%;
-    min-height: 300px;
-    transform: rotate(3deg);
-  }
-  .cardback blockquote {
-    font-size: clamp(19px, 5.1vw, 25px);
-  }
-  .posttop {
-    margin-bottom: 8%;
-  }
-  .posttop .souvenir {
-    width: 32%;
-    top: -32%;
-  }
-  .posttop .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.08em;
   }
   .napoli-questions {
     gap: 32px;
@@ -1171,21 +1054,13 @@ footer.end {
     transition: none !important;
   }
 }
-/* Fit the complete device on a laptop and keep the postcard clear of the quote. */
+/* Fit the complete device on a laptop. */
 @media (min-width: 761px) {
   .mobile {
     width: min(100%, 345px, max(286px, 42svh));
   }
   .diary {
     scroll-margin-top: calc(-1 * var(--gap) + 10px);
-  }
-  .posttop {
-    min-height: clamp(72px, 6.6vw, 120px);
-    margin-bottom: 3%;
-  }
-  .posttop .souvenir {
-    width: 26%;
-    top: -21%;
   }
   .sendoff {
     width: 91%;
@@ -1201,10 +1076,6 @@ footer.end {
   .sendoff .souvenir {
     top: 0;
   }
-  .cardfront span {
-    left: 5%;
-    right: auto;
-  }
 }
 @media (max-width: 760px) {
   .sendoff {
@@ -1214,9 +1085,6 @@ footer.end {
   .sendoff .souvenir {
     width: 36%;
     left: -17%;
-  }
-  .posttop .souvenir {
-    width: min(32%, 83px);
   }
 }
 @media (min-width: 761px) and (max-width: 1070px) {
@@ -1230,11 +1098,6 @@ footer.end {
 .activeprint figcaption {
   margin: 0;
   font-weight: 400;
-}
-.cardback blockquote {
-  margin: 0;
-  max-width: none;
-  text-wrap: wrap;
 }
 footer.end {
   font-weight: 400;
