@@ -20,7 +20,7 @@ const body = renderPage()
 if (
   !shell.includes(slot) ||
   !body.includes('id="how-it-works"') ||
-  !body.includes('id="waitlist"')
+  !body.includes('id="download"')
 ) {
   throw new Error('Missing Equa page content')
 }

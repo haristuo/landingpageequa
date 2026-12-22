@@ -34,7 +34,7 @@ export function FriendInvite() {
         <p>{id ? copy.hint : copy.invalid}</p>
         {id && <a className="pill mint" href={'equa://friend-qr?id=' + id}>{copy.open}<ArrowUpRight size={20} /></a>}
       </main>
-      <a className="invite-waitlist" href="/#waitlist">{copy.waitlist} <ArrowUpRight size={17} /></a>
+      <a className="invite-download" href="/#download">{t.iphone.nav} <ArrowUpRight size={17} /></a>
     </div>
   )
 }

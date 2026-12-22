@@ -1,59 +1,67 @@
-.pill.iphone-download,
-.napoli-invitation > div:first-child .iphone-download {
-  padding: 0.71em 1.15em 0.76em 1.05em;
-  gap: 0.75em;
-  border-radius: 1.15em;
-  text-align: left;
-  font-size: clamp(16px, 1.35vw, 22px);
-  letter-spacing: -0.03em;
-  line-height: 1.21;
-  font-weight: 720;
+.iphone-download {
+  display: flex;
+  align-items: center;
+  width: fit-content;
   max-width: 100%;
+  gap: clamp(14px, 1.45vw, 26px);
+  border-radius: 11px;
 }
-.iphone-download small {
+.app-store-badge {
   display: block;
-  font-size: 0.71em;
-  font-weight: 560;
-  letter-spacing: 0.005em;
-  margin-bottom: 0.12em;
-}
-.iphone-download .phone-download-icon {
-  width: 1.58em;
-  height: 2.06em;
+  width: clamp(165px, 14.5vw, 220px);
+  height: auto;
   flex: none;
 }
-.iphone-download.dark .phone-download-icon {
-  color: var(--mint);
+.release-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
 }
-.iphone-download svg:last-child {
-  margin-left: 0.4em;
-  flex: none;
+.release-status::before {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #076753;
 }
-#signup-title {
-  margin-bottom: 14px;
+.intro .release-status::before {
+  background: var(--mint);
 }
-#signup-description {
-  margin-bottom: 24px;
-  max-width: 35ch;
-  font-size: 17px;
-  line-height: 1.45;
-  letter-spacing: -0.022em;
-  color: #4d5261;
+.intro .release-status {
+  text-shadow: 0 1px 5px #00336580;
 }
-.napoli-invitation .iphone-heading em {
+.iphone-heading em {
   display: block;
+}
+.napoli-invitation .iphone-download {
+  margin-top: clamp(24px, 2.4vw, 48px);
 }
 @media (max-width: 760px) {
-  .pill.iphone-download,
-  .napoli-invitation > div:first-child .iphone-download {
-    font-size: 15px;
-    padding: 0.64em 1.05em;
-    gap: 0.65em;
+  .intro .iphone-download {
+    margin-inline: auto;
+  }
+  .app-store-badge {
+    width: clamp(138px, 41vw, 178px);
+  }
+  .release-status {
+    font-size: clamp(12px, 3.3vw, 15px);
   }
 }
 @media (max-width: 365px) {
-  .pill.iphone-download,
-  .napoli-invitation > div:first-child .iphone-download {
-    font-size: 14px;
+  .iphone-download {
+    gap: 12px;
+  }
+  .release-status {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 330px) {
+  .app-store-badge {
+    width: 128px;
   }
 }

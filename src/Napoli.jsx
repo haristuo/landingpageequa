@@ -396,11 +396,11 @@ function FAQ() {
       appStoreUrl
         ? w('Equa gibt es für dein iPhone im App Store.', 'Get Equa for iPhone on the App Store.')
         : w(
-            'Equa startet auf dem iPhone. Über die Warteliste erfährst du per E-Mail, sobald du loslegen kannst.',
-            'Equa launches on iPhone. Join the waitlist for an email when it’s ready.',
+            'Equa kommt zuerst fürs iPhone. Einen festen Starttermin gibt es noch nicht.',
+            'Equa is coming to iPhone first. We don’t have a release date yet.',
           ),
-      appStoreUrl || '#waitlist',
-      appStoreUrl ? w('Jetzt laden', 'Download now') : w('Zur Warteliste', 'Join the waitlist'),
+      appStoreUrl || '#download',
+      appStoreUrl ? w('Jetzt laden', 'Download now') : w('Equa für iPhone', 'Equa for iPhone'),
     ],
   ]
   return (
@@ -455,17 +455,17 @@ function FAQ() {
     </section>
   )
 }
-function Join({ n, onNotify }) {
+function Download({ n }) {
   const w = useWords()
   const { t } = useLang()
   return (
-    <section id="waitlist" className="napoli-invitation">
+    <section id="download" className="napoli-invitation">
       <div>
         <h2 className="iphone-heading">
           {t.iphone.heading} <em>{t.iphone.device}</em>
         </h2>
         <p className="lead">{appStoreUrl ? t.iphone.live : t.iphone.description}</p>
-        <IPhoneDownload tone="dark" onNotify={onNotify} />
+        <IPhoneDownload />
       </div>
       <div className="print sendoff">
         <Pic n={n} />
@@ -531,7 +531,7 @@ export function HomeFooter({ brand }) {
   )
 }
 
-export function Seasons({ selected, select, onNotify }) {
+export function Seasons({ selected, select }) {
   return (
     <>
       <Diary />
@@ -540,7 +540,7 @@ export function Seasons({ selected, select, onNotify }) {
         <Chat key={selected} n={selected} />
         <Post />
         <FAQ />
-        <Join n={selected} onNotify={onNotify} />
+        <Download n={selected} />
       </div>
     </>
   )

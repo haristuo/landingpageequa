@@ -72,30 +72,26 @@ for (const id of ['', ...Object.keys(pages)]) {
     assert.ok(scene.includes('Nina behält sie') && scene.includes('Auch zurück'))
     assert.doesNotMatch(scene, /<input|Bootstour/)
     const hero = html.split('class="cover"')[1].split('</section>')[0]
-    const invitation = html.split('id="waitlist"')[1].split('</section>')[0]
-    assert.equal(html.match(/class="pill iphone-download /g)?.length, 2)
-    for (const section of [hero, invitation]) {
-      assert.ok(section.includes('iphone-download'))
+    const download = html.split('id="download"')[1].split('</section>')[0]
+    assert.equal(html.match(/class="app-store-badge"/g)?.length, 2)
+    for (const section of [hero, download]) {
+      assert.ok(section.includes('src="/app-store/de.svg"'))
       if (appStoreUrl) {
         assert.equal(new URL(appStoreUrl).origin, 'https://apps.apple.com')
-        assert.ok(section.includes('href="' + appStoreUrl + '"') && section.includes('Jetzt laden'))
+        assert.ok(section.includes('href="' + appStoreUrl + '"'))
       } else {
-        assert.ok(section.includes('Bald für iPhone') && section.includes('Zum Start erinnern'))
-        assert.ok(
-          section.includes('aria-controls="signup-dialog"') &&
-            section.includes('aria-haspopup="dialog"'),
-        )
-        assert.doesNotMatch(section, /Jetzt laden|apps\.apple\.com/)
+        assert.ok(section.includes('Bald verfügbar'))
+        assert.doesNotMatch(section, /apps\.apple\.com|signup-dialog/)
       }
     }
-    if (!appStoreUrl) {
-      assert.equal(html.match(/id="signup-dialog"/g)?.length, 1)
-      assert.ok(html.includes('id="signup-title"'))
-      assert.ok(html.includes('type="email"') || html.includes('mailto:info@useequa.com?subject='))
+    for (const language of ['de', 'en']) {
+      const badge = await readFile('dist/app-store/' + language + '.svg', 'utf8')
+      assert.match(badge, /Download_on_the_App_Store_Badge/)
     }
     assert.ok(html.includes('Nächste Karte') && html.includes('Vorherige Karte'))
     assert.ok(html.includes('Symbolfoto'))
   }
+  assert.doesNotMatch(html, /warteliste|waitlist|signup-dialog/i)
   assert.equal(html.match(/<h1>/g)?.length, 1)
   for (const target of Object.keys(pages))
     assert.ok(html.includes('href="/' + target + '/"'), target)

@@ -6,7 +6,7 @@ Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie de
 
 - Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“, der schwarzen Wortmarke und dem Ticket ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
 - Das Gleichheitszeichen gehört zum Markenkern. Das aktuelle Logo bleibt schwarz auf Hell und weiß auf Dunkel. Freiraum mindestens eine halbe Buchstabenhöhe. Unter 76 px Breite nur das Signet verwenden.
-- Der iPhone-Button steht im Titelbild und im Abschlussblock. Vor dem Start öffnen „Bald für iPhone“ und „Zum Start erinnern“ an beiden Stellen denselben Wartelisten-Dialog. Erst wenn die öffentliche Equa-Produktseite geprüft ist, wird der Link einmal in `src/lib/iphone.js` eingetragen. Beide Buttons führen dann mit „Jetzt laden“ zum App Store. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
+- Das schwarze Original-Badge von Apple steht im Titelbild und im Abschlussblock. Die unveränderten deutschen und englischen SVGs liegen in `public/app-store`. Vor dem Start steht „Bald verfügbar“ daneben. Das obere Badge führt zu `#download`. Nach dem Eintragen der geprüften App-Store-Adresse in `src/lib/iphone.js` verlinken beide Badges direkt zu Apple. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
 
 ## Farben
 
@@ -32,7 +32,7 @@ Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobi
 
 ## Startseite · Ein Jahr zu viert
 
-Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und die Einladung zur Warteliste. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
 
 | Folge | Ort | Thema | Musik | Sticker |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 import { motion as Motion } from 'framer-motion'
 import { Button } from '../components/Button'
-import { WaitlistSignup } from '../components/WaitlistSignup'
+import { IPhoneDownload } from '../components/IPhoneDownload'
 import { useLang } from '../LanguageContext'
 
 export function Hero() {
@@ -56,7 +56,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.28 }}
         >
-          <WaitlistSignup />
+          <IPhoneDownload />
           <Button href="#features" variant="ghost" size="md" rounded="rounded-xl" className="mt-6">
             {t.hero.cta}
           </Button>

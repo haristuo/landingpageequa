@@ -112,11 +112,11 @@ function Legal({ privacy, de }) {
               'Your browser remembers your language choice until you clear site data.',
             )}
           </p>
-          <h2>{t('Warteliste und Produktupdates', 'Waitlist and updates')}</h2>
+          <h2>{t('E-Mails zum App-Start und Produktupdates', 'Launch emails and product updates')}</h2>
           <p>
             {t(
-              'Wir schicken dir einen Bestätigungslink, der 24 Stunden gilt. Erst mit deiner Bestätigung trägst du dich für eine E-Mail zum iOS-Start ein. Regelmäßige Equa-Produktupdates erhältst du nur bei gesonderter Einwilligung. Wir speichern bei Supabase deine E-Mail-Adresse, die Sprache, deine Auswahl sowie den Zeitpunkt der Anmeldung und Bestätigung. Grundlage ist Art. 6 Abs. 1 lit. a DSGVO. Die Angabe ist freiwillig und zum Erhalt der jeweiligen E-Mails erforderlich. Die Rechner funktionieren auch ohne Anmeldung.',
-              'We send a confirmation link that expires after 24 hours. Confirming signs you up for one iOS launch email. Regular Equa product updates require separate consent. Supabase stores your email address, language, selection, signup and confirmation times under GDPR Art. 6(1)(a). Providing an email is optional and necessary only to receive the requested messages.',
+              'Wenn du dich bereits für eine E-Mail zum iOS-Start angemeldet hast, gilt die Anmeldung erst nach Bestätigung über den 24 Stunden gültigen Link. Regelmäßige Equa-Produktupdates erhältst du nur bei gesonderter Einwilligung. Wir speichern bei Supabase deine E-Mail-Adresse, die Sprache, deine Auswahl sowie den Zeitpunkt der Anmeldung und Bestätigung. Grundlage ist Art. 6 Abs. 1 lit. a DSGVO. Die Angabe ist freiwillig und zum Erhalt der jeweiligen E-Mails erforderlich. Die Rechner funktionieren auch ohne Anmeldung.',
+              'If you previously requested an iOS launch email, your signup only takes effect after confirmation through the link sent to you, valid for 24 hours. Regular Equa product updates require separate consent. Supabase stores your email address, language, selection, signup and confirmation times under GDPR Art. 6(1)(a). Providing an email is optional and necessary only to receive the requested messages.',
             )}
           </p>
           <p>
@@ -300,12 +300,7 @@ export function Details({ id }) {
                     'Die Rechner von Equa findest du auf useequa.com. Auf Instagram teilen wir Neuigkeiten zur iOS-App unter ',
                     'Use Equa on useequa.com. For news about the iOS app follow ',
                   )}
-                  <a href="https://www.instagram.com/use.equa/">@use.equa</a>
-                  {t(
-                    '. Für den App-Start gibt es die ',
-                    ' on Instagram. For launch updates join the ',
-                  )}
-                  <a href="/#waitlist">{t('Warteliste', 'waitlist')}</a>.
+                  <a href="https://www.instagram.com/use.equa/">@use.equa</a>.
                 </p>
               </article>
             </>
@@ -356,14 +351,14 @@ export function Details({ id }) {
                   'Take a photo, check the items and assign them to friends. Share a starter or assign a drink to one person. Currency conversion and more room for groups and friends are also planned.',
                 )}
               </p>
-              <h2>{t('Wann geht’s los?', 'When can I join?')}</h2>
+              <h2>{t('Wann geht’s los?', 'When will Equa launch?')}</h2>
               <p>
                 {t(
-                  'Preise und Starttermin stehen noch nicht fest. Für unsere Web-Rechner brauchst du kein Abo. Die Warteliste ist kostenlos.',
-                  'Pricing and launch date are still open. Web calculators require no subscription. The waitlist is free.',
+                  'Preise und Starttermin stehen noch nicht fest. Für unsere Web-Rechner brauchst du kein Abo.',
+                  'Pricing and launch date are still open. Web calculators require no subscription.',
                 )}
               </p>
-              <a href="/#waitlist">{t('Zur iOS-Warteliste', 'Join the iOS waitlist')} ↗</a>
+              <a href="/#download">{t('Equa für iPhone', 'Equa for iPhone')} ↗</a>
             </article>
           )}
           {!hub && (

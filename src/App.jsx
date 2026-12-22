@@ -1,9 +1,8 @@
-import { IPhoneDownload, IPhoneSignup } from './components/IPhoneDownload'
-import { appStoreUrl } from './lib/iphone'
+import { IPhoneDownload } from './components/IPhoneDownload'
 import { openingStory } from './seasons'
 import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpRight, Globe2, Menu, X, Utensils } from 'lucide-react'
+import { ArrowDown, ArrowUp, Globe2, Menu, X, Utensils } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { Seasons, HomeFooter } from './Napoli'
 import { SocialLinks } from './components/SocialLinks'
@@ -66,9 +65,9 @@ function Header({ sub }) {
           <Globe2 size={17} />
           {de ? 'EN' : 'DE'}
         </button>
-        <a className="pill dark" onClick={close} href={(sub ? '/' : '') + '#waitlist'}>
-          {appStoreUrl ? t.iphone.download : t.nav.waitlist}
-          <ArrowUpRight size={18} />
+        <a className="pill dark" onClick={close} href={(sub ? '/' : '') + '#download'}>
+          {t.iphone.nav}
+          <ArrowDown size={18} />
         </a>
         <button
           ref={trigger}
@@ -85,7 +84,7 @@ function Header({ sub }) {
   )
 }
 
-function Hero({ onDinner, onNotify }) {
+function Hero({ onDinner }) {
   const de = useLang().lang === 'de'
   return (
     <section className="cover">
@@ -104,7 +103,7 @@ function Hero({ onDinner, onNotify }) {
             ? 'Gemeinsame Ausgaben einfach teilen. Im Urlaub, in der WG und mit Freunden.'
             : 'Split shared expenses with friends, on holiday and at home.'}
         </p>
-        <IPhoneDownload tone="mint" onNotify={onNotify} />
+        <IPhoneDownload intro />
       </div>
       <a className="ticket" href="#how-it-works" onClick={onDinner}>
         <span className="boat">
@@ -123,11 +122,6 @@ function Hero({ onDinner, onNotify }) {
 export default function App({
   path = typeof window === 'undefined' ? '' : window.location.pathname,
 }) {
-  const signup = useRef(null)
-  function openSignup() {
-    signup.current.showModal()
-    signup.current.querySelector('input[type=email]')?.focus()
-  }
   const id = path.split('/')[1]
   const [story, setStory] = useState(() => {
     if (typeof window === 'undefined') return 2
@@ -147,9 +141,8 @@ export default function App({
         <Details id={id} />
       ) : (
         <main>
-          <Hero onNotify={openSignup} onDinner={() => setStory(1)} />
-          <Seasons selected={story} select={setStory} onNotify={openSignup} />
-          <IPhoneSignup dialogRef={signup} />
+          <Hero onDinner={() => setStory(1)} />
+          <Seasons selected={story} select={setStory} />
         </main>
       )}
       {sub ? (

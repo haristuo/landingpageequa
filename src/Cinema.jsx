@@ -18,7 +18,7 @@ export function Cinema({ selected, select }) {
   const screen = useRef(null)
   useEffect(() => {
     const section = window.location.hash.slice(1)
-    if (!['kino', 'features', 'how-it-works'].includes(section)) return
+    if (!['kino', 'features', 'how-it-works', 'download'].includes(section)) return
     const frame = requestAnimationFrame(() => {
       document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
     })

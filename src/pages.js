@@ -70,8 +70,8 @@ export const pages = {
     ['FAQ & Hilfe', 'FAQ & help'],
     ['Noch |Fragen?', 'Any |questions?'],
     [
-      'Hier findest du Antworten zum Rechner, zur Warteliste und zur iOS-App.',
-      'Find answers about the calculators, the waitlist and the iOS app.',
+      'Hier findest du Antworten zum Rechner und zur iOS-App.',
+      'Find answers about the calculators and the iOS app.',
     ],
   ],
   pro: [
@@ -102,8 +102,8 @@ export const pages = {
     ['Datenschutz', 'Privacy'],
     ['Deine |Daten.', 'Your |data.'],
     [
-      'Diese Hinweise gelten für useequa.com, die Rechner und die Warteliste.',
-      'This notice covers useequa.com, its calculators and the waitlist.',
+      'Diese Hinweise gelten für useequa.com, die Rechner und den E-Mail-Versand.',
+      'This notice covers useequa.com, its calculators and email communications.',
     ],
   ],
   impressum: [
