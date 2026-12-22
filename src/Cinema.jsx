@@ -70,8 +70,12 @@ export function Cinema() {
     players.current[selected].pause()
     select(index)
     start(true)
-    if (!player.hasAttribute('src')) player.src = '/filme/' + program[index].id + '.mp4'
-    else player.currentTime = 0
+    if (!player.hasAttribute('src')) {
+      const base = '/filme/' + program[index].id
+      const compact = window.matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData
+      player.poster = base + '.webp'
+      player.src = base + (compact ? '-mobile.mp4' : '.mp4')
+    } else player.currentTime = 0
     player.play().catch(() => {
       /* Keep the native controls available if playback needs another tap. */
     })

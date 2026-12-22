@@ -39,9 +39,11 @@ for (const id of ['', ...Object.keys(pages)]) {
     for (const film of ['01-wg', '02-trattoria']) {
       const file = 'dist/filme/' + film
       assert.ok((await readFile(file + '.webp')).length > 1000)
-      const mp4 = await readFile(file + '.mp4')
-      assert.equal(mp4.toString('ascii', 4, 8), 'ftyp')
-      assert.ok(mp4.indexOf('moov') > 0 && mp4.indexOf('moov') < mp4.indexOf('mdat'))
+      for (const suffix of ['.mp4', '-mobile.mp4']) {
+        const mp4 = await readFile(file + suffix)
+        assert.equal(mp4.toString('ascii', 4, 8), 'ftyp')
+        assert.ok(mp4.indexOf('moov') > 0 && mp4.indexOf('moov') < mp4.indexOf('mdat'))
+      }
       for (const lang of ['de', 'en']) {
         const track = film + '.' + lang + '.vtt'
         assert.ok(cinema.includes(track))
