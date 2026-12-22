@@ -1,8 +1,9 @@
+import { openingStory } from './seasons'
 import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Globe2, Menu, X, Utensils } from 'lucide-react'
 import { useLang } from './LanguageContext'
-import { Napoli, HomeFooter } from './Napoli'
+import { Seasons, HomeFooter } from './Napoli'
 import { SocialLinks } from './components/SocialLinks'
 
 import { Details, Directory } from './Details'
@@ -82,7 +83,7 @@ function Header({ sub }) {
   )
 }
 
-function Hero() {
+function Hero({ onDinner }) {
   const de = useLang().lang === 'de'
   return (
     <section className="cover">
@@ -105,7 +106,7 @@ function Hero() {
           {de ? 'Auf die Warteliste' : 'Join the waitlist'} <ArrowUpRight size={21} />
         </a>
       </div>
-      <a className="ticket" href="#how-it-works">
+      <a className="ticket" href="#how-it-works" onClick={onDinner}>
         <span className="boat">
           <Utensils size={24} />
         </span>
@@ -123,6 +124,13 @@ export default function App({
   path = typeof window === 'undefined' ? '' : window.location.pathname,
 }) {
   const id = path.split('/')[1]
+  const [story, setStory] = useState(() => {
+    if (typeof window === 'undefined') return 2
+    return openingStory(
+      new URLSearchParams(window.location.search).get('ort'),
+      new Date().getMonth() + 1,
+    )
+  })
   const sub = Object.hasOwn(pages, id)
   const { lang, t } = useLang()
   const de = lang === 'de'
@@ -134,8 +142,8 @@ export default function App({
         <Details id={id} />
       ) : (
         <main>
-          <Hero />
-          <Napoli />
+          <Hero onDinner={() => setStory(1)} />
+          <Seasons selected={story} select={setStory} />
         </main>
       )}
       {sub ? (

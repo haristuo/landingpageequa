@@ -1,6 +1,6 @@
 # Equa · Styleguide für die Website
 
-Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Die Neapel-Demo und der Gruppenchat zeigen feste Beispiele. Eigene Beträge und Namen lassen sich auf den Rechnerseiten eingeben.
+Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Die Jahreszeiten-Demo und der Gruppenchat zeigen feste Beispiele. Eigene Beträge und Namen lassen sich auf den Rechnerseiten eingeben.
 
 ## Was bleibt
 
@@ -30,9 +30,18 @@ DM Sans für Navigation, Preise, Texte und Überschriften. Instrument Serif Ital
 
 Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobiler Ausschnitt, ruhige Fläche unter Text. Bei Bewertungen illustrieren als Symbolfoto gekennzeichnete Motive die Situation. Sie zeigen keine identifizierten Bewertenden. Für Rechner und Vorschauen dienen mediterrane Reiseplakate als Illustrationen. Keine zusätzlichen Deko-Punkte, schwebenden 3D-Logos oder unverbundenen Farbverläufe.
 
-## Startseite · Neapel
+## Startseite · Ein Jahr zu viert
 
-Nach dem unveränderten Einstieg folgen drei Momente eines Tages, das Kino mit vier Eintrittskarten, der Chat zum Wein, die Erfahrungsberichte als Postkarten, Fragen, Einladung und Footer. Die Fotomotive und die illustrierten Souvenirs in `src/assets/napoli-*.webp` sind jeweils in vier Quadranten angeordnet. Im Handy und auf dem Foto wird derselbe Moment gezeigt. Der Button auf der Einladung öffnet das bestehende Wartelistenformular.
+Auf das unveränderte Titelbild folgen die Ortswahl mit dem Handy, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und die Einladung zur Warteliste. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/?ort=koh-tao#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+
+| Folge | Ort | Thema | Musik | Sticker |
+|---|---|---|---|---|
+| 01 | berlin | Herbst in der WG in Kreuzberg | E-Piano und Beat | Einkaufstüte |
+| 02 | napoli | Sommer in der Trattoria | Bossa mit gezupften Saiten | Pizza |
+| 03 | muenchen | Winter auf dem Christkindlmarkt | Glockenspiel im Dreivierteltakt | Punschtasse |
+| 04 | koh-tao | Frühling auf der Insel | Marimba und Wellen | Longtailboot |
+
+Die Reihenfolge der Filme entspricht der Quadrantenfolge in `src/assets/season-*.webp`. Die Ortswahl ist chronologisch nach Jahreszeiten sortiert. `src/seasons.js` enthält beide Sprachen, die Rechnungen und den Gruppenchat. Das Beispiel im Handy zeigt jeweils einen Teil der Geschichte und behält Änderungen pro Ort. Die Antworten im Chat sind eigene Rechenbeispiele. Historische Erfahrungsberichte bleiben unverändert.
 
 ## Verhalten und Sprache
 
@@ -46,4 +55,4 @@ Nach dem unveränderten Einstieg folgen drei Momente eines Tages, das Kino mit v
 
 Bei 320, 390, 820 und 1280 px prüfen. Sprache wechseln, Rechner, Tastatur, App-Ansichten und Fehlerzustände testen. Keine echten Testadressen speichern. `npm run lint` und `npm run build` ausführen. Für neue öffentliche Seiten eigene Titel, Beschreibung, kanonische URL, direkt lesbaren HTML-Inhalt und Eintrag in der Sitemap ergänzen. Private Ergebnislinks aus dem Suchindex heraushalten.
 
-Für neue Filme in `src/Cinema.jsx` einen freien Platz im Programm belegen. Unter `public/filme/` gehören pro Folge ein MP4 im Querformat (1080p), eine kleinere Fassung mit der Endung `-mobile.mp4` (720p), ein WebP-Vorschaubild und Untertitel als .de.vtt und .en.vtt zusammen. Das Kino lädt das Video erst nach dem Klick.
+Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören pro Folge ein MP4 im Querformat (1080p), eine kleinere Fassung mit der Endung `-mobile.mp4` (720p), ein WebP-Vorschaubild und Untertitel als .de.vtt und .en.vtt zusammen. Das Kino lädt das Video erst nach dem Klick.

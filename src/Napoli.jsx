@@ -1,3 +1,4 @@
+import { stories as moments, calendar } from './seasons'
 import { Cinema } from './Cinema'
 import { useState, useRef } from 'react'
 import {
@@ -22,48 +23,8 @@ import { WaitlistSignup } from './components/WaitlistSignup'
 import { allocate } from './settle'
 import { pages } from './pages'
 import './napoli.css'
+import './seasons.css'
 const root = '/'
-const moments = [
-  {
-    time: '08:30',
-    name: ['Frühstück', 'Breakfast'],
-    place: 'Caffè a Napoli',
-    title: 'Caffè & Cornetti',
-    sum: 1800,
-    paid: 1,
-    group: [0, 1, 2, 3],
-    caption: [
-      'Vier Cappuccini und ein paar Cornetti. Mia legt aus.',
-      'Four cappuccinos and a few cornetti. Mia pays.',
-    ],
-  },
-  {
-    time: '14:00',
-    name: ['Bootstour', 'Boat trip'],
-    place: 'Golfo di Napoli',
-    title: 'Barca',
-    sum: 9600,
-    paid: 0,
-    group: [0, 1, 3],
-    caption: [
-      'Leo bleibt am Strand. Du zahlst das Boot für drei.',
-      'Leo stays on the beach. You pay for the three of you.',
-    ],
-  },
-  {
-    time: '21:15',
-    name: ['Abendessen', 'Dinner'],
-    place: 'Pizza a Chiaia',
-    title: 'Pizza',
-    sum: 8250,
-    paid: 3,
-    group: [0, 1, 2, 3],
-    caption: [
-      'Alle wieder am Tisch. Diesmal zahlt Nina die Pizza.',
-      'Back together at the table. Nina gets the pizza.',
-    ],
-  },
-]
 const friends = ['Du', 'Mia', 'Leo', 'Nina']
 const useWords = () => {
   const { lang } = useLang()
@@ -111,13 +72,13 @@ function Phone({ scene, bill, update }) {
           <div className="apptop">
             <img alt="Equa" src="/equa-wordmark.png" />
             <span>
-              <MapPin /> Napoli
+              <MapPin /> {w(...m.city)}
             </span>
           </div>
           <div className="expense">
             <Pic n={scene} />
             <div>
-              <span>{m.title}</span>
+              <span>{w(...m.title)}</span>
               <b>{money(m.sum)}</b>
             </div>
           </div>
@@ -198,9 +159,19 @@ function Phone({ scene, bill, update }) {
     </div>
   )
 }
-function Diary() {
-  const [n, set] = useState(0),
-    w = useWords(),
+function Location({ story }) {
+  return (
+    <img
+      className="location-sign"
+      alt={story.location}
+      width="310"
+      height="120"
+      src={'/filme/orte/' + story.sign + '.webp'}
+    />
+  )
+}
+function Diary({ n, set }) {
+  const w = useWords(),
     m = moments[n]
   const [bills, save] = useState(() =>
     moments.map((item) => ({ included: item.group, payer: item.paid, done: false })),
@@ -226,27 +197,35 @@ function Diary() {
   return (
     <section className="diary" id="features">
       <div className="diaryText">
-        <Souvenir n={n} cls="ministicker" />
-        <p className="eyebrow">
-          <MapPin size={16} /> Napoli, Italia
-        </p>
+        <p className="eyebrow">{w('Vier Jahreszeiten', 'Four seasons')}</p>
         <h2>
-          {w('Ein Tag in', 'A day in')} <em>{w('Neapel.', 'Naples.')}</em>
+          {w('Ein Jahr', 'A year')} <em>{w('zu viert.', 'together.')}</em>
         </h2>
         <p className="lead">
           {w(
-            'Vier Freunde, drei Rechnungen. Wähl einen Moment und teil die Kosten direkt im Handy.',
-            'Four friends, three bills. Pick a moment and split the cost right on the phone.',
+            'Wähl einen Ort und teil die Rechnung direkt im Handy.',
+            'Pick a place and split the bill right on the phone.',
           )}
         </p>
-        <div className="chapters">
-          {moments.map((item, k) => (
-            <button key={k} aria-pressed={n === k} onClick={() => set(k)}>
-              <time>{item.time}</time>
-              {w(...item.name)}
-              <ArrowRight />
-            </button>
-          ))}
+        <div className="chapters" role="group" aria-label={w('Ort wählen', 'Choose a place')}>
+          {calendar.map((k) => {
+            const item = moments[k]
+            return (
+              <button key={k} aria-pressed={n === k} onClick={() => set(k)}>
+                <Souvenir n={k} cls="calendar-stamp" />
+                <span>
+                  <small>
+                    {w(...item.season)} · {w(...item.city)}
+                  </small>
+                  {w(...item.name)}
+                </span>
+                <ArrowRight />
+              </button>
+            )
+          })}
+        </div>
+        <div className="mini-locale">
+          <Location story={m} />
         </div>
       </div>
       <div className="deviceArea">
@@ -254,93 +233,74 @@ function Diary() {
       </div>
       <div className="album" aria-live="polite">
         <div className="print backprint">
-          <Pic n={3} />
+          <Pic n={(n + 1) % 4} />
         </div>
         <figure key={n} className="print activeprint">
           <Pic n={n} />
           <figcaption>
-            <em>{m.place}</em>
+            <em>{w(...m.place)}</em>
             <span>{m.time}</span>
           </figcaption>
-          <Souvenir n={n} />
+          <Location story={m} />
         </figure>
         <p>{caption}</p>
-        <button className="textlink" onClick={() => set((n + 1) % 3)}>
-          {n === 2
-            ? w('Zum Frühstück', 'Back to breakfast')
-            : w('Weiter ', 'Next up, ') +
-              (n === 0 ? w('zur Bootstour', 'boat trip') : w('zum Abendessen', 'dinner'))}{' '}
+        <a className="textlink" href="#kino">
+          {w('Zum Film', 'See the film')} · {w(...m.city)}
           <ArrowRight size={17} />
-        </button>
+        </a>
       </div>
     </section>
   )
 }
-function Chat() {
-  const w = useWords(),
-    [choice, answer] = useState(null)
+function Chat({ n }) {
+  const w = useWords()
+  const [choice, answer] = useState(null)
+  const m = moments[n]
+  const { title, intro, messages, replies, answers } = m.chat
+  const [line, em] = w(...title)
   return (
     <section id="how-it-works" className="evening">
       <div className="question">
         <p className="eyebrow">
-          <span className="liveDot" /> Napoli · 23:07
+          <MapPin size={16} /> {w(...m.city)} · {m.time}
         </p>
         <h2>
-          {w('Wer hatte', 'Who had')}
+          {line}
           <br />
-          <em>{w('den Wein?', 'the wine?')}</em>
+          <em>{em}</em>
         </h2>
-        <p className="lead">
-          {w(
-            'Die Pizza teilt ihr zu viert. Den Wein nur mit denen, die mitgetrunken haben. Wer war’s?',
-            'Four of you shared the pizza. The wine is just for those who had a glass. Who was it?',
-          )}
-        </p>
+        <p className="lead">{w(...intro)}</p>
       </div>
       <div className="thread">
-        <Souvenir n={2} cls="chatpizza" />
-        <div className="bubble b1">
-          <b>Nina</b>
-          {w('Der Wein war extra. 18 €.', 'Wine was €18 extra.')}
-          <time>23:07</time>
-        </div>
-        <div className="bubble b2">
-          <b>Mia</b>
-          {w('Ein Glas war meins 🙋🏻‍♀️', 'One glass was mine 🙋🏻‍♀️')}
-          <time>23:08</time>
-        </div>
-        <div className="bubble b3">
-          <b>Leo</b>
-          {w('Ich hatte nur Wasser!', 'Just water for me!')}
-          <time>23:08</time>
-        </div>
+        <Souvenir n={n} cls="chatpizza" />
+        {messages.map(([name, de, en], i) => (
+          <div className={'bubble b' + (i + 1)} key={name}>
+            <b>{name}</b>
+            {w(de, en)}
+            <time>{m.time.slice(0, 3) + String(Number(m.time.slice(3)) + i).padStart(2, '0')}</time>
+          </div>
+        ))}
         <div className="reply" aria-live="polite">
           {choice === null ? (
             <>
               <small>{w('Deine Antwort', 'Your reply')}</small>
               <div>
-                {[w('Mia und ich', 'Mia and me'), w('Wir beide und Nina', 'Us two and Nina')].map(
-                  (x, i) => (
-                    <button key={x} onClick={() => answer(i)}>
-                      {x}
-                      <Send size={15} />
-                    </button>
-                  ),
-                )}
+                {replies.map((reply, i) => (
+                  <button key={i} onClick={() => answer(i)}>
+                    {w(...reply)}
+                    <Send size={15} />
+                  </button>
+                ))}
               </div>
             </>
           ) : (
             <>
               <div className="bubble outgoing">
-                {choice
-                  ? w('Wir beide und Nina', 'Us two and Nina')
-                  : w('Mia und ich', 'Mia and me')}
+                {w(...replies[choice])}
                 <Check size={17} />
               </div>
               <p>
-                {choice
-                  ? w('Je 6 € für dich, Mia und Nina.', '€6 each for you, Mia and Nina.')
-                  : w('Je 9 € für dich und Mia.', '€9 each for you and Mia.')}{' '}
+                {w(...answers[choice])}{' '}
                 <button
                   onClick={() => answer(null)}
                   aria-label={w('Antwort ändern', 'Change answer')}
@@ -394,7 +354,7 @@ function Post() {
         <div className="cardback" key={n}>
           <div className="posttop">
             <span className="eyebrow">{locations[idx]}</span>
-            <Souvenir n={3} />
+            <Souvenir n={[0, 3, 0][idx]} />
             <svg aria-hidden="true" viewBox="0 0 120 50">
               {[8, 17, 26, 35].map((y) => (
                 <path
@@ -506,7 +466,7 @@ function FAQ() {
     </section>
   )
 }
-function Join() {
+function Join({ n }) {
   const w = useWords(),
     dialog = useRef(null)
   function openSignup() {
@@ -555,9 +515,9 @@ function Join() {
         </a>
       </dialog>
       <div className="print sendoff">
-        <Pic n={3} />
-        <em>A presto!</em>
-        <Souvenir n={1} />
+        <Pic n={n} />
+        <em>{w(...moments[n].greeting)}</em>
+        <Souvenir n={n} />
       </div>
     </section>
   )
@@ -618,15 +578,15 @@ export function HomeFooter({ brand }) {
   )
 }
 
-export function Napoli() {
+export function Seasons({ selected, select }) {
   return (
-    <>
-      <Diary />
-      <Cinema />
-      <Chat />
+    <div className={'year season-' + moments[selected].sign}>
+      <Diary n={selected} set={select} />
+      <Cinema selected={selected} select={select} />
+      <Chat key={selected} n={selected} />
       <Post />
       <FAQ />
-      <Join />
-    </>
+      <Join n={selected} />
+    </div>
   )
 }

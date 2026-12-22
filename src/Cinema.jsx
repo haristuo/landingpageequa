@@ -1,47 +1,32 @@
+import { stories as program } from './seasons'
 import { useState, useRef, useEffect } from 'react'
 import { Play, Sparkle } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import './cinema.css'
-
-const program = [
-  {
-    id: '01-wg',
-    duration: '0:28',
-    de: ['Die Vierer-WG', 'Wer hat eingekauft?'],
-    en: ['Flatmates', 'Who got the groceries?'],
-  },
-  {
-    id: '02-trattoria',
-    duration: '0:28',
-    de: ['Die Trattoria', 'Wer hatte den Wein?'],
-    en: ['The trattoria', 'Who had the wine?'],
-  },
-  null,
-  null,
-]
 
 function setCaptions(video, de) {
   for (const track of video.textTracks)
     track.mode = !de && track.language === 'en' ? 'showing' : 'disabled'
 }
 
-export function Cinema() {
+export function Cinema({ selected, select }) {
   const { lang } = useLang()
   const de = lang === 'de'
-  const [selected, select] = useState(1)
-  const [started, start] = useState(false)
+  const [playing, start] = useState(null)
+  const started = playing === selected
   const players = useRef([])
   const screen = useRef(null)
   useEffect(() => {
-    if (window.location.hash !== '#kino') return
+    const section = window.location.hash.slice(1)
+    if (!['kino', 'features', 'how-it-works'].includes(section)) return
     const frame = requestAnimationFrame(() => {
-      document.getElementById('kino')?.scrollIntoView({ behavior: 'instant' })
+      document.getElementById(section)?.scrollIntoView({ behavior: 'instant' })
     })
     return () => cancelAnimationFrame(frame)
   }, [])
 
   const film = program[selected]
-  const title = film[lang][1]
+  const title = film.film[de ? 0 : 1]
 
   useEffect(() => {
     const video = players.current[selected]
@@ -55,7 +40,10 @@ export function Cinema() {
         video.pause()
     })
     observer.observe(screen.current)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      video.pause()
+    }
   }, [selected])
 
   useEffect(() => {
@@ -69,10 +57,11 @@ export function Cinema() {
     const player = players.current[index]
     players.current[selected].pause()
     select(index)
-    start(true)
+    start(index)
     if (!player.hasAttribute('src')) {
       const base = '/filme/' + program[index].id
-      const compact = window.matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData
+      const compact =
+        window.matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData
       player.poster = base + '.webp'
       player.src = base + (compact ? '-mobile.mp4' : '.mp4')
     } else player.currentTime = 0
@@ -100,12 +89,12 @@ export function Cinema() {
                     players.current[i] = node
                   }}
                   hidden={!started || selected !== i}
-                  aria-label={item[lang][1]}
+                  aria-label={item.film[de ? 0 : 1]}
                   controls
                   playsInline
                   preload="none"
                   onEnded={() => {
-                    if (selected === i && !document.fullscreenElement) start(false)
+                    if (selected === i && !document.fullscreenElement) start(null)
                   }}
                 >
                   <track
@@ -141,31 +130,35 @@ export function Cinema() {
                 <Play aria-hidden="true" fill="currentColor" />
               </span>
               <strong>{title}</strong>
-              <time>{film.duration}</time>
+              <time dateTime="PT28S">0:28</time>
             </button>
           )}
         </div>
         <ol className="kino-seats" aria-label={de ? 'Filmprogramm' : 'Films'}>
           {program.map((item, i) => {
             const number = String(i + 1).padStart(2, '0')
-            const label = item ? item[lang][0] : de ? 'Demnächst' : 'Coming soon'
+            const label = item.city[de ? 0 : 1]
             return (
               <li key={number}>
                 <button
                   type="button"
-                  disabled={!item}
                   aria-pressed={i === selected}
                   aria-label={
                     (item ? (de ? 'Abspielen' : 'Play') + ' · ' : '') +
                     (de ? 'Folge ' : 'Episode ') +
                     number +
                     ' · ' +
-                    label
+                    label +
+                    ' · ' +
+                    item.season[de ? 0 : 1]
                   }
                   onClick={() => show(i)}
                 >
                   <b>{number}</b>
-                  <span>{label}</span>
+                  <span>
+                    <small>{item.season[de ? 0 : 1]}</small>
+                    {label}
+                  </span>
                   {item && <Play aria-hidden="true" size={14} fill="currentColor" />}
                 </button>
               </li>

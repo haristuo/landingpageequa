@@ -34,9 +34,12 @@ for (const id of ['', ...Object.keys(pages)]) {
     assert.ok(order.every((pos, i) => pos !== -1 && (!i || pos > order[i - 1])))
     assert.ok(html.includes('src="/iphone-frame.svg"'))
     const cinema = html.split('id="kino"')[1].split('</section>')[0]
-    assert.ok(cinema.includes('02-trattoria.webp'))
+    assert.ok(cinema.includes('03-muenchen.webp'))
+    for (const place of ['berlin', 'napoli', 'muenchen', 'koh-tao']) {
+      assert.ok((await readFile('dist/filme/orte/' + place + '.webp')).length > 1000)
+    }
     assert.doesNotMatch(cinema, /autoplay|src="[^"]+\.mp4"/i)
-    for (const film of ['01-wg', '02-trattoria']) {
+    for (const film of ['01-wg', '02-trattoria', '03-muenchen', '04-koh-tao']) {
       const file = 'dist/filme/' + film
       assert.ok((await readFile(file + '.webp')).length > 1000)
       for (const suffix of ['.mp4', '-mobile.mp4']) {
@@ -52,11 +55,18 @@ for (const id of ['', ...Object.keys(pages)]) {
     }
     const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
     const diary = html.split('id="features"')[1].split('</section>')[0]
-    for (const label of ['Frühstück', 'Bootstour', 'Abendessen', 'Aufteilen', 'Bezahlt von']) {
+    for (const label of [
+      'WG-Einkauf',
+      'Bootstour',
+      'Trattoria',
+      'Christkindlmarkt',
+      'Aufteilen',
+      'Bezahlt von',
+    ]) {
       assert.ok(diary.includes(label), label)
     }
     assert.equal(diary.match(/class="person"/g)?.length, 4)
-    assert.ok(scene.includes('Mia und ich') && scene.includes('Wir beide und Nina'))
+    assert.ok(scene.includes('Nina behält sie') && scene.includes('Auch zurück'))
     assert.doesNotMatch(scene, /<input|Bootstour/)
     assert.ok(html.includes('aria-haspopup="dialog"') && html.includes('id="signup-title"'))
     assert.ok(html.includes('type="email"') || html.includes('mailto:info@useequa.com?subject='))
