@@ -20,6 +20,7 @@ for (const id of ['', ...Object.keys(pages)]) {
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
   assert.ok(title && !titles.has(title), id + ' title')
   assert.ok(description && !descriptions.has(description), id + ' description')
+  assert.doesNotMatch(description, /trag dich|zum iOS-Start anmelden/i)
   titles.add(title)
   descriptions.add(description)
   assert.ok(html.includes('href="https://www.instagram.com/use.equa/"'), id)
