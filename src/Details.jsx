@@ -108,15 +108,15 @@ function Legal({ privacy, de }) {
           </p>
           <p>
             {t(
-              'Dein Browser merkt sich nach einer Auswahl die Sprache und nach erfolgreicher Anmeldung den Anmeldestatus mit Zeitpunkt. Das verhindert erneute Eingaben. Diese Einträge bleiben bis zum Löschen der Websitedaten auf deinem Gerät.',
-              'Your browser remembers the language you choose and the status and time of a successful signup until you clear site data. This prevents repeat entry.',
+              'Dein Browser merkt sich die gewählte Sprache, bis du die Websitedaten löschst.',
+              'Your browser remembers your language choice until you clear site data.',
             )}
           </p>
           <h2>{t('Warteliste und Produktupdates', 'Waitlist and updates')}</h2>
           <p>
             {t(
-              'Mit der Anmeldung willigst du in eine E-Mail zum iOS-Start ein. Regelmäßige Equa-Produktupdates erhältst du nur bei gesonderter Einwilligung. Wir speichern bei Supabase deine E-Mail-Adresse, den Anmeldezeitpunkt und die gewählte Anmeldung. Grundlage ist Art. 6 Abs. 1 lit. a DSGVO. Die Angabe ist freiwillig und zum Erhalt der jeweiligen E-Mails erforderlich. Die Rechner funktionieren auch ohne Anmeldung.',
-              'Signing up gives consent to an iOS launch email. Regular Equa product updates require separate consent. Supabase stores your email address, signup time and selection under GDPR Art. 6(1)(a). Providing an email is optional and necessary only to receive the requested messages.',
+              'Wir schicken dir einen Bestätigungslink, der 24 Stunden gilt. Erst mit deiner Bestätigung trägst du dich für eine E-Mail zum iOS-Start ein. Regelmäßige Equa-Produktupdates erhältst du nur bei gesonderter Einwilligung. Wir speichern bei Supabase deine E-Mail-Adresse, die Sprache, deine Auswahl sowie den Zeitpunkt der Anmeldung und Bestätigung. Grundlage ist Art. 6 Abs. 1 lit. a DSGVO. Die Angabe ist freiwillig und zum Erhalt der jeweiligen E-Mails erforderlich. Die Rechner funktionieren auch ohne Anmeldung.',
+              'We send a confirmation link that expires after 24 hours. Confirming signs you up for one iOS launch email. Regular Equa product updates require separate consent. Supabase stores your email address, language, selection, signup and confirmation times under GDPR Art. 6(1)(a). Providing an email is optional and necessary only to receive the requested messages.',
             )}
           </p>
           <p>

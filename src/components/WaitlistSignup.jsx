@@ -5,7 +5,7 @@ import { waitlistConfigured, registerEmail } from '../lib/supabase'
 import { useLang } from '../LanguageContext'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const WAITLIST_STORAGE_KEY = 'equa_waitlist_joined_v1'
+
 
 const STATES = {
   idle: 'idle',
@@ -18,16 +18,7 @@ const STATES = {
 export function WaitlistSignup() {
   const [updates, setUpdates] = useState(false)
   const [email, setEmail] = useState('')
-  const [state, setState] = useState(() => {
-    if (typeof window === 'undefined') return STATES.idle
-    try {
-      const previous = JSON.parse(localStorage.getItem(WAITLIST_STORAGE_KEY))
-      if (previous?.joined === true) return STATES.success
-    } catch {
-      // Storage may be unavailable or contain invalid data.
-    }
-    return STATES.idle
-  })
+  const [state, setState] = useState(STATES.idle)
   const { t, lang } = useLang()
   const address = 'info@useequa.com'
   const mailto = `mailto:${address}?subject=${encodeURIComponent(t.waitlist.emailSubject)}&body=${encodeURIComponent(t.waitlist.emailBody)}`
@@ -45,23 +36,11 @@ export function WaitlistSignup() {
     setState(STATES.loading)
 
     try {
-      const { error } = await registerEmail(email.trim().toLowerCase(), updates)
+      const { error } = await registerEmail(email.trim().toLowerCase(), updates, lang)
 
-      if (error && error.code !== '23505') {
+      if (error) {
         setState(STATES.error)
         return
-      }
-
-      try {
-        localStorage.setItem(
-          WAITLIST_STORAGE_KEY,
-          JSON.stringify({
-            joined: true,
-            joinedAt: new Date().toISOString(),
-          }),
-        )
-      } catch {
-        // ignore storage errors (private mode etc.)
       }
 
       setState(STATES.success)
@@ -82,6 +61,9 @@ export function WaitlistSignup() {
       >
         <p className="text-2xl font-bold">{t.waitlist.success}</p>
         <p className="mt-2 text-[#3d4446]">{t.waitlist.successSub}</p>
+        <button type="button" className="mt-4 underline" onClick={() => setState(STATES.idle)}>
+          {lang === 'de' ? 'Adresse erneut eingeben' : 'Enter an address again'}
+        </button>
       </Motion.div>
     )
   }

@@ -1,14 +1,9 @@
 import { url, anonKey } from './publicConfig.js'
+import { mailAction } from './mail.js'
 
 export const waitlistConfigured = Boolean(url && anonKey)
 
-let client
-export async function registerEmail(email, updates = false) {
-  const { createClient } = await import('@supabase/supabase-js')
-  client ??= createClient(url, anonKey, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  })
-  return client
-    .from('waitlist')
-    .insert({ email, source: updates ? 'landingpage_updates_v1' : 'landingpage' })
+export async function registerEmail(email, updates = false, lang = 'de') {
+  const result = await mailAction({ action:'request', email, news:updates, lang }, { url, anonKey })
+  return { error: result !== 'pending' }
 }
