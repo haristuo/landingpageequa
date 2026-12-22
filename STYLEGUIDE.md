@@ -1,6 +1,6 @@
 # Equa · Styleguide für die Website
 
-Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Die Jahreszeiten-Demo und der Gruppenchat zeigen feste Beispiele. Eigene Beträge und Namen lassen sich auf den Rechnerseiten eingeben.
+Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie der gemeinsame Ausflug anfühlen. Die Startseite zeigt den Moment, in dem das Teilen kompliziert wird. Die Neapel-Demo und der Gruppenchat zeigen feste Beispiele. Eigene Beträge und Namen lassen sich auf den Rechnerseiten eingeben.
 
 ## Was bleibt
 
@@ -32,7 +32,7 @@ Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobi
 
 ## Startseite · Ein Jahr zu viert
 
-Auf das unveränderte Titelbild folgen die Ortswahl mit dem Handy, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und die Einladung zur Warteliste. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/?ort=koh-tao#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, echte Erfahrungsberichte, Fragen und die Einladung zur Warteliste. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
 
 | Folge | Ort | Thema | Musik | Sticker |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Auf das unveränderte Titelbild folgen die Ortswahl mit dem Handy, das Kino, der
 | 03 | muenchen | Winter auf dem Christkindlmarkt | Glockenspiel im Dreivierteltakt | Punschtasse |
 | 04 | koh-tao | Frühling auf der Insel | Marimba und Wellen | Longtailboot |
 
-Die Reihenfolge der Filme entspricht der Quadrantenfolge in `src/assets/season-*.webp`. Die Ortswahl ist chronologisch nach Jahreszeiten sortiert. `src/seasons.js` enthält beide Sprachen, die Rechnungen und den Gruppenchat. Das Beispiel im Handy zeigt jeweils einen Teil der Geschichte und behält Änderungen pro Ort. Die Antworten im Chat sind eigene Rechenbeispiele. Historische Erfahrungsberichte bleiben unverändert.
+Die Reihenfolge der Filme entspricht der Quadrantenfolge in `src/assets/season-*.webp`. Die drei Neapel-Motive und Sticker kommen aus `src/assets/napoli-*.webp`. `src/seasons.js` enthält beide Sprachen für das Kino und den Gruppenchat. Das Handy behält die drei Rechnungen aus `src/napoli-day.js` unabhängig von der Filmauswahl. Die Antworten im Chat sind eigene Rechenbeispiele. Historische Erfahrungsberichte bleiben unverändert.
 
 ## Verhalten und Sprache
 

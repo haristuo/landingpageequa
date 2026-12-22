@@ -1,3 +1,4 @@
+import { moments } from '../src/napoli-day.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { stories, openingStory } from '../src/seasons.js'
@@ -22,17 +23,16 @@ test('Season starts, year boundary and direct links match the four films', () =>
   for (const [i, s] of stories.entries()) assert.equal(openingStory(s.sign, 12), i)
   assert.equal(openingStory('unknown', 2), 2)
 })
-test('The four opening bills split correctly, excluding Leo for wine and the boat', () => {
-  const amounts = stories.map((s) =>
+test('The independent Naples demo splits three bills and excludes Leo on the boat', () => {
+  const amounts = moments.map((s) =>
     allocate(
       s.sum,
       [0, 1, 2, 3].map((i) => Number(s.group.includes(i))),
     ),
   )
   assert.deepEqual(amounts, [
-    [1000, 1000, 1000, 1000],
-    [600, 600, 0, 600],
-    [400, 400, 400, 400],
-    [2000, 2000, 0, 2000],
+    [450, 450, 450, 450],
+    [3200, 3200, 0, 3200],
+    [2063, 2063, 2062, 2062],
   ])
 })

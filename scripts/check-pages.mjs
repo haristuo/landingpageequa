@@ -55,11 +55,13 @@ for (const id of ['', ...Object.keys(pages)]) {
     }
     const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
     const diary = html.split('id="features"')[1].split('</section>')[0]
+    assert.doesNotMatch(diary, /Jahreszeiten|Christkindlmarkt|WG-Einkauf|Koh Tao/)
     for (const label of [
-      'WG-Einkauf',
+      'Ein Tag in',
+      'Neapel.',
+      'Frühstück',
       'Bootstour',
-      'Trattoria',
-      'Christkindlmarkt',
+      'Abendessen',
       'Aufteilen',
       'Bezahlt von',
     ]) {

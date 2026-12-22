@@ -12,11 +12,11 @@
   pointer-events: none;
 }
 .photo {
-  background-image: url('./assets/season-photos.webp');
+  background-image: url('./assets/napoli-day.webp');
   width: 100%;
 }
 .souvenir {
-  background-image: url('./assets/season-stickers.webp');
+  background-image: url('./assets/napoli-stickers.webp');
   position: absolute;
   filter: drop-shadow(0 5px 4px #31241b25);
 }
