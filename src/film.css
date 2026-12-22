@@ -1,0 +1,65 @@
+.film-page .kino {
+  padding-top: clamp(42px, 5vw, 78px);
+  padding-bottom: clamp(24px, 3vw, 46px);
+  text-align: center;
+}
+.film-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: clamp(12px, 1.05vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.film-page h1 {
+  margin: 0.22em 0 0.46em;
+  font-size: clamp(36px, 5.3vw, 83px);
+  line-height: 1.04;
+}
+.film-page .body {
+  max-width: 61ch;
+  margin: 1.3em auto 0;
+  color: #414856;
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.film-page .reading .pill {
+  text-decoration: none;
+  color: white;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.film-page .pill svg {
+  flex: none;
+}
+.film-transcript {
+  border-block: 1px solid var(--line);
+  margin-top: 2em;
+}
+.film-transcript summary {
+  padding: 1em 0;
+  justify-content: space-between;
+}
+.film-transcript ol {
+  margin-bottom: 1em;
+  font-size: 0.94em;
+}
+.film-transcript li {
+  display: grid;
+  grid-template-columns: 3.1em 1fr;
+  align-items: baseline;
+  padding: 3px 0;
+}
+.film-transcript button {
+  text-align: left;
+  min-height: 40px;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}

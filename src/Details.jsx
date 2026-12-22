@@ -1,3 +1,5 @@
+import { Film } from './Film'
+import { films } from './films'
 import { Press } from './Press'
 import { SpecialCalculator } from './SpecialCalculator'
 import { Reading } from './Reading'
@@ -156,6 +158,14 @@ export function Directory() {
           ))}
         </div>
       </details>
+      <details className="more-guides">
+        <summary>{l ? 'Equa short films' : 'Equa Kurzfilme'}</summary>
+        <div>
+          {Object.values(films).map(f => (
+            <a key={f.slug} href={root + f.slug + '/'}>{f.label[l]}</a>
+          ))}
+        </div>
+      </details>
     </nav>
   )
 }
@@ -282,6 +292,8 @@ export function Details({ id }) {
   const de = lang === 'de',
     l = Number(!de),
     t = (a, b) => (de ? a : b)
+  if (Object.hasOwn(films, id)) return <Film film={films[id]} />
+  const film = Object.values(films).find(f => f.story.calculator[0] === id)
   const [name, title, copy] = pages[id],
     [lead, end] = title[l].split('|')
   const entry = library[id]
@@ -299,6 +311,7 @@ export function Details({ id }) {
   const related = [
     ...(entry?.related ?? guide?.related ?? example?.related ?? relatedPages[id] ?? []),
     ...(furtherReading[id] ?? []),
+    ...(film ? [film.slug] : []),
   ]
   const primary = reading && entry.related[0]
   const action = id === 'presse' ? '#material' : hub ? '#topics'
@@ -538,7 +551,7 @@ export function Details({ id }) {
           )}
           {!hub && (
             <section className="related">
-              <h2>{entry || furtherReading[id] || id === 'presse' ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
+              <h2>{film ? t('Passend dazu', 'Related') : entry || furtherReading[id] || id === 'presse' ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
               {related.map((k) => (
                 <a key={k} href={root + k + '/'}>
                   {pages[k][0][l]}

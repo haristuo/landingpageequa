@@ -1,3 +1,4 @@
+import { films } from '../films.js'
 import { library, publicationDate, sources } from '../library.js'
 import { appStoreUrl } from './iphone.js'
 import { pages, topics } from '../pages.js'
@@ -20,6 +21,7 @@ const home = [
    'Split bills for trips, groceries and meals with friends. See who owes whom and share the result for free in your browser, without an account.'],
 ]
 const titles = {
+  ...Object.fromEntries(Object.values(films).map(f => [f.slug, f.title])),
   presse: ['Equa Presse – Kontakt, Logo und Rechenbeispiele', 'Equa press kit – Contact, logo and worked examples'],
   ...Object.fromEntries(Object.entries(library).map(([id, entry]) => [id, entry.title])),
   'spritkosten-teilen': ['Spritkosten mit Mitfahrern nach Teilstrecken teilen – Equa', 'Split fuel costs by distance for each passenger – Equa'],
@@ -55,6 +57,10 @@ const titles = {
 
 export function preview(lang, id) {
   const english = lang === 'en'
+  if (Object.hasOwn(films, id)) {
+    const f = films[id]
+    return { image: origin + f.base + '.webp', alt: f.label[Number(english)] }
+  }
   const rental = ['ferienhaus-aufteilen', 'ferienhaus-kosten', 'personennaechte', 'presse'].includes(id)
   const kind = rental ? 'ferienhaus' : id === 'miete' ? 'miete' : 'equa'
   const alts = {
@@ -106,6 +112,20 @@ export function structuredData(lang, id) {
         { '@type': 'ListItem', position: 1, name: 'Equa', item: origin + languageRoot(lang) },
         { '@type': 'ListItem', position: 2, name: pages[id][0][l], item: url },
       ],
+    }
+  }
+  if (Object.hasOwn(films, id)) {
+    const f = films[id]
+    page.mainEntity = {
+      '@type': 'VideoObject', '@id': url + '#film', mainEntityOfPage: { '@id': page['@id'] },
+      name: f.story.film[l], description, uploadDate: '2026-12-22', duration: 'PT28S',
+      thumbnailUrl: origin + f.base + '.webp', contentUrl: origin + f.base + '.mp4',
+      caption: ['de', 'en'].map(code => ({
+        '@type': 'MediaObject', inLanguage: code, encodingFormat: 'text/vtt',
+        contentUrl: origin + f.base + '.' + code + '.vtt',
+      })),
+      publisher: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
+      isFamilyFriendly: true, isAccessibleForFree: true,
     }
   }
   if (library[id]?.sections) {

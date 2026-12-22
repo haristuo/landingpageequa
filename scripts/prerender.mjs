@@ -1,3 +1,5 @@
+import { videoSitemap } from './video-sitemap.mjs'
+import { films } from '../src/films.js'
 import { asCSV } from './rental-cases.mjs'
 import { metadata, origin, pagePath, preview, structuredData } from '../src/lib/seo.js'
 import { pages } from '../src/pages.js'
@@ -34,7 +36,14 @@ for (const lang of ['de', 'en']) {
     ).join('\n    ')
     const content = renderPage(path)
     if (!content.includes('<h1>')) throw Error(path)
-    const html = shell
+    const film = films[id]
+    const template = !film ? shell : shell
+      .replace('property="og:type" content="website"', 'property="og:type" content="video.other"')
+      .replace('property="og:image:type" content="image/png"', 'property="og:image:type" content="image/webp"')
+      .replace('property="og:image:width" content="1200"', 'property="og:image:width" content="1920"')
+      .replace('property="og:image:height" content="630"', 'property="og:image:height" content="1080"')
+      .replace('</head>', '<meta property="og:video" content="' + origin + film.base + '.mp4" />\n    <meta property="og:video:type" content="video/mp4" />\n  </head>')
+    const html = template
       .replace('<html lang="de">', '<html lang="' + lang + '">')
       .replace(schema, () => '<script type="application/ld+json">' + structuredData(lang, id) + '</script>')
       .replace(/<link rel="canonical" [^>]+>/, () =>
@@ -57,6 +66,8 @@ for (const lang of ['de', 'en']) {
       '\n</urlset>\n',
   )
 }
+
+await writeFile('dist/sitemap-video.xml', videoSitemap())
 
 // A private invitation has no sitemap entry, public profile data or indexable URL.
 const invite = shell

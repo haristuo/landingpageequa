@@ -436,7 +436,7 @@ function FAQ() {
             </a>
             {i === 2 && (
               <nav
-                aria-label={w('Weitere Rechner und Vergleiche', 'More calculators and comparisons')}
+                aria-label={w('Rechner, Ratgeber und Filme', 'Calculators, guides and films')}
                 className="topic-links"
               >
                 {Object.keys(pages)

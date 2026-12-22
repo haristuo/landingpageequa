@@ -1,3 +1,5 @@
+import { films } from '../src/films.js'
+import { readCaptions } from './film-cues.mjs'
 import { calculatorAnswers } from '../src/calculatorAnswers.js'
 import { metadata, pagePath, preview, structuredData } from '../src/lib/seo.js'
 import { guides } from '../src/guides.js'
@@ -219,6 +221,10 @@ for (const lang of ['de', 'en']) {
   }
 }
 
+const captions = readCaptions()
+const videoMap = await readFile('dist/sitemap-video.xml', 'utf8')
+assert.equal(videoMap.match(/<video:video>/g).length, Object.keys(films).length * 2)
+assert.ok((await readFile('dist/robots.txt','utf8')).includes('Sitemap: https://useequa.com/sitemap-video.xml'))
 // Every public social preview and press download must be present in the build.
 for (const lang of ['de', 'en']) {
   for (const id of ['', ...Object.keys(pages)]) {
@@ -227,6 +233,25 @@ for (const lang of ['de', 'en']) {
     for (const network of ['twitter', 'og']) {
       assert.ok(html.includes('"' + network + ':image" content="' + image + '"'))
       assert.ok(html.includes('"' + network + ':image:alt" content="' + alt + '"'))
+    }
+    if (films[id]) {
+      const { base, story } = films[id]
+      const { url } = metadata(lang, id)
+      const video = html.match(/<video [^>]+>[\s\S]*?<\/video>/g)
+      assert.equal(video?.length, 1, url)
+      assert.doesNotMatch(video[0], /autoplay|hidden/)
+      assert.ok(video[0].includes('preload="none"') && video[0].includes('poster="' + base + '.webp"'))
+      assert.ok(video[0].includes(base + '.mp4') && video[0].includes(base + '-mobile.mp4'))
+      for (const code of ['de','en']) assert.ok(video[0].includes(base + '.' + code + '.vtt'))
+      for (const [,text] of captions[base + '.' + lang + '.vtt']) assert.ok(html.includes(text), text)
+      assert.ok(html.includes('href="' + pagePath(lang, story.calculator[0]) + '#tool"'))
+      assert.ok(videoMap.includes('<loc>' + url + '</loc>'))
+      assert.ok(html.includes('property="og:image:type" content="image/webp"'))
+      const poster = await readFile('dist' + base + '.webp')
+      assert.equal(poster.toString('ascii', 8, 12), 'WEBP')
+      assert.equal(poster.readUInt16LE(26) & 0x3fff, 1920)
+      assert.equal(poster.readUInt16LE(28) & 0x3fff, 1080)
+      continue
     }
     const png = await readFile('dist' + new URL(image).pathname)
     assert.equal(png.readUInt32BE(16),1200)

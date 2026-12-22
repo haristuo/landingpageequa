@@ -1,7 +1,10 @@
+import { films } from './films.js'
 import { library } from './library.js'
 import { guides } from './guides.js'
 // Route, navigation label, heading, introduction. German first, then English.
 export const pages = {
+  ...Object.fromEntries(Object.values(films).map(({ slug, label, story, description }) =>
+    [slug, [label, story.film, description]])),
   'equa-split': [
     ['Equa Split', 'Equa Split'],
     ['Was teilt |ihr heute?', 'What are you |splitting?'],
