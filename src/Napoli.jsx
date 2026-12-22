@@ -1,3 +1,4 @@
+import { Cinema } from './Cinema'
 import { useState, useRef } from 'react'
 import {
   ArrowUpRight,
@@ -621,6 +622,7 @@ export function Napoli() {
   return (
     <>
       <Diary />
+      <Cinema />
       <Chat />
       <Post />
       <FAQ />

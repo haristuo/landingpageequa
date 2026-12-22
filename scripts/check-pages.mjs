@@ -23,10 +23,31 @@ for (const id of ['', ...Object.keys(pages)]) {
   descriptions.add(description)
   assert.ok(html.includes('href="https://www.instagram.com/use.equa/"'), id)
   if (!id) {
-    const parts = ['class="cover"', 'id="features"', 'id="how-it-works"', 'id="testimonials"']
+    const parts = [
+      'class="cover"',
+      'id="features"',
+      'id="kino"',
+      'id="how-it-works"',
+      'id="testimonials"',
+    ]
     const order = parts.map((anchor) => html.indexOf(anchor))
     assert.ok(order.every((pos, i) => pos !== -1 && (!i || pos > order[i - 1])))
     assert.ok(html.includes('src="/iphone-frame.svg"'))
+    const cinema = html.split('id="kino"')[1].split('</section>')[0]
+    assert.ok(cinema.includes('02-trattoria.webp'))
+    assert.doesNotMatch(cinema, /autoplay|src="[^"]+\.mp4"/i)
+    for (const film of ['01-wg', '02-trattoria']) {
+      const file = 'dist/filme/' + film
+      assert.ok((await readFile(file + '.webp')).length > 1000)
+      const mp4 = await readFile(file + '.mp4')
+      assert.equal(mp4.toString('ascii', 4, 8), 'ftyp')
+      assert.ok(mp4.indexOf('moov') > 0 && mp4.indexOf('moov') < mp4.indexOf('mdat'))
+      for (const lang of ['de', 'en']) {
+        const track = film + '.' + lang + '.vtt'
+        assert.ok(cinema.includes(track))
+        assert.match(await readFile('dist/filme/' + track, 'utf8'), /^WEBVTT/)
+      }
+    }
     const scene = html.split('id="how-it-works"')[1].split('</section>')[0]
     const diary = html.split('id="features"')[1].split('</section>')[0]
     for (const label of ['Frühstück', 'Bootstour', 'Abendessen', 'Aufteilen', 'Bezahlt von']) {

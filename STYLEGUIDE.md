@@ -32,7 +32,7 @@ Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobi
 
 ## Startseite · Neapel
 
-Nach dem unveränderten Einstieg folgen drei Momente eines Tages, der Chat zum Wein, die Erfahrungsberichte als Postkarten, Fragen, Einladung und Footer. Die Fotomotive und die illustrierten Souvenirs in `src/assets/napoli-*.webp` sind jeweils in vier Quadranten angeordnet. Im Handy und auf dem Foto wird derselbe Moment gezeigt. Der Button auf der Einladung öffnet das bestehende Wartelistenformular.
+Nach dem unveränderten Einstieg folgen drei Momente eines Tages, das Kino mit vier Eintrittskarten, der Chat zum Wein, die Erfahrungsberichte als Postkarten, Fragen, Einladung und Footer. Die Fotomotive und die illustrierten Souvenirs in `src/assets/napoli-*.webp` sind jeweils in vier Quadranten angeordnet. Im Handy und auf dem Foto wird derselbe Moment gezeigt. Der Button auf der Einladung öffnet das bestehende Wartelistenformular.
 
 ## Verhalten und Sprache
 
@@ -45,3 +45,5 @@ Nach dem unveränderten Einstieg folgen drei Momente eines Tages, der Chat zum W
 ## Vor Veröffentlichung
 
 Bei 320, 390, 820 und 1280 px prüfen. Sprache wechseln, Rechner, Tastatur, App-Ansichten und Fehlerzustände testen. Keine echten Testadressen speichern. `npm run lint` und `npm run build` ausführen. Für neue öffentliche Seiten eigene Titel, Beschreibung, kanonische URL, direkt lesbaren HTML-Inhalt und Eintrag in der Sitemap ergänzen. Private Ergebnislinks aus dem Suchindex heraushalten.
+
+Für neue Filme in `src/Cinema.jsx` einen freien Platz im Programm belegen. Unter `public/filme/` gehören pro Folge ein MP4 im Querformat, ein WebP-Vorschaubild und Untertitel als .de.vtt und .en.vtt zusammen. Das Kino lädt das Video erst nach dem Klick.
