@@ -68,7 +68,7 @@ export const stories = [
   {
     id: '03-muenchen',
     sign: 'muenchen',
-    calculator: ['rechner', 'Gruppenausgaben teilen', 'Split group expenses'],
+    calculator: ['pfand-rechner', 'Pfand aufteilen', 'Split mug deposits'],
     city: ['München', 'Munich'],
     season: ['Winter', 'Winter'],
     time: '17:45',

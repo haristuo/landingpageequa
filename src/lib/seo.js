@@ -1,3 +1,4 @@
+import { library, publicationDate, sources } from '../library.js'
 import { appStoreUrl } from './iphone.js'
 import { pages, topics } from '../pages.js'
 
@@ -19,6 +20,7 @@ const home = [
    'Split bills for trips, groceries and meals with friends. See who owes whom and share the result for free in your browser, without an account.'],
 ]
 const titles = {
+  ...Object.fromEntries(Object.entries(library).map(([id, entry]) => [id, entry.title])),
   'spritkosten-teilen': ['Spritkosten mit Mitfahrern nach Teilstrecken teilen – Equa', 'Split fuel costs by distance for each passenger – Equa'],
   'ferienhaus-kosten': ['Ferienhauskosten nach Nächten aufteilen – Equa', 'Holiday rental calculator – Split costs by night – Equa'],
   'festival-kosten': ['Festivalkosten teilen mit Camping, Pfand und Shuttle – Equa', 'Festival expense calculator for camping and transport – Equa'],
@@ -34,7 +36,7 @@ const titles = {
   'brunch': ['Brunch aufteilen mit Kinderpreisen und Getränken – Equa', 'Split a brunch bill with kids’ prices and drinks – Equa'],
   'lieferdienst': ['Essensbestellung mit Liefergebühr und Rabatt teilen – Equa', 'Split a takeaway order with delivery fees and discounts – Equa'],
   'nebenkosten-wg': ['WG-Nebenkosten beim Auszug anteilig berechnen – Equa', 'Split a utility bill when a flatmate moves out – Equa'],
-  'equa-split': ['Equa Split – 21 kostenlose Rechner für gemeinsame Ausgaben', 'Equa Split – 21 free online bill splitters'],
+  'equa-split': ['Equa Split – 29 kostenlose Rechner für gemeinsame Ausgaben', 'Equa Split – 29 free online bill splitters'],
   'rechner': ['Wer schuldet wem wie viel? Gruppenrechner – Equa', 'Who owes whom? Free group expense calculator – Equa'],
   'reisen': ['Reisekosten aufteilen ohne Anmeldung – Urlaubsrechner | Equa', 'Trip expense calculator – Split costs with friends | Equa'],
   'paare': ['Ausgaben als Paar 50/50 aufteilen – Equa', 'Split expenses as a couple – 50/50 calculator | Equa'],
@@ -91,6 +93,17 @@ export function structuredData(lang, id) {
         { '@type': 'ListItem', position: 1, name: 'Equa', item: origin + languageRoot(lang) },
         { '@type': 'ListItem', position: 2, name: pages[id][0][l], item: url },
       ],
+    }
+  }
+  if (library[id]?.sections) {
+    page.mainEntity = {
+      '@type': 'Article', '@id': url + '#article', mainEntityOfPage: { '@id': page['@id'] },
+      headline: pages[id][1][l].replace('|', ''), description, inLanguage: lang,
+      datePublished: publicationDate,
+      citation: library[id].sources?.map(key => sources[key][l + 1] || sources[key][1]),
+      author: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
+      image: origin + (id === 'rechnung-im-restaurant' || id === 'klusek-alternative'
+        ? '/dinner.webp' : '/riviera.webp'),
     }
   }
   if (id === 'equa-split') {

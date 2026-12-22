@@ -4,7 +4,8 @@ import { guides } from '../src/guides.js'
 import { appStoreUrl } from '../src/lib/iphone.js'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import { pages } from '../src/pages.js'
+import { library } from '../src/library.js'
+import { pages, topics } from '../src/pages.js'
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const titles = new Set(),
   descriptions = new Set()
@@ -185,7 +186,7 @@ for (const lang of ['de', 'en']) {
       assert.equal(page.breadcrumb.itemListElement[1].item, url)
       assert.ok(html.includes('<p class="body">' + encoded(description) + '</p>'), url)
     }
-    if (id === 'equa-split') assert.equal(page.mainEntity.itemListElement.length, 21)
+    if (id === 'equa-split') assert.equal(page.mainEntity.itemListElement.length, topics.flatMap(([, ids]) => ids).length)
     if (exampleResults[id]) {
       const [transfer, amount] = exampleResults[id]
       const formatted = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-IE', {
@@ -194,7 +195,7 @@ for (const lang of ['de', 'en']) {
       const bill = html.split('<aside class="bill">')[1]?.split('</aside>')[0]
       assert.ok(bill?.includes(transfer + formatted), url + ' expected ' + transfer + formatted)
     }
-    const item = guides[id] ?? calculatorAnswers[id]
+    const item = guides[id] ?? calculatorAnswers[id] ?? library[id]
     if (item) {
       for (const answer of [item, item.followUp]) {
         const l = Number(lang === 'en')

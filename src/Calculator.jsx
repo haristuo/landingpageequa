@@ -48,7 +48,7 @@ function sample(kind, empty = false) {
     common: empty ? '' : '20',
   }
 }
-function Share({ text, de }) {
+export function Share({ text, de }) {
   const [status, set] = useState('')
   async function send(copy) {
     try {

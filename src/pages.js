@@ -1,3 +1,4 @@
+import { library } from './library.js'
 import { guides } from './guides.js'
 // Route, navigation label, heading, introduction. German first, then English.
 export const pages = {
@@ -5,11 +6,11 @@ export const pages = {
     ['Equa Split', 'Equa Split'],
     ['Was teilt |ihr heute?', 'What are you |splitting?'],
     [
-      'Wähle aus 21 kostenlosen Rechnern für gemeinsame Ausgaben. Vom Essen zu zweit bis zum Ferienhaus für acht rechnest du direkt im Browser ohne Anmeldung.',
-      'Choose from 21 free bill splitters for meals, trips and shared living costs. Split a pizza for two or a holiday home for eight online without signing up.',
+      'Wähle aus 29 kostenlosen Rechnern für gemeinsame Ausgaben. Vom Essen zu zweit bis zum Ferienhaus für acht rechnest du direkt im Browser ohne Anmeldung.',
+      'Choose from 29 free bill splitters for meals, trips and shared living costs. Split a pizza for two or a holiday home for eight online without signing up.',
     ],
   ],
-  ...Object.fromEntries(Object.entries(guides).map(([id, guide]) => [id, guide.page])),
+  ...Object.fromEntries(Object.entries({...guides, ...library}).map(([id, guide]) => [id, guide.page])),
   rechner: [
     ['Gruppenrechner', 'Group calculator'],
     ['Wer zahlt |wem?', 'Who owes |whom?'],
@@ -149,11 +150,14 @@ export const topics = [
       'skiurlaub-kosten',
       'camping-kosten',
       'festival-kosten',
+      'personennaechte',
+      'fahrtkostenrechner',
+      'reisekasse',
     ],
   ],
   [
     ['Essen & Feiern', 'Food & parties'],
-    ['restaurant', 'brunch', 'lieferdienst', 'grillabend', 'geburtstag', 'geschenk-aufteilen'],
+    ['restaurant', 'brunch', 'lieferdienst', 'grillabend', 'geburtstag', 'geschenk-aufteilen', 'trinkgeldrechner', 'pfand-rechner'],
   ],
   [
     ['Im Alltag', 'Everyday life'],
@@ -165,6 +169,9 @@ export const topics = [
       'umzugskosten',
       'einkauf-teilen',
       'sportplatz-kosten',
+      'kosten-nach-einkommen',
+      'kosten-nach-anteilen',
+      'kosten-prozentual-teilen',
       'rechner',
     ],
   ],

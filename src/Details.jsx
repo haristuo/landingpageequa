@@ -1,3 +1,6 @@
+import { SpecialCalculator } from './SpecialCalculator'
+import { Reading } from './Reading'
+import { library, readingGroups, furtherReading } from './library'
 import { useEffect } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useLang } from './LanguageContext'
@@ -130,12 +133,23 @@ export function Directory() {
             <div key={title[0]}>
               <h3>{title[l]}</h3>
               {ids
-                .filter((id) => guides[id])
+                .filter((id) => guides[id] || library[id]?.kind === 'tool')
                 .map((id) => (
                   <a key={id} href={root + id + '/'}>
                     {pages[id][0][l]}
                   </a>
                 ))}
+            </div>
+          ))}
+        </div>
+      </details>
+      <details className="more-guides">
+        <summary>{l ? 'Guides and comparisons' : 'Ratgeber und Vergleiche'}</summary>
+        <div>
+          {readingGroups.map(([heading, ids]) => (
+            <div key={heading[0]}>
+              <h3>{heading[l]}</h3>
+              {ids.map(key => <a key={key} href={root + key + '/'}>{pages[key][0][l]}</a>)}
             </div>
           ))}
         </div>
@@ -248,16 +262,31 @@ export function Details({ id }) {
     t = (a, b) => (de ? a : b)
   const [name, title, copy] = pages[id],
     [lead, end] = title[l].split('|')
+  const entry = library[id]
+  const special = entry?.kind === 'tool'
+  const reading = entry?.sections
   const guide = guides[id]
   const example = calculatorAnswers[id]
   const hub = id === 'equa-split'
-  const food = ['restaurant', 'brunch', 'grillabend', 'lieferdienst', 'geburtstag'].includes(id)
+  const food = ['trinkgeldrechner', 'rechnung-im-restaurant', 'klusek-alternative', 'restaurant', 'brunch', 'grillabend', 'lieferdienst', 'geburtstag'].includes(id)
   const calculator = !!example || !!guide,
     legal = ['datenschutz', 'impressum'].includes(id),
-    compare = id.endsWith('-alternative'),
+    compare = !entry && id.endsWith('-alternative'),
     split = id.startsWith('splitwise'),
     pro = id === 'pro'
-  const related = guide?.related ?? example?.related ?? relatedPages[id]
+  const related = [
+    ...(entry?.related ?? guide?.related ?? example?.related ?? relatedPages[id] ?? []),
+    ...(furtherReading[id] ?? []),
+  ]
+  const primary = reading && entry.related[0]
+  const action = hub ? '#topics'
+    : calculator || compare || special ? '#tool'
+    : reading ? root + primary + (primary === 'equa-split' ? '/#topics' : '/#tool')
+    : root + (pro ? 'restaurant/' : 'rechner/')
+  const actionLabel = hub || primary === 'equa-split' ? t('Alle Rechner', 'All calculators')
+    : calculator || compare || special ? t('Jetzt rechnen', 'Calculate now')
+    : pro ? t('Rechnung aufteilen', 'Split a bill')
+    : t('Rechner öffnen', 'Open calculator')
   return (
     <main className="sub">
       <section
@@ -282,25 +311,8 @@ export function Details({ id }) {
           </h1>
           <p className="body">{copy[l]}</p>
           {!legal && id !== 'hilfe' && (
-            <a
-              className="pill dark"
-              href={
-                hub
-                  ? '#topics'
-                  : calculator || compare
-                    ? '#tool'
-                    : pro
-                      ? root + 'restaurant/'
-                      : root + 'rechner/'
-              }
-            >
-              {hub
-                ? t('Alle Rechner', 'All calculators')
-                : calculator || compare
-                  ? t('Jetzt rechnen', 'Calculate now')
-                  : pro
-                    ? t('Rechnung aufteilen', 'Split a bill')
-                    : t('Rechner öffnen', 'Try a calculator')}
+            <a className="pill dark" href={action}>
+              {actionLabel}
               <ArrowUpRight size={18} />
             </a>
           )}
@@ -310,6 +322,13 @@ export function Details({ id }) {
         <Legal de={de} privacy={id === 'datenschutz'} />
       ) : (
         <>
+          {reading && <Reading item={entry} />}
+          {special && (
+            <>
+              <SpecialCalculator id={id} label={name[l]} />
+              <WorkedExample example={entry} l={l} id={id} />
+            </>
+          )}
           {compare && (
             <article className="reading">
               {split ? (
@@ -324,8 +343,8 @@ export function Details({ id }) {
                   <p>
                     <a href="https://www.splitwise.com/">Splitwise</a>
                     {t(
-                      ' führt laufende Gruppensalden und unterstützt Aufteilungen nach Prozenten oder Anteilen. Im Equa-Webrechner teilst du jeden Posten gleich unter den ausgewählten Personen. Du kannst das Ergebnis als Text verschicken.',
-                      ' tracks ongoing group balances and supports splits by percentage or shares. Equa’s web calculator divides each item equally among the people you select. You can send the result as a text summary.',
+                      ' führt laufende Gruppensalden und unterstützt Aufteilungen nach Prozenten oder Anteilen. Im Equa-Gruppenrechner teilst du jeden Posten gleich unter den ausgewählten Personen. Du kannst das Ergebnis als Text verschicken.',
+                      ' tracks ongoing group balances and supports splits by percentage or shares. Equa’s group calculator divides each item equally among the people you select. You can send the result as a text summary.',
                     )}
                   </p>
                   <p>
@@ -406,6 +425,24 @@ export function Details({ id }) {
                   </div>
                 ))}
               </section>
+              <section className="related topics">
+                {readingGroups.map(([heading, ids]) => (
+                  <div key={heading[0]}>
+                    <h2>{heading[l]}</h2>
+                    {ids.map(key => (
+                      <a key={key} href={root + key + '/'}>
+                        {pages[key][0][l]} <ArrowUpRight size={18} />
+                      </a>
+                    ))}
+                  </div>
+                ))}
+                <div>
+                  <h2>{t('Alternativen', 'Alternatives')}</h2>
+                  {['splitwise-alternative','tricount-alternative'].map(key => (
+                    <a key={key} href={root + key + '/'}>{pages[key][0][l]} <ArrowUpRight size={18} /></a>
+                  ))}
+                </div>
+              </section>
               <article className="reading">
                 <h2>{t('Welcher Rechner passt zu euch?', 'Which calculator should you use?')}</h2>
                 <p>
@@ -477,7 +514,7 @@ export function Details({ id }) {
           )}
           {!hub && (
             <section className="related">
-              <h2>{t('Mehr Rechner', 'More calculators')}</h2>
+              <h2>{entry || furtherReading[id] ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
               {related.map((k) => (
                 <a key={k} href={root + k + '/'}>
                   {pages[k][0][l]}
