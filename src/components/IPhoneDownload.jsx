@@ -8,8 +8,8 @@ export function IPhoneDownload({ intro = false }) {
     <img
       className="app-store-badge"
       src={'/app-store/' + (lang === 'de' ? 'de' : 'en') + '.svg'}
-      width="180"
-      height="60"
+      width="99"
+      height="33"
       alt={appStoreUrl ? t.iphone.store : 'App Store'}
     />
   )
