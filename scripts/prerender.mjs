@@ -1,3 +1,5 @@
+import { routeData } from './page-content.mjs'
+import { readdir } from 'node:fs/promises'
 import { videoSitemap } from './video-sitemap.mjs'
 import { films } from '../src/films.js'
 import { asCSV } from './rental-cases.mjs'
@@ -9,8 +11,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 // Render the same components for readers and crawlers before the browser app starts.
 // The browser then mounts the interactive version with its saved language and state.
 await build({
-  publicDir: false,
   build: {
+    copyPublicDir: false,
     ssr: 'src/entry-server.jsx',
     outDir: 'node_modules/.equa-ssr',
     emptyOutDir: true,
@@ -18,11 +20,38 @@ await build({
   },
 })
 const { renderPage } = await import('../node_modules/.equa-ssr/page.mjs')
-const shell = await readFile('dist/index.html', 'utf8')
+const assets = await readdir('dist/assets')
+const fonts = ['dm-sans-latin-wght-', 'instrument-serif-latin-400-italic-'].map(prefix => {
+  const file = assets.find(name => name.startsWith(prefix) && name.endsWith('.woff2'))
+  if (!file) throw Error(prefix)
+  return '<link rel="preload" as="font" href="/assets/' + file + '" type="font/woff2" crossorigin />'
+})
+const shell = (await readFile('dist/index.html', 'utf8'))
+  .replace('<title>', fonts.join('\n    ') + '\n    <title>')
 const slot = '<div id="root"></div>'
 const schema = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 if (!shell.includes(slot)) throw Error('Missing root element')
+
+// CSS backgrounds would otherwise be discovered only after the stylesheet.
+// The two media queries are exclusive, so a phone never preloads the desktop image.
+function visualHints(content, film, id) {
+  const hint = (src, media = '') =>
+    '<link rel="preload" as="image" fetchpriority="high" href="' + src + '"' +
+    (media ? ' media="' + media + '"' : '') + ' />'
+  if (film) return hint(film.base + '.webp')
+  const cover = content.match(/class="mast (\w+)"/)?.[1]
+  const assets = {
+    coastal: ['responsive/riviera.webp', 'riviera.webp'],
+    dining: ['dinner-small.webp', 'dinner.webp'],
+    sea: ['responsive/segelboot.webp', 'segelboot.webp'],
+  }
+  const sources = id ? assets[cover] : ['adria-mobile.webp', 'adria.webp']
+  if (!sources) return ''
+  const width = id ? 820 : 760
+  return hint('/' + sources[0], '(max-width: ' + width + 'px)') + '\n    ' +
+    hint('/' + sources[1], '(width > ' + width + 'px)')
+}
 
 for (const lang of ['de', 'en']) {
   await writeFile('dist/media/ferienhaus-' + lang + '.csv', asCSV(lang))
@@ -44,6 +73,7 @@ for (const lang of ['de', 'en']) {
       .replace('property="og:image:height" content="630"', 'property="og:image:height" content="1080"')
       .replace('</head>', '<meta property="og:video" content="' + origin + film.base + '.mp4" />\n    <meta property="og:video:type" content="video/mp4" />\n  </head>')
     const html = template
+      .replace('<title>', () => visualHints(content, film, id) + '\n    <title>')
       .replace('<html lang="de">', '<html lang="' + lang + '">')
       .replace(schema, () => '<script type="application/ld+json">' + structuredData(lang, id) + '</script>')
       .replace(/<link rel="canonical" [^>]+>/, () =>
@@ -54,7 +84,7 @@ for (const lang of ['de', 'en']) {
       .replace(/<title>.*?<\/title>/, () => '<title>' + escape(title) + '</title>')
       .replace(/((?:og:title|twitter:title)" content=")[^"]+/g, (_, key) => key + escape(title))
       .replace(/(description" content=")[^"]+/g, (_, key) => key + escape(description))
-      .replace(slot, () => '<div id="root">' + content + '</div>')
+      .replace(slot, () => '<div id="root">' + content + '</div>\n    <script type="application/json" id="equa-content">' + routeData(id) + '</script>')
     await mkdir('dist' + path, { recursive: true })
     await writeFile('dist' + path + 'index.html', html)
     urls.push(url)

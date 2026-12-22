@@ -30,3 +30,6 @@ implementation-*.png
 *.sw?
 .vercel
 .claude/
+
+# Generated web delivery variants
+/public/responsive/

@@ -50,7 +50,9 @@
   text-transform: uppercase;
   line-height: 1.54;
 }
-.ticket-photo,
+.ticket-photo {
+  background-image: url('/responsive/ticket.webp');
+}
 .year .photo {
   background-image: url('./assets/season-photos.webp');
 }
@@ -91,5 +93,27 @@
     width: 25%;
     right: -2%;
     top: -9%;
+  }
+}
+
+@media (max-width: 760px) {
+  .diary .photo {
+    background-image: url('/responsive/napoli.webp');
+  }
+  .diary .souvenir {
+    background-image: url('/responsive/napoli-art.webp');
+  }
+  .year .photo {
+    background-image: url('/responsive/seasons.webp');
+  }
+  .year .souvenir {
+    background-image: url('/responsive/season-art.webp');
+  }
+}
+
+@media (scripting: enabled) {
+  .diary:not([data-near]) .quadrant,
+  .year section:not([data-near]) .quadrant {
+    background-image: none;
   }
 }

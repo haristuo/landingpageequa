@@ -1,3 +1,4 @@
+import { addAndFocus, advanceField, euroFormatter, moveTo } from './lib/ledger'
 import { useCalculatorStats } from './lib/useCalculatorStats'
 import { guides } from './guides'
 import { dinnerItems, friends } from './restaurantBill'
@@ -99,10 +100,7 @@ export function Calculator({ kind }) {
   const patch = (changes) => set({ ...state, ...changes })
   const change = (i, data) =>
     patch({ items: items.map((item, k) => (k === i ? { ...item, ...data } : item)) })
-  const euro = (n) =>
-    new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(
-      n / 100,
-    )
+  const euro = euroFormatter(de)
   // Only the untouched example name follows the selected language.
   const displayName = (p) => p ?? t('Du', 'You')
   const names = people.map((p, i) => displayName(p).trim() || t('Person ', 'Person ') + (i + 1))
@@ -135,6 +133,7 @@ export function Calculator({ kind }) {
       <span className="num">
         <input
           inputMode="decimal"
+          enterKeyHint="next"
           maxLength={9}
           value={value}
           onChange={(e) => fn(e.target.value)}
@@ -186,6 +185,8 @@ export function Calculator({ kind }) {
     <section className="calc" id="tool">
       <div
         className="ledger"
+        tabIndex={-1}
+        onKeyDown={advanceField}
         onChangeCapture={e => {
           if (e.target.matches('select, input[inputmode]')) stats.edit()
         }}
@@ -196,6 +197,9 @@ export function Calculator({ kind }) {
       >
         <div className="line">
           <h2>{t('Eure Gruppe', 'Your group')}</h2>
+          <button className="ledger-jump" onClick={e => moveTo(e, '.bill')}>
+            {t('Ergebnis', 'Result')} ↓
+          </button>
           <button className="reset" onClick={() => set(sample(kind, true))}>
             {t('Leer starten', 'Start blank')}
           </button>
@@ -207,6 +211,8 @@ export function Calculator({ kind }) {
                 aria-label={'Name ' + (i + 1)}
                 value={displayName(p)}
                 placeholder={'Person ' + (i + 1)}
+                enterKeyHint="next"
+                autoComplete="off"
                 maxLength={22}
                 onChange={(e) =>
                   patch({ people: people.map((v, k) => (i === k ? e.target.value : v)) })
@@ -224,7 +230,7 @@ export function Calculator({ kind }) {
           ))}
         </div>
         {count < 30 && (
-          <button className="more" onClick={add}>
+          <button className="more" onClick={e => addAndFocus(e, add, '.people input')}>
             <Plus size={18} />
             {t('Person hinzufügen', 'Add person')}
           </button>
@@ -264,6 +270,7 @@ export function Calculator({ kind }) {
                     aria-label={t('Ausgabe ', 'Expense ') + (i + 1)}
                     value={Array.isArray(title) ? t(...title) : title}
                     placeholder={t('Beschreibung', 'Description')}
+                    enterKeyHint="next"
                     maxLength={55}
                     onChange={(e) => change(i, { title: e.target.value })}
                   />
@@ -271,6 +278,7 @@ export function Calculator({ kind }) {
                     <input
                       aria-label={t('Betrag ', 'Amount ') + (i + 1)}
                       value={amount}
+                      enterKeyHint={!food && i === items.length - 1 ? 'done' : 'next'}
                       inputMode="decimal"
                       maxLength={9}
                       onChange={(e) => change(i, { amount: e.target.value })}
@@ -323,14 +331,12 @@ export function Calculator({ kind }) {
             ))}
             <button
               className="more"
-              onClick={() =>
-                patch({
-                  items: [
-                    ...items,
-                    { title: '', amount: '', payer: 0, members: names.map((_, i) => i) },
-                  ],
-                })
-              }
+              onClick={e => addAndFocus(e, () => patch({
+                items: [
+                  ...items,
+                  { title: '', amount: '', payer: 0, members: names.map((_, i) => i) },
+                ],
+              }), '.entry > input')}
             >
               <Plus size={18} />
               {t('Ausgabe hinzufügen', 'Add expense')}
@@ -352,7 +358,10 @@ export function Calculator({ kind }) {
           {t('Beispiel laden', 'Load example')}
         </button>
       </div>
-      <aside className="bill">
+      <aside className="bill" tabIndex={-1}>
+        <button className="ledger-jump" onClick={e => moveTo(e, '.ledger')}>
+          {t('Eingaben', 'Inputs')} ↑
+        </button>
         <div aria-live="polite">
           <p className="label">
             {rentMode ? t('Monatsmiete', 'Monthly rent') : t('Gesamtbetrag', 'Total')}

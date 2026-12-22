@@ -194,7 +194,7 @@ for (const lang of ['de', 'en']) {
       const formatted = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-IE', {
         style: 'currency', currency: 'EUR',
       }).format(amount)
-      const bill = html.split('<aside class="bill">')[1]?.split('</aside>')[0]
+      const bill = html.split('<aside class="bill" tabindex="-1">')[1]?.split('</aside>')[0]
       assert.ok(bill?.includes(transfer + formatted), url + ' expected ' + transfer + formatted)
     }
     const item = guides[id] ?? calculatorAnswers[id] ?? library[id]
@@ -261,5 +261,25 @@ for (const lang of ['de', 'en']) {
       assert.equal(downloads.length,5)
       for (const [, path] of downloads) assert.ok((await readFile('dist'+path)).length > 1000)
     }
+  }
+}
+
+// Check real built assets and both media variants, including preloads
+// that are referenced only from the static HTML.
+for (const lang of ['de', 'en']) {
+  for (const id of ['', ...Object.keys(pages)]) {
+    const path = pagePath(lang, id)
+    const html = await readFile('dist' + path + 'index.html', 'utf8')
+    const data = html.match(/<script type="application\/json" id="equa-content">(.+?)<\/script>/)?.[1]
+    assert.ok(data && JSON.parse(data), path)
+    const hints = [...html.matchAll(/<link rel="preload" as="(font|image)" [^>]*href="([^"]+)"[^>]*>/g)]
+    const main = hints.filter(([tag]) => tag.includes('fetchpriority="high"'))
+    assert.equal(hints.filter(([,type]) => type === 'font').length, 2)
+    if (films[id]) assert.equal(main.length, 1)
+    else if (!html.includes('class="mast plain"')) {
+      assert.equal(main.length, 2, path)
+      assert.ok(main[0][0].includes('max-width:') && main[1][0].includes('width >'), path)
+    }
+    for (const [, , src] of hints) assert.ok((await readFile('dist' + src)).length, src)
   }
 }

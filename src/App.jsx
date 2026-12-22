@@ -2,7 +2,7 @@ import { Statistics } from './components/Statistics'
 import { IPhoneDownload } from './components/IPhoneDownload'
 import { openingStory, stories } from './seasons'
 import { FriendInvite } from './FriendInvite'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowUp, Globe2, MapPin, Menu, X } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { Seasons, HomeFooter } from './Napoli'
@@ -16,7 +16,7 @@ function Brand() {
   const { root } = useLang()
   return (
     <a className="brand" href={root}>
-      <img src="/equa-wordmark.png" alt="Equa" />
+      <img src="/responsive/wordmark.webp" width="400" height="131" alt="Equa" />
     </a>
   )
 }
@@ -26,6 +26,23 @@ function Header({ sub }) {
   const de = lang === 'de'
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
+  const header = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const outside = e => {
+      if (!header.current?.contains(e.target)) setOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 901px)')
+    const collapse = () => setOpen(false)
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    desktop.addEventListener('change', collapse)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      desktop.removeEventListener('change', collapse)
+    }
+  }, [open])
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -39,9 +56,7 @@ function Header({ sub }) {
           trigger.current.focus()
         }
       }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) close()
-      }}
+      ref={header}
     >
       <Brand />
       <nav
@@ -64,7 +79,7 @@ function Header({ sub }) {
           href={alternate}
           hrefLang={de ? 'en' : 'de'}
           className="lang"
-          onClick={toggleLang}
+          onClick={e => { close(); toggleLang(e) }}
           aria-label={de ? 'Switch to English' : 'Auf Deutsch wechseln'}
         >
           <Globe2 size={17} />
@@ -79,7 +94,7 @@ function Header({ sub }) {
           className="hamburger"
           aria-controls="navigation"
           aria-expanded={open}
-          aria-label={de ? 'Menü' : 'Menu'}
+          aria-label={open ? (de ? 'Menü schließen' : 'Close menu') : (de ? 'Menü' : 'Menu')}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
@@ -96,7 +111,7 @@ function Hero({ onDinner }) {
     <section className="cover">
       <picture>
         <source media="(max-width: 760px)" srcSet="/adria-mobile.webp" />
-        <img src="/adria.webp" fetchPriority="high" alt="" />
+        <img src="/adria.webp" width="1902" height="827" fetchPriority="high" alt="" />
       </picture>
       <div className="intro">
         <h1>
@@ -129,17 +144,20 @@ function Hero({ onDinner }) {
   )
 }
 
+// The prerender uses the winter film. Select the local season after hydration.
+const subscribe = () => () => {}
+const winter = () => 2
+function localStory() {
+  return openingStory(new URLSearchParams(location.search).get('ort'), new Date().getMonth() + 1)
+}
+
 export default function App({
   path = typeof window === 'undefined' ? '' : window.location.pathname,
 }) {
   const { id } = route(path)
-  const [story, setStory] = useState(() => {
-    if (typeof window === 'undefined') return 2
-    return openingStory(
-      new URLSearchParams(window.location.search).get('ort'),
-      new Date().getMonth() + 1,
-    )
-  })
+  const initial = useSyncExternalStore(subscribe, localStory, winter)
+  const [selected, setStory] = useState(null)
+  const story = selected ?? initial
   const sub = Object.hasOwn(pages, id)
   const { lang, t } = useLang()
   const de = lang === 'de'

@@ -1,5 +1,5 @@
 import { Cinema } from './Cinema'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   ArrowUpRight,
   ArrowUp,
@@ -24,6 +24,27 @@ import './napoli.css'
 import { stories } from './seasons'
 import { moments } from './napoli-day'
 import './seasons.css'
+// The art is purely decorative. Reserve its CSS box from the first paint,
+// then request the background sheets shortly before they come into view.
+function useArtwork() {
+  const section = useRef(null)
+  useEffect(() => {
+    const node = section.current
+    if (!window.IntersectionObserver) {
+      node.dataset.near = ''
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      node.dataset.near = ''
+      observer.disconnect()
+    }, { rootMargin: '320px 0px' })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return section
+}
+
 const friends = ['Du', 'Mia', 'Leo', 'Nina']
 const useWords = () => {
   const { lang } = useLang()
@@ -57,7 +78,7 @@ function Phone({ scene, bill, update }) {
       role="group"
       aria-label={w('Interaktive App-Demo', 'Interactive app demo')}
     >
-      <img className="napoli-bezel" src="/iphone-frame.svg" alt="" />
+      <img loading="lazy" decoding="async" className="napoli-bezel" src="/iphone-frame.svg" alt="" />
       <div className="glass">
         <div className="status">
           <b>{m.time}</b>
@@ -69,7 +90,7 @@ function Phone({ scene, bill, update }) {
         </div>
         <div className="appview" key={scene + ':' + done}>
           <div className="apptop">
-            <img alt="Equa" src="/equa-wordmark.png" />
+            <img alt="Equa" src="/responsive/wordmark.webp" width="400" height="131" />
             <span>
               <MapPin /> Napoli
             </span>
@@ -159,6 +180,7 @@ function Phone({ scene, bill, update }) {
   )
 }
 function Diary() {
+  const art = useArtwork()
   const [n, set] = useState(0),
     w = useWords(),
     m = moments[n]
@@ -184,7 +206,7 @@ function Diary() {
       '.'
     : w(...m.caption)
   return (
-    <section className="diary" id="features">
+    <section ref={art} className="diary" id="features">
       <div className="diaryText">
         <Souvenir n={n} cls="ministicker" />
         <p className="eyebrow">
@@ -305,6 +327,7 @@ function Chat({ n }) {
   )
 }
 function Post() {
+  const art = useArtwork()
   const w = useWords(),
     { t } = useLang(),
     [n, set] = useState(0),
@@ -317,7 +340,7 @@ function Post() {
       w('Vom Wochenmarkt', 'From the market'),
     ]
   return (
-    <section className="letters" id="testimonials">
+    <section ref={art} className="letters" id="testimonials">
       <div className="postHeading">
         <h2>
           {w('Post für', 'Mail for')} <em>Equa.</em>
@@ -337,7 +360,7 @@ function Post() {
       </div>
       <div className="napoli-postcard" aria-live="polite">
         <div className="print cardfront" key={'f' + n}>
-          <img loading="lazy" src={scenes[idx]} alt="" />
+          <img loading="lazy" decoding="async" src={scenes[idx]} alt="" />
           <span>{w('Symbolfoto', 'Illustrative photo')}</span>
         </div>
         <div className="cardback" key={n}>
@@ -470,10 +493,11 @@ function FAQ() {
   )
 }
 function Download({ n }) {
+  const art = useArtwork()
   const w = useWords()
   const { t } = useLang()
   return (
-    <section id="download" className="napoli-invitation">
+    <section ref={art} id="download" className="napoli-invitation">
       <div>
         <h2 className="iphone-heading">
           {t.iphone.heading} <em>{t.iphone.device}</em>
@@ -547,12 +571,13 @@ export function HomeFooter({ brand }) {
 }
 
 export function Seasons({ selected, select }) {
+  const art = useArtwork()
   return (
     <>
       <Diary />
       <div className={'year season-' + stories[selected].sign}>
         <Cinema selected={selected} select={select} />
-        <section id="how-it-works" className="evening" tabIndex={-1}>
+        <section ref={art} id="how-it-works" className="evening" tabIndex={-1}>
           <Chat key={selected} n={selected} />
         </section>
         <Post />

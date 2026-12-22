@@ -1,3 +1,4 @@
+import { addAndFocus, advanceField, euroFormatter, moveTo } from './lib/ledger'
 import { useCalculatorStats } from './lib/useCalculatorStats'
 import { useState } from 'react'
 import { ArrowRight, Plus, X } from 'lucide-react'
@@ -51,11 +52,7 @@ export function SpecialCalculator({ id, label }) {
   const names = people.map(({ name }, i) => name.trim() || 'Person ' + (i + 1))
   const duplicate = new Set(names.map((n) => n.toLowerCase())).size !== names.length
   const result = duplicate ? null : calculate(id, state)
-  const currency = new Intl.NumberFormat(de ? 'de-DE' : 'en-IE', {
-    style: 'currency',
-    currency: 'EUR',
-  })
-  const euro = (n) => currency.format(n / 100)
+  const euro = euroFormatter(de)
   const update = (people) => set({ ...state, people })
   const edit = (index, patch) =>
     update(people.map((p, i) => (i === index ? { ...p, ...patch } : p)))
@@ -65,6 +62,7 @@ export function SpecialCalculator({ id, label }) {
       <span className="num">
         <input
           aria-label={caption}
+          enterKeyHint="next"
           inputMode={['items', 'nights', 'kept'].includes(key) ? 'numeric' : 'decimal'}
           maxLength={9}
           value={value}
@@ -111,6 +109,8 @@ export function SpecialCalculator({ id, label }) {
     <section className="calc" id="tool">
       <div
         className="ledger"
+        tabIndex={-1}
+        onKeyDown={advanceField}
         onChangeCapture={e => {
           if (e.target.matches('select, input[inputmode]')) stats.edit()
         }}
@@ -121,6 +121,9 @@ export function SpecialCalculator({ id, label }) {
       >
         <div className="line">
           <h2>{t('Eure Gruppe', 'Your group')}</h2>
+          <button className="ledger-jump" onClick={e => moveTo(e, '.bill')}>
+            {t('Ergebnis', 'Result')} ↓
+          </button>
           <button className="reset" onClick={() => set(initialSplit(id, true))}>
             {t('Leer starten', 'Start blank')}
           </button>
@@ -132,6 +135,8 @@ export function SpecialCalculator({ id, label }) {
                 aria-label={'Name ' + (i + 1)}
                 value={name}
                 placeholder={'Person ' + (i + 1)}
+                enterKeyHint="next"
+                autoComplete="off"
                 maxLength={22}
                 onChange={(e) => edit(i, { name: e.target.value })}
               />
@@ -147,7 +152,7 @@ export function SpecialCalculator({ id, label }) {
           ))}
         </div>
         {people.length < 30 && (
-          <button className="more" onClick={() => update([...people, { name: '', value: '' }])}>
+          <button className="more" onClick={e => addAndFocus(e, () => update([...people, { name: '', value: '' }]), '.people input')}>
             <Plus size={18} />
             {t('Person hinzufügen', 'Add person')}
           </button>
@@ -193,7 +198,10 @@ export function SpecialCalculator({ id, label }) {
           {t('Beispiel laden', 'Load example')}
         </button>
       </div>
-      <aside className="bill">
+      <aside className="bill" tabIndex={-1}>
+        <button className="ledger-jump" onClick={e => moveTo(e, '.ledger')}>
+          {t('Eingaben', 'Inputs')} ↑
+        </button>
         <div aria-live="polite">
           <p className="label">{t('Gesamtbetrag', 'Total')}</p>
           {!result ? (
