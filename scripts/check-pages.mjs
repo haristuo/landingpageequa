@@ -174,7 +174,7 @@ for (const lang of ['de', 'en']) {
     }
     for (const target of Object.keys(pages))
       assert.ok(html.includes('href="' + root + target + '/"'), path + ' -> ' + target)
-    if (lang === 'en' && !id) assert.ok(html.includes('Coming soon') && html.includes('Breakfast'))
+    if (lang === 'en' && !id) assert.ok((appStoreUrl || html.includes('Coming soon')) && html.includes('Breakfast'))
   }
 }
 
@@ -295,7 +295,7 @@ for (const lang of ['de', 'en']) {
     const hints = [...html.matchAll(/<link rel="preload" as="(font|image)" [^>]*href="([^"]+)"[^>]*>/g)]
     const main = hints.filter(([tag]) => tag.includes('fetchpriority="high"'))
     assert.equal(hints.filter(([,type]) => type === 'font').length, 2)
-    if (films[id]) assert.equal(main.length, 1)
+    if (films[id] || id === 'pro' || id === 'blog' || id.startsWith('blog/')) assert.equal(main.length, 1, path)
     else if (!html.includes('class="mast plain"')) {
       assert.equal(main.length, 2, path)
       assert.ok(main[0][0].includes('max-width:') && main[1][0].includes('width >'), path)

@@ -229,7 +229,8 @@
 .status,
 .status span,
 .apptop,
-.apptop span,
+.expense-context,
+.expense-context span,
 .payer,
 .payer span,
 .apphead,
@@ -263,17 +264,12 @@
   animation: enter 0.35s ease;
 }
 .apptop {
-  height: 16cqw;
+  height: 13cqw;
+  font-size: 4.85cqw;
+  font-weight: 700;
+  justify-content: center;
 }
-.apptop img {
-  width: 23cqw;
-  filter: brightness(0);
-}
-.apptop span {
-  gap: 1cqw;
-  font-size: 4.3cqw;
-}
-.apptop svg,
+.expense-context svg,
 .payer svg,
 .apphead svg,
 .person svg,
@@ -283,40 +279,44 @@
 }
 .expense {
   margin-top: 2cqw;
-  position: relative;
-  overflow: hidden;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #cef5e9;
   border-radius: 6cqw;
-  height: 46cqw;
-  color: white;
-  display: flex;
-  align-items: flex-end;
-  text-shadow: 0 1px 6px #0005;
-}
-.expense .photo {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.expense > div + div {
-  isolation: isolate;
-  width: 100%;
-  padding: 12cqw 5cqw 4cqw;
-  background: linear-gradient(transparent, rgba(0, 14, 30, 0.8));
-  font-size: 4.2cqw;
+  height: 33cqw;
+  color: #141928;
+  font-size: 4cqw;
+  gap: 1cqw;
 }
 .expense b {
-  display: block;
-  font-size: 10cqw;
-  letter-spacing: -0.05em;
-  line-height: 1.12;
+  font-size: 10.8cqw;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.expense-context {
+  margin-top: 4cqw;
+  height: 14.5cqw;
+  padding: 0 4cqw;
+  background: white;
+  border-radius: 5cqw 5cqw 0 0;
+  gap: 2cqw;
+  font-size: 4.1cqw;
+  border-bottom: 1px solid #14192812;
+}
+.expense-context span {
+  margin-left:auto;
+  color:#565d69;
+  gap:1cqw;
 }
 .payer {
   position: relative;
   font-size: 4.25cqw;
   padding: 4cqw 4.5cqw;
   background: white;
-  border-radius: 4cqw;
-  margin: 3.2cqw 0 4cqw;
+  border-radius: 0 0 5cqw 5cqw;
+  margin: 0 0 3cqw;
   height: 15cqw;
 }
 .payer span,
@@ -714,7 +714,7 @@ button.person:hover {
   grid-template-columns: 53% 40%;
 }
 .napoli-invitation > div:first-child {
-  padding-block: 17%;
+  padding-block: 12%;
 }
 .napoli-invitation h2 {
   font-size: clamp(64px, 7.3vw, 130px);
@@ -733,6 +733,11 @@ button.person:hover {
   transform: rotate(9deg) translateY(12%);
   padding: 4%;
   text-align: center;
+}
+.postcard-photo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .sendoff em {
   display: block;
@@ -881,9 +886,9 @@ footer.end {
     line-height: 0.98;
   }
   .ministicker {
-    width: 36%;
+    width: 30%;
     right: 0;
-    top: 3%;
+    top: 4%;
     transform: rotate(12deg);
   }
   .lead {

@@ -1,3 +1,7 @@
+import { Blog } from './Blog.jsx'
+import { blogPages, categories, posts } from './blog'
+import { Pro } from './Pro'
+import { appStoreUrl } from './lib/iphone'
 import { legalContacts } from './legalContacts'
 import { Film } from './Film'
 import { films } from './films'
@@ -18,8 +22,8 @@ const faq = [
     'guests',
     'Brauchen alle ein Konto oder die App?',
     'Does everyone need an account or the app?',
-    'Nein. Eine Person kann die ganze Gruppe kostenlos im Browser abrechnen und das Ergebnis teilen. Niemand muss sich dafür anmelden. Die iPhone-App ist in Entwicklung. Für Android gibt es noch keinen Starttermin.',
-    'No. One person can enter the group’s expenses in a browser and share the result for free. Nobody needs to sign up. The iPhone app is in development. There’s no release date for Android yet.',
+    appStoreUrl ? 'Nein. Du kannst im Browser ohne Anmeldung rechnen und das Ergebnis teilen. Equa ist auch für iPhone erhältlich.' : 'Nein. Eine Person kann die ganze Gruppe kostenlos im Browser abrechnen und das Ergebnis teilen. Niemand muss sich dafür anmelden. Die iPhone-App ist in Entwicklung. Für Android gibt es noch keinen Starttermin.',
+    appStoreUrl ? 'No. You can split bills and share the result online without signing up. Equa is also available for iPhone.' : 'No. One person can enter the group’s expenses in a browser and share the result for free. Nobody needs to sign up. The iPhone app is in development. There’s no release date for Android yet.',
   ],
   [
     'start',
@@ -113,7 +117,6 @@ const relatedPages = {
   'tricount-alternative': ['reisen', 'ferienhaus-kosten', 'spritkosten-teilen'],
   'ueber-uns': ['equa-split', 'reisen', 'wg'],
   presse: ['ferienhaus-aufteilen', 'personennaechte', 'miete'],
-  pro: ['restaurant', 'einkauf-teilen', 'brunch'],
   hilfe: ['rechner', 'restaurant', 'miete'],
 }
 export function Directory() {
@@ -164,6 +167,18 @@ export function Directory() {
         <div>
           {Object.values(films).map(f => (
             <a key={f.slug} href={root + f.slug + '/'}>{f.label[l]}</a>
+          ))}
+        </div>
+      </details>
+      <details className="more-guides">
+        <summary>Equa Blog</summary>
+        <div>
+          {Object.keys(categories).slice(1).map(key => (
+            <div key={key}>
+              <h3><a href={root + key + '/'}>{categories[key][l]}</a></h3>
+              {posts.filter(post => post.category === key).map(post =>
+                <a key={post.id} href={root + post.id + '/'}>{post.title[l]}</a>)}
+            </div>
           ))}
         </div>
       </details>
@@ -296,6 +311,8 @@ export function Details({ id }) {
   const de = lang === 'de',
     l = Number(!de),
     t = (a, b) => (de ? a : b)
+  if (Object.hasOwn(blogPages, id)) return <Blog id={id} />
+  if (id === 'pro') return <Pro />
   if (Object.hasOwn(films, id)) return <Film film={films[id]} />
   const film = Object.values(films).find(f => f.story.calculator[0] === id)
   const [name, title, copy] = pages[id],
@@ -310,8 +327,7 @@ export function Details({ id }) {
   const calculator = !!example || !!guide,
     legal = ['datenschutz', 'impressum'].includes(id),
     compare = !entry && id.endsWith('-alternative'),
-    split = id.startsWith('splitwise'),
-    pro = id === 'pro'
+    split = id.startsWith('splitwise')
   const related = [
     ...(entry?.related ?? guide?.related ?? example?.related ?? relatedPages[id] ?? []),
     ...(furtherReading[id] ?? []),
@@ -321,10 +337,9 @@ export function Details({ id }) {
   const action = id === 'presse' ? '#material' : hub ? '#topics'
     : calculator || compare || special ? '#tool'
     : reading ? root + primary + (primary === 'equa-split' ? '/#topics' : '/#tool')
-    : root + (pro ? 'restaurant/' : 'rechner/')
+    : root + 'rechner/'
   const actionLabel = id === 'presse' ? t('Zum Pressematerial', 'View press materials') : hub || primary === 'equa-split' ? t('Alle Rechner', 'All calculators')
     : calculator || compare || special ? t('Jetzt rechnen', 'Calculate now')
-    : pro ? t('Rechnung aufteilen', 'Split a bill')
     : t('Rechner öffnen', 'Open calculator')
   return (
     <main className="sub">
@@ -532,25 +547,6 @@ export function Details({ id }) {
               </p>
               <p><a href={root + 'presse/'}>{t('Presse, Logo und Grafiken', 'Press, logo and graphics')}</a></p>
               <a href="mailto:info@useequa.com">info@useequa.com ↗</a>
-            </article>
-          )}
-          {pro && (
-            <article className="reading">
-              <h2>{t('Wie soll der Belegscanner funktionieren?', 'How will receipt scanning work?')}</h2>
-              <p>
-                {t(
-                  'Geplant ist, dass du den Bon fotografierst und die erkannten Posten prüfst. Dann ordnest du zum Beispiel die Vorspeise dem ganzen Tisch und ein Getränk nur einer Person zu. Im Webrechner gibst du die Posten selbst ein.',
-                  'The plan is to let you take a photo and check the items the scanner finds. You could then split a starter across the table and assign one drink to a single guest. In the web calculator you enter items by hand.',
-                )}
-              </p>
-              <h2>{t('Brauche ich Pro für den Rechner?', 'Do I need Pro to split a bill online?')}</h2>
-              <p>
-                {t(
-                  'Nein. Alle Webrechner sind kostenlos und ohne Abo nutzbar. Equa Pro ist noch nicht erhältlich. Einen festen Starttermin gibt es noch nicht.',
-                  'No. All web calculators are free to use without a subscription. Equa Pro is still in development and has no confirmed release date.',
-                )}
-              </p>
-              <a href={root + '#download'}>{t('Equa für iPhone', 'Equa for iPhone')} ↗</a>
             </article>
           )}
           {!hub && (

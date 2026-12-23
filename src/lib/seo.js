@@ -1,3 +1,4 @@
+import { blogPages, categories, posts } from '../blog.js'
 import { films } from '../films.js'
 import { library, publicationDate, sources } from '../library.js'
 import { appStoreUrl } from './iphone.js'
@@ -10,7 +11,8 @@ export const pagePath = (lang, id) => languageRoot(lang) + (id ? id + '/' : '')
 export function route(path) {
   const parts = path.split('/').filter(Boolean)
   const lang = parts[0] === 'en' ? 'en' : 'de'
-  const id = parts[lang === 'en' ? 1 : 0]
+  const local = parts.slice(lang === 'en' ? 1 : 0)
+  const id = local[0] === 'blog' ? local.filter(p => p !== 'index.html').join('/') : local[0]
   return { lang, id: id && id !== 'index.html' ? id : '' }
 }
 
@@ -21,6 +23,9 @@ const home = [
    'Split bills for trips, groceries and meals with friends. See who owes whom and share the result for free in your browser, without an account.'],
 ]
 const titles = {
+  ...Object.fromEntries(Object.entries(blogPages).map(([id, [, label]]) => [
+    id, label.map(title => Object.hasOwn(categories, id) ? title : title + ' – Equa Blog'),
+  ])),
   ...Object.fromEntries(Object.values(films).map(f => [f.slug, f.title])),
   presse: ['Equa Presse – Kontakt, Logo und Rechenbeispiele', 'Equa press kit – Contact, logo and worked examples'],
   ...Object.fromEntries(Object.entries(library).map(([id, entry]) => [id, entry.title])),
@@ -61,6 +66,12 @@ export function preview(lang, id) {
     const f = films[id]
     return { image: origin + f.base + '.webp', alt: f.label[Number(english)] }
   }
+  if (id === 'pro' || Object.hasOwn(blogPages, id)) {
+    const post = posts.find(p => p.id === id || p.category === id) || posts[0]
+    const slug = id === 'pro' ? 'pro' : post.slug
+    const alt = id === 'pro' ? ['Equa Pro auf Reisen', 'Equa Pro on the road'] : post.title
+    return { image: origin + '/media/journal/' + slug + '.png', alt: alt[Number(english)] }
+  }
   const rental = ['ferienhaus-aufteilen', 'ferienhaus-kosten', 'personennaechte', 'presse'].includes(id)
   const kind = rental ? 'ferienhaus' : id === 'miete' ? 'miete' : 'equa'
   const alts = {
@@ -99,6 +110,7 @@ export function structuredData(lang, id) {
     })
     page.about = {
       '@type': 'MobileApplication', '@id': origin + '/#ios', name: 'Equa',
+      ...(appStoreUrl && { downloadUrl: appStoreUrl }),
       operatingSystem: 'iOS', applicationCategory: 'FinanceApplication',
       description: appStoreUrl
         ? (lang === 'de' ? 'Equa für iPhone ist im App Store erhältlich.' : 'Equa for iPhone is available on the App Store.')
@@ -126,6 +138,23 @@ export function structuredData(lang, id) {
       })),
       publisher: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
       isFamilyFriendly: true, isAccessibleForFree: true,
+    }
+  }
+  const post = posts.find(entry => entry.id === id)
+  if (post) {
+    page.mainEntity = {
+      '@type': 'BlogPosting', headline: post.title[l], description, inLanguage: lang,
+      mainEntityOfPage: { '@id': page['@id'] }, image: origin + post.image,
+      author: { '@type': 'Organization', name: 'Equa', url: origin + '/' },
+      articleSection: categories[post.category][l],
+    }
+  } else if (Object.hasOwn(categories, id)) {
+    page['@type'] = 'CollectionPage'
+    page.mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: posts.filter(p => id === 'blog' || p.category === id).map((p, index) => ({
+        '@type': 'ListItem', name: p.title[l], position: index + 1, url: origin + pagePath(lang, p.id),
+      })),
     }
   }
   if (library[id]?.sections) {

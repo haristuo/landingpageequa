@@ -56,3 +56,9 @@ Die Reihenfolge der Filme entspricht der Quadrantenfolge in `src/assets/season-*
 Bei 320, 390, 820 und 1280 px prüfen. Sprache wechseln, Rechner, Tastatur, App-Ansichten und Fehlerzustände testen. Keine echten Testadressen speichern. `npm run lint` und `npm run build` ausführen. Für neue öffentliche Seiten eigene Titel, Beschreibung, kanonische URL, direkt lesbaren HTML-Inhalt und Eintrag in der Sitemap ergänzen. Private Ergebnislinks aus dem Suchindex heraushalten.
 
 Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören pro Folge ein MP4 im Querformat (1080p), eine kleinere Fassung mit der Endung `-mobile.mp4` (720p), ein WebP-Vorschaubild und Untertitel als .de.vtt und .en.vtt zusammen. Das Kino lädt das Video erst nach dem Klick.
+
+## Neue Motive und App-Start
+
+- Für jede neue Geschichte eine eigene Szene gestalten. Ort, Personen und Gegenstände folgen dem Inhalt. Logo, Schrift, Farben und die freigegebene Adria-Aufnahme bleiben konstant.
+- Blogmotive und Pro-Illustrationen liegen unter `public/journal`. Die vier Abschlussfotos unter `public/postcards` sind eigenständige Aufnahmen pro Ort. Die Linkvorschauen entstehen beim Build.
+- Erst nach Prüfung des öffentlichen Equa-Eintrags die URL in `src/lib/iphone.js` bei `storeListing` setzen. Danach neu bauen und beide Downloadlinks auf Deutsch und Englisch prüfen. Bis dahin bleibt der Webrechner erreichbar.

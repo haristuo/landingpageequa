@@ -1,3 +1,5 @@
+import sharp from 'sharp'
+import { blogPages, posts } from '../src/blog.js'
 import { routeData } from './page-content.mjs'
 import { readdir } from 'node:fs/promises'
 import { videoSitemap } from './video-sitemap.mjs'
@@ -7,6 +9,18 @@ import { metadata, origin, pagePath, preview, structuredData } from '../src/lib/
 import { pages } from '../src/pages.js'
 import { build } from 'vite'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+
+// Each story gets its own link preview, including in messaging apps that only support PNG.
+await mkdir('dist/media/journal', { recursive: true })
+for (const { slug, image } of [...posts, { slug: 'pro', image: '/journal/pro.webp' }]) {
+  const scanner = slug === 'belegscanner'
+  const card = sharp(scanner ? 'public/journal/scanner.webp' : 'public' + image).resize(1200, 630)
+  if (scanner) {
+    const receipt = await sharp('public' + image).resize({ height: 560 }).rotate(-5, { background: 'transparent' }).png().toBuffer()
+    card.composite([{ input: receipt }])
+  }
+  await card.png({ palette: true }).toFile('dist/media/journal/' + slug + '.png')
+}
 
 // Render the same components for readers and crawlers before the browser app starts.
 // The browser then mounts the interactive version with its saved language and state.
@@ -39,6 +53,11 @@ function visualHints(content, film, id) {
   const hint = (src, media = '') =>
     '<link rel="preload" as="image" fetchpriority="high" href="' + src + '"' +
     (media ? ' media="' + media + '"' : '') + ' />'
+  if (Object.hasOwn(blogPages, id)) {
+    const lead = posts.find(p => p.id === id || p.category === id) || posts[0]
+    return hint(lead.image)
+  }
+  if (id === 'pro') return hint('/journal/receipt.webp')
   if (film) return hint(film.base + '.webp')
   const cover = content.match(/class="mast (\w+)"/)?.[1]
   const assets = {

@@ -61,3 +61,19 @@
     font-size: 11.5px;
   }
 }
+.download-icon {
+  width:clamp(54px,5.5vw,86px);
+  border-radius:23%;
+  margin-bottom:22px;
+  box-shadow:0 6px 22px #16453620, 0 0 0 1px #14192812;
+}
+.web-try {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  margin-top:12px;
+  font-weight:650;
+  letter-spacing:-.025em;
+}
+.web-try:hover {text-decoration:underline;text-underline-offset:4px}

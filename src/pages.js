@@ -1,8 +1,10 @@
+import { blogPages } from './blog.js'
 import { films } from './films.js'
 import { library } from './library.js'
 import { guides } from './guides.js'
 // Route, navigation label, heading, introduction. German first, then English.
 export const pages = {
+  ...blogPages,
   ...Object.fromEntries(Object.values(films).map(({ slug, label, story, description }) =>
     [slug, [label, story.film, description]])),
   'equa-split': [
@@ -80,10 +82,10 @@ export const pages = {
   ],
   pro: [
     ['Equa Pro', 'Equa Pro'],
-    ['Aus dem Beleg |zur Rechnung.', 'From receipt |to split.'],
+    ['Equa |Pro.', 'Equa |Pro.'],
     [
-      'Für Equa Pro planen wir einen Belegscanner und eine Währungsumrechnung. Rechnungen kannst du heute schon kostenlos im Browser von Hand aufteilen.',
-      'Receipt scanning and currency conversion are planned for Equa Pro. You can already enter a bill by hand and split it for free in your browser.',
+      'Einen Bon scannen, einzelne Posten zuordnen und Beträge auf Reisen umrechnen. Probier aus, wie wir Equa Pro für dich entwickeln.',
+      'Scan a receipt, assign individual items and convert expenses abroad. Try a preview of what we’re building for Equa Pro.',
     ],
   ],
   'splitwise-alternative': [
@@ -138,7 +140,7 @@ export const sections = [
   ],
   [
     ['Equa', 'Equa'],
-    ['ueber-uns', 'pro', 'hilfe', 'presse'],
+    ['ueber-uns', 'pro', 'blog', 'hilfe', 'presse'],
   ],
   [
     ['Vergleichen', 'Compare'],

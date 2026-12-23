@@ -33,3 +33,6 @@ implementation-*.png
 
 # Generated web delivery variants
 /public/responsive/
+
+# Local design review references captures outside the repository
+/design-qa.md

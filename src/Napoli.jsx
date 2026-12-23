@@ -11,6 +11,10 @@ import {
   Signal,
   Wifi,
   BatteryFull,
+  Coffee,
+  Pizza,
+  Sailboat,
+  Users,
   MapPin,
   RotateCcw,
   Send,
@@ -60,6 +64,7 @@ function Phone({ scene, bill, update }) {
   const w = useWords(),
     people = [w('Du', 'You'), ...friends.slice(1)]
   const m = moments[scene]
+  const Icon = [Coffee, Sailboat, Pizza][scene]
   const { included, payer, done } = bill
   const currency = new Intl.NumberFormat(w('de-DE', 'en-IE'), {
     style: 'currency',
@@ -90,17 +95,15 @@ function Phone({ scene, bill, update }) {
         </div>
         <div className="appview" key={scene + ':' + done}>
           <div className="apptop">
-            <img alt="Equa" src="/responsive/wordmark.webp" width="400" height="131" />
-            <span>
-              <MapPin /> Napoli
-            </span>
+            {done ? w('Abrechnung', 'Settlement') : w('Ausgabe teilen', 'Split expense')}
           </div>
           <div className="expense">
-            <Pic n={scene} />
-            <div>
-              <span>{m.title}</span>
-              <b>{money(m.sum)}</b>
-            </div>
+            <span>{done ? (payer === 0 ? w('Du bekommst zurück', 'You get back') :
+              people[payer] + w(' bekommt zurück', ' gets back')) : w('Betrag', 'Amount')}</span>
+            <b>{money(done ? m.sum - parts[payer] : m.sum)}</b>
+          </div>
+          <div className="expense-context">
+            <Icon aria-hidden="true"/>{m.title}<span><Users aria-hidden="true"/>Napoli</span>
           </div>
           <label className="payer">
             {w('Bezahlt von', 'Paid by')}
@@ -435,18 +438,22 @@ function FAQ() {
 function Download({ n }) {
   const art = useArtwork()
   const w = useWords()
-  const { t } = useLang()
+  const { root, t } = useLang()
   return (
     <section ref={art} id="download" className="napoli-invitation">
       <div>
+        <img className="download-icon" src="/journal/app.webp" alt="" loading="lazy" width="72" height="72" />
         <h2 className="iphone-heading">
           {t.iphone.heading} <em>{t.iphone.device}</em>
         </h2>
         <p className="lead">{appStoreUrl ? t.iphone.live : t.iphone.description}</p>
         <IPhoneDownload />
+        {!appStoreUrl && <a className="web-try" href={root + 'rechner/'}>
+          {w('Jetzt im Browser aufteilen', 'Split a bill online now')} <ArrowUpRight size={19}/>
+        </a>}
       </div>
       <div className="print sendoff">
-        <Pic n={n} />
+        <img className="postcard-photo" width="900" height="900" src={'/postcards/' + stories[n].sign + '.webp'} loading="lazy" decoding="async" alt="" />
         <em>{w(...stories[n].greeting)}</em>
         <Souvenir n={n} />
       </div>
@@ -472,6 +479,7 @@ export function HomeFooter({ brand }) {
       ['rechner', w('Gruppenrechner', 'Group calculator')],
       ['miete', w('Miete teilen', 'Split rent')],
       ['pro', 'Equa Pro'],
+      ['blog', 'Blog'],
     ],
     [
       w('Kontakt', 'Contact'),
