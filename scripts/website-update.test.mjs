@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { storeListing } from '../src/lib/iphone.js'
+import { storeListing, playListing, storeLinks } from '../src/lib/stores.js'
 import { categories, posts } from '../src/blog.js'
 import { postBodies } from '../src/postBodies.js'
 import { pagePath, route, structuredData } from '../src/lib/seo.js'
@@ -69,5 +69,32 @@ test('All blog blocks have two complete translations and consistent table shapes
         for(const row of data) assert.equal(row.length,headers.length+Number(kind==='compare'),id)
       }
     }
+  }
+})
+
+test('Comparison logos have a transparent canvas and the four quiz graphics ship together', async () => {
+  const {default: sharp} = await import('sharp')
+  for (const {image} of posts.filter(p=>p.sources)) {
+    const { data, info } = await sharp('public'+image).raw().toBuffer({resolveWithObject:true})
+    assert.equal(info.channels, 4)
+    for (const x of [0,info.width-1]) for (const y of [0,info.height-1]) {
+      assert.equal(data[(y*info.width+x)*4+3],0,image)
+    }
+  }
+  for(const name of ['you','mia','versus','cappuccino']) assert.ok(existsSync('public/duel/'+name+'.svg'))
+})
+
+test('Google Play uses a direct app link and both platforms appear in metadata', () => {
+  const url = 'https://play.google.com/store/apps/details?id=com.example.test'
+  assert.equal(playListing(''), '')
+  assert.equal(playListing(url), url)
+  for (const invalid of [url + '&ref=abc', url.replace('https:', 'http:'), url.replace('.com/', '.com.example.org/'), url.replace('com.example.test', '')]) {
+    assert.throws(() => playListing(invalid))
+  }
+  for (const lang of ['de', 'en']) {
+    assert.ok(existsSync('public/google-play/' + lang + '.png'))
+    const [page] = JSON.parse(structuredData(lang, ''))['@graph']
+    assert.deepEqual(page.about.operatingSystem, ['iOS', 'Android'])
+    assert.deepEqual(page.about.downloadUrl ?? [], storeLinks)
   }
 })

@@ -6,7 +6,7 @@ Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie de
 
 - Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“, der schwarzen Wortmarke und dem Ticket ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
 - Das Gleichheitszeichen gehört zum Markenkern. Das aktuelle Logo bleibt schwarz auf Hell und weiß auf Dunkel. Freiraum mindestens eine halbe Buchstabenhöhe. Unter 76 px Breite nur das Signet verwenden.
-- Das schwarze Original-Badge von Apple steht im Titelbild und im Abschlussblock. Die unveränderten deutschen und englischen SVGs liegen in `public/app-store`. Vor dem Start steht „Bald verfügbar“ daneben. Das obere Badge führt zu `#download`. Nach dem Eintragen der geprüften App-Store-Adresse in `src/lib/iphone.js` verlinken beide Badges direkt zu Apple. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
+- App Store und Google Play stehen im Titelbild und im Abschlussblock nebeneinander, optisch gleich hoch. Die Originaldateien liegen für Deutsch und Englisch in `public/app-store` und `public/google-play`. Vor dem Start steht „Bald verfügbar“ unter dem Paar. Oben führt es zu `#download`. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
 
 ## Farben
 
@@ -32,7 +32,7 @@ Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobi
 
 ## Startseite · Ein Jahr zu viert
 
-Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, Stimmen aus dem Pilottest, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, das Quizduell, Stimmen aus dem Pilottest, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
 
 | Folge | Ort | Thema | Musik | Sticker |
 |---|---|---|---|---|
@@ -61,11 +61,13 @@ Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören p
 
 - Für jede neue Geschichte eine eigene Szene gestalten. Ort, Personen und Gegenstände folgen dem Inhalt. Logo, Schrift, Farben und die freigegebene Adria-Aufnahme bleiben konstant.
 - Blogmotive und Pro-Illustrationen liegen unter `public/journal`. Die vier Abschlussfotos unter `public/postcards` sind eigenständige Aufnahmen pro Ort. Die Linkvorschauen entstehen beim Build.
-- Erst nach Prüfung des öffentlichen Equa-Eintrags die URL in `src/lib/iphone.js` bei `storeListing` setzen. Danach neu bauen und beide Downloadlinks auf Deutsch und Englisch prüfen. Bis dahin bleibt der Webrechner erreichbar.
+- Die bestätigten öffentlichen Store-URLs in `src/lib/stores.js` für Apple und Google getrennt setzen. Danach neu bauen und auf Deutsch und Englisch prüfen. Bis beide Links bereit sind, bleibt der Webrechner im Downloadbereich erreichbar.
 - Das Equa Journal nutzt dieselbe Kopfzeile, Seitenbreite, Grundschrift und blaue Akzentschrift wie die übrigen Seiten. Die Lesespalte ist auf 780 px begrenzt. Die Übersicht kombiniert eine große Titelillustration mit kurzen Lesetipps und einem durchsuchbaren Archiv.
 - Für einen neuen Beitrag in `src/blog.js` Datum, beide Sprachfassungen, Alt-Texte, Rechner und ggf. Anbieterquelle pflegen. Die Absätze und Rechentabellen gehören in `src/postBodies.js`. Die kleinen Vorschauen entstehen beim Build. Vergleiche am konkreten Beispiel erklären und auf aktuelle Originalquellen verweisen.
 
 ## Journal, Bon und Quiz
+- Das Hauptmenü enthält Die App, Equa Pro und Blog. Die Links zum Quizduell, Gruppenchat und den Erfahrungen stehen im Footer der Startseite.
+- Vergleichsbilder im Journal zeigen die zwei Logos und „vs.“ auf transparenter Fläche. Für die Linkvorschau sorgt eine neutrale Papierfläche auch im Dunkelmodus für lesbare Logos.
 - Vergleiche nennen den geprüften Produktumfang, die Grenzen und den Stand. Mehrere Originalquellen in `sources` eintragen. Artikel und strukturierte Daten verwenden dieselben Links. Die Vergleichsbilder mit den offiziellen App-Symbolen und das Pokalmotiv lassen sich mit `node scripts/journal/covers.mjs` neu erzeugen.
 - Die Pro-Demo ordnet jeden Bonposten genau einer Person zu. Ziehen und Antippen bleiben gleichwertig nutzbar. Änderungen am Beispiel auch im Scannerartikel nachziehen.
 - Das Quiz auf der Website ist eine lokale Proberunde mit simulierter Gegnerin. Es ändert keine Salden. Die Regeln der App sind im App-Projekt unter `docs/QUIZ.md` dokumentiert.

@@ -12,9 +12,11 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 
 // Each story gets its own link preview, including in messaging apps that only support PNG.
 await mkdir('dist/media/journal', { recursive: true })
-for (const { slug, image } of [...posts, { slug: 'pro', image: '/journal/pro.webp' }]) {
+for (const { slug, image, sources } of [...posts, { slug: 'pro', image: '/journal/pro.webp' }]) {
   const scanner = slug === 'belegscanner'
   const card = sharp(scanner ? 'public/journal/scanner.webp' : 'public' + image).resize(1200, 630)
+  // The black signet needs a neutral surface in dark messaging clients.
+  if (sources) card.flatten({background:'#fafaf6'})
   if (scanner) {
     const receipt = await sharp('public' + image).resize({ height: 560 }).rotate(-5, { background: 'transparent' }).png().toBuffer()
     card.composite([{ input: receipt }])

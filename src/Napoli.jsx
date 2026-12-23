@@ -21,8 +21,8 @@ import {
   Send,
 } from 'lucide-react'
 import { useLang } from './LanguageContext'
-import { IPhoneDownload } from './components/IPhoneDownload'
-import { appStoreUrl } from './lib/iphone'
+import { StoreBadges } from './components/StoreBadges'
+import { releaseText, storeLinks } from './lib/stores'
 import { allocate } from './settle'
 import { pages } from './pages'
 import './napoli.css'
@@ -371,17 +371,12 @@ function FAQ() {
       w('WG-Einkauf aufteilen', 'Split a grocery receipt'),
     ],
     [
-      appStoreUrl
+      storeLinks.length
         ? w('Wo kann ich die App laden?', 'Where can I download Equa?')
         : w('Wann kann ich die App laden?', 'When can I download Equa?'),
-      appStoreUrl
-        ? w('Equa gibt es für dein iPhone im App Store.', 'Get Equa for iPhone on the App Store.')
-        : w(
-            'Equa kommt zuerst fürs iPhone. Einen festen Starttermin gibt es noch nicht.',
-            'Equa is coming to iPhone first. We don’t have a release date yet.',
-          ),
-      appStoreUrl || '#download',
-      appStoreUrl ? w('Jetzt laden', 'Download now') : w('Equa für iPhone', 'Equa for iPhone'),
+      releaseText(w('de', 'en')),
+      '#download',
+      w('Zum Download', 'Download'),
     ],
   ]
   return (
@@ -444,12 +439,12 @@ function Download({ n }) {
     <section ref={art} id="download" className="napoli-invitation">
       <div>
         <img className="download-icon" src="/journal/app.webp" alt="" loading="lazy" width="72" height="72" />
-        <h2 className="iphone-heading">
-          {t.iphone.heading} <em>{t.iphone.device}</em>
+        <h2 className="download-heading">
+          {t.download.heading} <em>{t.download.device}</em>
         </h2>
-        <p className="lead">{appStoreUrl ? t.iphone.live : t.iphone.description}</p>
-        <IPhoneDownload />
-        {!appStoreUrl && <a className="web-try" href={root + 'rechner/'}>
+        <p className="lead">{t.download.description}</p>
+        <StoreBadges />
+        {storeLinks.length < 2 && <a className="web-try" href={root + 'rechner/'}>
           {w('Jetzt im Browser aufteilen', 'Split a bill online now')} <ArrowUpRight size={19}/>
         </a>}
       </div>
@@ -468,6 +463,9 @@ export function HomeFooter({ brand }) {
     [
       w('Entdecken', 'Explore'),
       ['#features', w('Die App', 'The app')],
+      ['#quiz', w('Quizduell', 'Quiz')],
+      ['#how-it-works', w('Gruppenchat', 'Group chat')],
+      ['#testimonials', w('Erfahrungen', 'Reviews')],
       ['reisen', w('Reisekosten', 'Trip expenses')],
       ['restaurant', w('Restaurantrechnung', 'Restaurant bill')],
       ['wg', w('WG-Kosten', 'Household bills')],

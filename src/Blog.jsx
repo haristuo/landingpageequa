@@ -10,7 +10,7 @@ import './blog.css'
 function Cover({ post, l, eager }) {
   const scan = post.slug === 'belegscanner'
   return (
-    <div className={'story-cover story-' + post.slug} aria-hidden={eager ? undefined : true}>
+    <div className={'story-cover story-' + post.slug + (post.sources ? ' story-logos' : '')} aria-hidden={eager ? undefined : true}>
       {scan && (
         <b>
           {l ? 'Receipt' : 'Beleg'}

@@ -709,12 +709,8 @@ footer .brand img {
     color: #075abb;
   }
 }
-@media(min-width:1051px) and (max-width:1270px) {
-  .page .bar nav {gap:20px;left:47%}
-}
 @media (max-width: 1050px) {
   .bar nav {
-    left: 46%;
     gap: 19px;
     font-size: 14px;
   }
@@ -1784,4 +1780,3 @@ footer .brand img {
     max-width: none;
   }
 }
-@media(min-width:901px) and (max-width:1000px){.page .bar nav {left:44%;gap:13px}}

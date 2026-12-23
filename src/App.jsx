@@ -1,6 +1,5 @@
-import { appStoreUrl } from './lib/iphone'
 import { Statistics } from './components/Statistics'
-import { IPhoneDownload } from './components/IPhoneDownload'
+import { StoreBadges } from './components/StoreBadges'
 import { openingStory, stories } from './seasons'
 import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -25,7 +24,7 @@ function Brand() {
 function Header({ sub }) {
   const { t, lang, toggleLang, root, alternate } = useLang()
   const de = lang === 'de'
-  const download = appStoreUrl || (sub ? root : '') + '#download'
+  const download = (sub ? root : '') + '#download'
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
   const header = useRef(null)
@@ -70,14 +69,7 @@ function Header({ sub }) {
           {de ? 'Die App' : 'The app'}
         </a>
         <a onClick={close} href={root + 'pro/'}>Equa Pro</a>
-        <a onClick={close} href={(sub ? root : '') + '#quiz'}>{de ? 'Quizduell' : 'Quiz'}</a>
         <a onClick={close} href={root + 'blog/'}>Blog</a>
-        <a onClick={close} href={(sub ? root : '') + '#how-it-works'}>
-          {de ? 'Gruppenchat' : 'Group chat'}
-        </a>
-        <a onClick={close} href={(sub ? root : '') + '#testimonials'}>
-          {t.nav.testimonials}
-        </a>
       </nav>
       <div className="tools">
         <a
@@ -91,7 +83,7 @@ function Header({ sub }) {
           {de ? 'EN' : 'DE'}
         </a>
         <a className="pill dark" onClick={close} href={download}>
-          {appStoreUrl ? 'Download' : t.iphone.nav}
+          {t.download.nav}
           <ArrowDown size={18} />
         </a>
         <button
@@ -129,7 +121,7 @@ function Hero({ onDinner }) {
             ? 'Gemeinsame Ausgaben einfach teilen. Im Urlaub, in der WG und mit Freunden.'
             : 'Split shared expenses with friends, on holiday and at home.'}
         </p>
-        <IPhoneDownload intro />
+        <StoreBadges intro />
       </div>
       <a className="ticket" href="#how-it-works" onClick={onDinner}>
         <span aria-hidden="true" className="ticket-photo quadrant q1" />

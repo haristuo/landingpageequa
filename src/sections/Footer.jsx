@@ -29,7 +29,7 @@ export function Footer() {
               {t.footer.testimonials}
             </a>
             <a href="#hero" className="text-sm text-[#3d4446] hover:text-[#059669] transition-colors">
-              {t.iphone.nav}
+              {t.download.nav}
             </a>
           </nav>
         </div>

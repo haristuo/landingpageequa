@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs><clipPath id="crop"><circle cx="80" cy="80" r="80"/></clipPath></defs>
+  <g clip-path="url(#crop)" stroke="#141928" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#a4ffdc" stroke="none" d="M0 0h160v160H0z"/>
+    <path fill="#075abb" d="M9 167q8-30 47-42l35-2q35 4 54 44z"/>
+    <path stroke="white" fill="none" stroke-width="9" d="M30 143q46 25 99-2"/>
+    <path fill="#f3a570" d="M60 99l-5 27q24 25 48 2l-13-28z"/>
+    <path fill="#141928" d="M59 106q12 19 39 15l-9-24z"/>
+    <path fill="#f7ae7a" d="M46 66C46 24 110 21 117 62l4 15 9 10q3 6-9 9c-1 35-48 24-59 8L51 91z"/>
+    <ellipse cx="92" cy="88" rx="12" ry="7" stroke="none" fill="#ef855d"/>
+    <path fill="#141928" d="M52 99Q39 104 38 91T27 72q-13-7-2-22-9-19 15-24 0-19 23-13Q78-2 91 15q18-10 24 10 18 2 13 17t-25 9Q94 66 78 54 65 54 62 82Z"/>
+    <path fill="none" stroke="#52596b" d="M36 49q-1-12 14-13m4-8q6-9 17-5m30 7q3-4 9 2"/>
+    <path fill="#f7ae7a" d="M64 83q-14-19-21-5t17 20"/>
+    <path fill="none" d="M51 83l6 5m26-21q7-6 15-2m10-4q5-2 9 2"/>
+    <path d="M95 75v4m20-7v4" stroke-width="6"/>
+    <path fill="white" d="M85 95q10 3 23-1-4 12-14 10-6-1-9-9Z"/>
+    <circle cx="52" cy="97" r="4" fill="#ffda59" stroke-width="2"/>
+    <path fill="none" d="M45 131q25 34 66 1" />
+  </g>
+</svg>

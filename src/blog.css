@@ -170,3 +170,18 @@
   .journal-article table {font-size:14px}
   .journal-article :is(th,td) {padding-inline:1.2%}
 }
+
+/* Transparent comparison artwork sits directly on the journal paper. */
+.journal .story-logos img {object-fit:contain}
+.journal-article>.story-logos {max-width:750px;margin:auto;aspect-ratio:3/1}
+.journal-feature.journal-poster:has(.story-logos) {background:transparent;color:var(--ink);border-radius:0}
+.journal-poster:has(.story-logos) .journal-label {color:var(--blue)}
+.journal-poster:has(.story-logos)>div:nth-child(2) {padding-left:0}
+.journal-feature.journal-poster .story-logos {min-height:clamp(125px,16vw,270px)}
+.journal-row .story-logos img {object-fit:cover}
+.journal-row .story-logos,.journal-archive .journal-row .story-logos {aspect-ratio:2.05}
+@media(max-width:820px) {
+  .journal-article>.story-logos {aspect-ratio:2.4}
+  .journal-feature.journal-poster:has(.story-logos) {min-height:0}
+  .journal-feature.journal-poster .story-logos {aspect-ratio:2.8}
+}

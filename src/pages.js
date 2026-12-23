@@ -76,8 +76,8 @@ export const pages = {
     ['FAQ & Hilfe', 'FAQ & help'],
     ['Noch |Fragen?', 'Any |questions?'],
     [
-      'Wie startest du eine Abrechnung, wohin geht der letzte Cent und wie teilst du das Ergebnis? Hier findest du Hilfe zu den Equa-Rechnern und zur iPhone-App.',
-      'Learn how to split a bill in Equa, check rounding, share your results and contact support. Find out what works in the browser and what’s coming to iPhone.',
+      'Wie startest du eine Abrechnung, wohin geht der letzte Cent und wie teilst du das Ergebnis? Hier findest du Hilfe zu den Equa-Rechnern und zur App für iPhone und Android.',
+      'Learn how to split a bill in Equa, check rounding, share your results and contact support. Find out what works in the browser and what’s coming to iPhone and Android.',
     ],
   ],
   pro: [

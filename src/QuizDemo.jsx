@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, RotateCcw, Trophy } from 'lucide-react'
+import { ArrowRight, RotateCcw, Trophy, Timer, Check, X } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import './quiz-demo.css'
 
@@ -46,7 +46,7 @@ export function QuizDemo({ article = false }) {
   const deadline = useRef(0)
   const panel = useRef(null)
   const active = round >= 0 && round < questions.length
-  const answered = answers.length > round
+  const answered = active && answers.length > round
   const mine = answers.filter((value, i) => value === questions[i][2]).length
   const mia = questions.slice(0, answers.length).filter((q) => q[2] === q[3]).length
   const [title, options, correct] = questions[round] || []
@@ -60,36 +60,82 @@ export function QuizDemo({ article = false }) {
     }, 200)
     return () => clearInterval(tick)
   }, [round, active, answered, timed])
+  const t = (de, en) => (l ? en : de)
+  const won = mine > mia
+  const intro = round < 0
+  const done = !intro && !active
+  const last = round === questions.length - 1
+  const selected = answers[round]
   function advance(to) {
     if (to < 1) setAnswers([])
     setRound(to)
     setSeconds(20)
     deadline.current = Date.now() + 20000
     panel.current.focus({ preventScroll: true })
-    if (window.innerWidth < 900) panel.current.scrollIntoView({ block: 'center' })
+    if (to === 0)
+      requestAnimationFrame(() => {
+        if (!panel.current) return
+        const box = panel.current.getBoundingClientRect()
+        if (box.bottom > window.innerHeight || box.top < 0)
+          panel.current.scrollIntoView({ block: 'center', behavior: 'instant' })
+      })
   }
   function answer(i, now) {
     const value = timed && now >= deadline.current ? -1 : i
     setAnswers((a) => (a.length === round ? [...a, value] : a))
   }
+  function player(isMia) {
+    const name = isMia ? 'Mia' : t('Du', 'You')
+    const leader = done && (isMia ? mia > mine : won)
+    return (
+      <div className={'duel-player' + (leader ? ' leader' : '')}>
+        <div>
+          <img
+            src={isMia ? '/duel/mia.svg' : '/duel/you.svg'}
+            width="120"
+            height="120"
+            alt=""
+            fetchPriority="low"
+          />
+          {leader && <Trophy aria-hidden="true" size={30} />}
+        </div>
+        <b>{name}</b>
+        {!intro && (
+          <span className="duel-track" aria-hidden="true">
+            {questions.map((q, i) => (
+              <i
+                key={i}
+                className={
+                  i >= answers.length ? '' : (isMia ? q[3] : answers[i]) === q[2] ? 'hit' : 'miss'
+                }
+              />
+            ))}
+          </span>
+        )}
+      </div>
+    )
+  }
   return (
     <section className={'duel' + (article ? ' duel-inline' : '')} id="quiz">
       {!article && (
-        <div>
+        <div className="duel-intro">
           <span className="duel-kicker">
-            <Trophy size={18} /> Equa Pro · {l ? 'Quiz preview' : 'Quizduell · Vorschau'}
+            Equa Pro &nbsp; / &nbsp; {t('Quizduell', 'Quiz challenge')}
           </span>
           <h2>
-            {l ? 'Play for ' : 'Spielen wir um '}
-            <em>{l ? 'coffee?' : 'den Kaffee?'}</em>
+            {t('Wer zahlt', 'Who pays')}
+            <br />
+            <em>{t('den Kaffee?', 'for coffee?')}</em>
+            <img src="/duel/cappuccino.svg" width="118" height="97" fetchPriority="low" alt="" />
           </h2>
           <p>
-            {l
-              ? 'Mia paid for coffee. You owe her €4. If you both agree to play and you win, she waives your share. A draw or a loss leaves it open.'
-              : 'Mia hat den Kaffee bezahlt. Du schuldest ihr 4 €. Wenn ihr beide spielen wollt und du gewinnst, erlässt sie dir deinen Anteil. Bei Gleichstand oder Niederlage bleiben die 4 € offen.'}
+            {t(
+              'Du schuldest Mia 4 €. Gewinnst du das Duell, geht der Kaffee auf sie. Bei Gleichstand oder Niederlage bleiben die 4 € offen.',
+              'Mia covered your €4 coffee. Beat her over four questions and it’s on her. Draw or lose and you still owe her €4.',
+            )}
           </p>
           <a href={root + 'blog/quizduell/'}>
-            {l ? 'How the challenge works' : 'So funktioniert das Duell'} <ArrowRight size={18} />
+            {t('So funktioniert das Duell', 'How the challenge works')} <ArrowRight size={19} />
           </a>
         </div>
       )}
@@ -98,116 +144,151 @@ export function QuizDemo({ article = false }) {
         ref={panel}
         tabIndex={-1}
         role="group"
-        aria-label={l ? 'Quiz demo' : 'Quiz-Demo'}
+        data-phase={intro ? 'start' : active ? 'play' : 'result'}
+        aria-label={t('Quiz-Demo', 'Quiz demo')}
       >
-        <div className="duel-score">
-          <span>{l ? 'You' : 'Du'}</span>
-          <strong>
-            {mine} : {mia}
-          </strong>
-          <span>Mia</span>
+        <div className="duel-ticket">
+          <span>{t('Proberunde', 'Practice round')}</span>
+          <span>{t('Cappuccino · 4,00 €', 'Cappuccino · €4.00')}</span>
         </div>
-        {round < 0 ? (
-          <>
-            <img src="/journal/quizduell.webp" alt="" width="600" height="400" loading="lazy" />
-            <h3>{l ? 'Four questions against Mia' : 'Vier Fragen gegen Mia'}</h3>
-            <label>
-              <input type="checkbox" checked={timed} onChange={() => setTimed(!timed)} />
-              {l ? '20 seconds per question' : '20 Sekunden pro Frage'}
-            </label>
-            <button className="duel-go" onClick={() => advance(0)}>
-              {l ? 'Play a practice round' : 'Proberunde starten'} <ArrowRight size={18} />
-            </button>
-          </>
-        ) : active ? (
-          <>
-            <div className="duel-count">
-              <span>
-                {l ? 'Question' : 'Frage'} {round + 1} / 4
-              </span>
-              {timed && <span>{seconds} s</span>}
-            </div>
-            <h3 aria-live="polite">{title[l]}</h3>
-            <div className="duel-answers">
-              {options.map((_, i) => (
-                <button
-                  key={i}
-                  disabled={answered}
-                  onClick={() => answer(i, Date.now())}
-                  className={
-                    answered ? (i === correct ? 'right' : i === answers[round] ? 'wrong' : '') : ''
-                  }
-                >
-                  {String.fromCharCode(65 + i)} · {label(i)}
-                </button>
-              ))}
-            </div>
-            {answered && (
-              <>
-                <p role="status">
-                  {answers[round] === correct
-                    ? l
-                      ? 'Correct!'
-                      : 'Richtig!'
-                    : (answers[round] < 0
-                        ? l
-                          ? 'Time’s up. '
-                          : 'Zeit vorbei. '
-                        : l
-                          ? 'Incorrect. '
-                          : 'Leider falsch. ') +
-                      (l ? 'Answer' : 'Lösung') +
-                      ' ' +
-                      label(correct)}
-                </p>
-                <button className="duel-go" onClick={() => advance(round + 1)}>
-                  {round === 3
-                    ? l
-                      ? 'See result'
-                      : 'Zum Ergebnis'
-                    : l
-                      ? 'Next question'
-                      : 'Nächste Frage'}{' '}
-                  <ArrowRight size={18} />
-                </button>
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            <Trophy size={44} aria-hidden="true" />
-            <h3 aria-live="polite">
-              {mine > mia
-                ? l
-                  ? 'You win!'
-                  : 'Du gewinnst!'
-                : mine === mia
-                  ? l
-                    ? 'A draw'
-                    : 'Unentschieden'
-                  : l
-                    ? 'Mia wins'
-                    : 'Mia gewinnt'}
-            </h3>
-            <p>
-              {mine > mia
-                ? l
-                  ? 'Mia would waive your €4.'
-                  : 'Mia würde dir die 4 € erlassen.'
-                : l
-                  ? 'You would still owe Mia €4.'
-                  : 'Du würdest Mia weiter 4 € schulden.'}
-            </p>
-            <button className="duel-go" onClick={() => advance(-1)}>
-              <RotateCcw size={17} />
-              {l ? 'Play again' : 'Noch mal spielen'}
-            </button>
-          </>
-        )}
+        <div className="duel-score">
+          {player(false)}
+          {intro ? (
+            <img
+              className="duel-vs"
+              src="/duel/versus.svg"
+              width="88"
+              height="88"
+              alt={t('gegen', 'versus')}
+              fetchPriority="low"
+            />
+          ) : (
+            <strong
+              key={mine + '-' + mia}
+              aria-live="polite"
+              aria-label={t('Du ' + mine + ', Mia ' + mia, 'You ' + mine + ', Mia ' + mia)}
+            >
+              {mine} <span>:</span> {mia}
+            </strong>
+          )}
+          {player(true)}
+        </div>
+        <div className="duel-body" key={round}>
+          {intro ? (
+            <>
+              <h3>{t('Vier Fragen gegen Mia', 'Four questions against Mia')}</h3>
+              <label>
+                <Timer size={18} aria-hidden="true" />
+                {t('20 Sekunden pro Frage', '20 seconds per question')}
+                <input type="checkbox" checked={timed} onChange={() => setTimed(!timed)} />
+              </label>
+              <button className="duel-go" onClick={() => advance(0)}>
+                {t('Proberunde starten', 'Play a practice round')} <ArrowRight size={20} />
+              </button>
+            </>
+          ) : active ? (
+            <>
+              <div className="duel-count">
+                <span>
+                  {t('Frage', 'Question')} {round + 1} / {questions.length}
+                </span>
+                {timed && (
+                  <span className={seconds <= 5 ? 'urgent' : ''}>
+                    <Timer size={16} /> {seconds} s
+                  </span>
+                )}
+              </div>
+              {timed && (
+                <div className="duel-time">
+                  <span style={{ width: seconds * 5 + '%' }} className={seconds <= 5 ? 'urgent' : ''} />
+                </div>
+              )}
+              <h3 aria-live="polite">{title[l]}</h3>
+              <div className="duel-answers">
+                {options.map((_, i) => (
+                  <button
+                    key={i}
+                    disabled={answered}
+                    onClick={() => answer(i, Date.now())}
+                    className={answered ? (i === correct ? 'right' : i === selected ? 'wrong' : '') : ''}
+                  >
+                    <span>
+                      {answered && i === correct ? (
+                        <Check size={16} />
+                      ) : answered && i === selected ? (
+                        <X size={16} />
+                      ) : (
+                        String.fromCharCode(65 + i)
+                      )}
+                    </span>
+                    {label(i)}
+                  </button>
+                ))}
+              </div>
+              <div className="duel-feedback" role="status">
+                {answered && (
+                  <>
+                    <b>
+                      {selected === correct
+                        ? t('Richtig!', 'Correct!')
+                        : selected < 0
+                          ? t('Zeit vorbei.', 'Time’s up.')
+                          : t('Leider falsch.', 'Incorrect.')}
+                    </b>
+                    {selected !== correct && (
+                      <span className="sr-only">
+                        {t('Lösung ', 'Answer ')}
+                        {label(correct)}.
+                      </span>
+                    )}
+                    <span>
+                      {t('Mias Tipp', 'Mia chose')} · {label(questions[round][3])}
+                    </span>
+                  </>
+                )}
+              </div>
+              <button className="duel-go" disabled={!answered} onClick={() => advance(round + 1)}>
+                {!answered
+                  ? t('Wähle eine Antwort', 'Choose an answer')
+                  : last
+                    ? t('Zum Ergebnis', 'See result')
+                    : t('Nächste Frage', 'Next question')}
+                {answered && <ArrowRight size={18} />}
+              </button>
+            </>
+          ) : (
+            <>
+              {won && (
+                <div className="duel-confetti" aria-hidden="true">
+                  {Array.from({ length: 18 }, (_, i) => (
+                    <i
+                      key={i}
+                      style={{ left: 4 + ((i * 37) % 92) + '%', animationDelay: (i % 6) * 0.075 + 's' }}
+                    />
+                  ))}
+                </div>
+              )}
+              <h3 aria-live="polite">
+                {won
+                  ? t('Du gewinnst!', 'You win!')
+                  : mine === mia
+                    ? t('Unentschieden', 'A draw')
+                    : t('Mia gewinnt', 'Mia wins')}
+              </h3>
+              <p>
+                {won
+                  ? t('Mia würde dir die 4 € erlassen.', 'Mia would waive your €4.')
+                  : t('Du würdest Mia weiter 4 € schulden.', 'You would still owe Mia €4.')}
+              </p>
+              <button className="duel-go" onClick={() => advance(-1)}>
+                <RotateCcw size={17} />
+                {t('Noch mal spielen', 'Play again')}
+              </button>
+            </>
+          )}
+        </div>
         <small>
-          {l
-            ? 'Demo · Simulated opponent · No real balance'
-            : 'Demo · Mia ist simuliert · Keine echte Buchung'}
+          {t('Mia ist simuliert · Keine echte Buchung', 'Simulated opponent · No real balance')}
         </small>
       </div>
     </section>

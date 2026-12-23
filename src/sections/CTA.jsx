@@ -31,11 +31,11 @@ export function CTA() {
           {t.cta.heading}
         </h2>
         <p className="text-base md:text-lg text-[#3d4446] mb-8">
-          {t.iphone.description}
+          {t.download.description}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
           <Button href="#hero" size="lg" rounded="rounded-xl" variant="primary">
-            {t.iphone.nav}
+            {t.download.nav}
           </Button>
         </div>
         <div className="flex flex-wrap justify-center gap-5 text-sm text-[#3d4446]">

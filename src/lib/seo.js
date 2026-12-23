@@ -1,7 +1,7 @@
 import { blogPages, categories, posts } from '../blog.js'
 import { films } from '../films.js'
 import { library, publicationDate, sources } from '../library.js'
-import { appStoreUrl } from './iphone.js'
+import { storeLinks, releaseText } from './stores.js'
 import { pages, topics } from '../pages.js'
 
 export const origin = 'https://useequa.com'
@@ -53,7 +53,7 @@ const titles = {
   'miete': ['WG-Miete nach Zimmergröße berechnen – Mietrechner | Equa', 'Rent split calculator by room size and shared space – Equa'],
   'ueber-uns': ['Über Equa – Gemeinsame Ausgaben teilen | München', 'About Equa – A bill splitter built in Munich'],
   'hilfe': ['Equa Hilfe – Rechnungen aufteilen und Ergebnisse teilen', 'Equa help – Split bills, settle balances and share results'],
-  'pro': ['Equa Pro – Geplante Funktionen für die iPhone-App', 'Equa Pro – Planned features for the iPhone app'],
+  'pro': ['Equa Pro – Geplante Funktionen für iPhone und Android', 'Equa Pro – Planned features for iPhone and Android'],
   'splitwise-alternative': ['Kostenlose Splitwise-Alternative ohne Anmeldung – Equa', 'Free Splitwise alternative without sign-up – Equa'],
   'tricount-alternative': ['Tricount-Alternative für Reisen ohne Anmeldung – Equa', 'Tricount alternative for trips without sign-up – Equa'],
   'datenschutz': ['Datenschutz bei Equa – Rechner, Website und E-Mails', 'Equa privacy notice – Calculators, website and email'],
@@ -109,12 +109,10 @@ export function structuredData(lang, id) {
       inLanguage: ['de', 'en'], publisher: { '@id': publisher },
     })
     page.about = {
-      '@type': 'MobileApplication', '@id': origin + '/#ios', name: 'Equa',
-      ...(appStoreUrl && { downloadUrl: appStoreUrl }),
-      operatingSystem: 'iOS', applicationCategory: 'FinanceApplication',
-      description: appStoreUrl
-        ? (lang === 'de' ? 'Equa für iPhone ist im App Store erhältlich.' : 'Equa for iPhone is available on the App Store.')
-        : (lang === 'de' ? 'Equa für iPhone ist in Entwicklung.' : 'Equa for iPhone is in development.'),
+      '@type': 'MobileApplication', '@id': origin + '/#app', name: 'Equa',
+      ...(storeLinks.length > 0 && { downloadUrl: storeLinks }),
+      operatingSystem: ['iOS', 'Android'], applicationCategory: 'FinanceApplication',
+      description: releaseText(lang),
       image: origin + '/equa-favicon.png',
     }
   } else {

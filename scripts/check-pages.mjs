@@ -4,7 +4,7 @@ import { readCaptions } from './film-cues.mjs'
 import { calculatorAnswers } from '../src/calculatorAnswers.js'
 import { metadata, pagePath, preview, structuredData } from '../src/lib/seo.js'
 import { guides } from '../src/guides.js'
-import { appStoreUrl } from '../src/lib/iphone.js'
+import { appStoreUrl, googlePlayUrl, storeLinks } from '../src/lib/stores.js'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { library } from '../src/library.js'
@@ -85,13 +85,18 @@ for (const id of ['', ...Object.keys(pages)]) {
     const hero = html.split('class="cover"')[1].split('</section>')[0]
     const download = html.split('id="download"')[1].split('</section>')[0]
     assert.equal(html.match(/class="app-store-badge"/g)?.length, 2)
+    assert.equal(html.match(/class="google-play-badge"/g)?.length, 2)
     for (const section of [hero, download]) {
+      assert.ok(section.includes('src="/google-play/de.png"'))
+      if (googlePlayUrl) assert.ok(section.includes('href="' + googlePlayUrl + '"'))
+      else assert.doesNotMatch(section, /play\.google\.com/)
+
       assert.ok(section.includes('src="/app-store/de.svg"'))
       if (appStoreUrl) {
         assert.equal(new URL(appStoreUrl).origin, 'https://apps.apple.com')
         assert.ok(section.includes('href="' + appStoreUrl + '"'))
       } else {
-        assert.ok(section.includes('Bald verfügbar'))
+        if (!storeLinks.length) assert.ok(section.includes('Bald verfügbar'))
         assert.doesNotMatch(section, /apps\.apple\.com|signup-dialog/)
       }
     }
@@ -174,7 +179,11 @@ for (const lang of ['de', 'en']) {
     }
     for (const target of Object.keys(pages))
       assert.ok(html.includes('href="' + root + target + '/"'), path + ' -> ' + target)
-    if (lang === 'en' && !id) assert.ok((appStoreUrl || html.includes('Coming soon')) && html.includes('Breakfast'))
+    if (lang === 'en' && !id) {
+      assert.ok((storeLinks.length || html.includes('Coming soon')) && html.includes('Breakfast'))
+      assert.equal(html.match(/src="\/google-play\/en.png"/g)?.length, 2)
+      assert.equal(html.match(/src="\/app-store\/en.svg"/g)?.length, 2)
+    }
   }
 }
 

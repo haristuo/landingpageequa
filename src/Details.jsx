@@ -1,7 +1,7 @@
 import { Blog } from './Blog.jsx'
 import { blogPages, categories, posts } from './blog'
 import { Pro } from './Pro'
-import { appStoreUrl } from './lib/iphone'
+import { releaseText } from './lib/stores'
 import { legalContacts } from './legalContacts'
 import { Film } from './Film'
 import { films } from './films'
@@ -22,8 +22,8 @@ const faq = [
     'guests',
     'Brauchen alle ein Konto oder die App?',
     'Does everyone need an account or the app?',
-    appStoreUrl ? 'Nein. Du kannst im Browser ohne Anmeldung rechnen und das Ergebnis teilen. Equa ist auch für iPhone erhältlich.' : 'Nein. Eine Person kann die ganze Gruppe kostenlos im Browser abrechnen und das Ergebnis teilen. Niemand muss sich dafür anmelden. Die iPhone-App ist in Entwicklung. Für Android gibt es noch keinen Starttermin.',
-    appStoreUrl ? 'No. You can split bills and share the result online without signing up. Equa is also available for iPhone.' : 'No. One person can enter the group’s expenses in a browser and share the result for free. Nobody needs to sign up. The iPhone app is in development. There’s no release date for Android yet.',
+    'Nein. Du kannst im Browser ohne Anmeldung rechnen und das Ergebnis teilen. ' + releaseText('de'),
+    'No. You can split bills and share the result online without signing up. ' + releaseText('en'),
   ],
   [
     'start',
@@ -517,8 +517,8 @@ export function Details({ id }) {
                 <h2>{t('Wo finde ich Equa?', 'Where can I find Equa?')}</h2>
                 <p>
                   {t(
-                    'Die Rechner von Equa findest du auf useequa.com. Auf Instagram teilen wir Neuigkeiten zur iOS-App unter ',
-                    'Use Equa on useequa.com. For news about the iOS app follow ',
+                    'Die Rechner von Equa findest du auf useequa.com. Auf Instagram teilen wir Neuigkeiten zur App für iPhone und Android unter ',
+                    'Use Equa on useequa.com. For news about Equa for iPhone and Android follow ',
                   )}
                   <a href="https://www.instagram.com/use.equa/">@use.equa</a>.
                 </p>
@@ -542,8 +542,8 @@ export function Details({ id }) {
               <h2>{t('Wie es weitergeht', 'What’s next')}</h2>
               <p>
                 {t(
-                  'In München arbeiten wir an der iPhone-App. Die Rechner auf useequa.com kannst du schon jetzt kostenlos ohne Konto nutzen. Welche Abrechnung hat euch zuletzt Kopfzerbrechen gemacht?',
-                  'We’re building the iPhone app in Munich. You can already use the calculators on useequa.com for free without an account. Which bill did your group find hardest to split?',
+                  'In München arbeiten wir an der App für iPhone und Android. Die Rechner auf useequa.com kannst du schon jetzt kostenlos ohne Konto nutzen. Welche Abrechnung hat euch zuletzt Kopfzerbrechen gemacht?',
+                  'We’re building Equa for iPhone and Android in Munich. You can already use the calculators on useequa.com for free without an account. Which bill did your group find hardest to split?',
                 )}
               </p>
               <p><a href={root + 'presse/'}>{t('Presse, Logo und Grafiken', 'Press, logo and graphics')}</a></p>
