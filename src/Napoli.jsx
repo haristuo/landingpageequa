@@ -1,3 +1,4 @@
+import { QuizDemo } from './QuizDemo'
 import { Cinema } from './Cinema'
 import { Testimonials } from './sections/Testimonials'
 import { useState, useEffect, useRef } from 'react'
@@ -528,6 +529,7 @@ export function Seasons({ selected, select }) {
         <section ref={art} id="how-it-works" className="evening" tabIndex={-1}>
           <Chat key={selected} n={selected} />
         </section>
+        <QuizDemo />
         <Testimonials />
         <FAQ />
         <Download n={selected} />

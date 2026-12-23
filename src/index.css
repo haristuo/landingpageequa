@@ -1784,3 +1784,4 @@ footer .brand img {
     max-width: none;
   }
 }
+@media(min-width:901px) and (max-width:1000px){.page .bar nav {left:44%;gap:13px}}

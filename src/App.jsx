@@ -70,9 +70,10 @@ function Header({ sub }) {
           {de ? 'Die App' : 'The app'}
         </a>
         <a onClick={close} href={root + 'pro/'}>Equa Pro</a>
+        <a onClick={close} href={(sub ? root : '') + '#quiz'}>{de ? 'Quizduell' : 'Quiz'}</a>
         <a onClick={close} href={root + 'blog/'}>Blog</a>
         <a onClick={close} href={(sub ? root : '') + '#how-it-works'}>
-          {de ? 'Kennst du das?' : 'Sound familiar?'}
+          {de ? 'Gruppenchat' : 'Group chat'}
         </a>
         <a onClick={close} href={(sub ? root : '') + '#testimonials'}>
           {t.nav.testimonials}

@@ -64,3 +64,8 @@ Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören p
 - Erst nach Prüfung des öffentlichen Equa-Eintrags die URL in `src/lib/iphone.js` bei `storeListing` setzen. Danach neu bauen und beide Downloadlinks auf Deutsch und Englisch prüfen. Bis dahin bleibt der Webrechner erreichbar.
 - Das Equa Journal nutzt dieselbe Kopfzeile, Seitenbreite, Grundschrift und blaue Akzentschrift wie die übrigen Seiten. Die Lesespalte ist auf 780 px begrenzt. Die Übersicht kombiniert eine große Titelillustration mit kurzen Lesetipps und einem durchsuchbaren Archiv.
 - Für einen neuen Beitrag in `src/blog.js` Datum, beide Sprachfassungen, Alt-Texte, Rechner und ggf. Anbieterquelle pflegen. Die Absätze und Rechentabellen gehören in `src/postBodies.js`. Die kleinen Vorschauen entstehen beim Build. Vergleiche am konkreten Beispiel erklären und auf aktuelle Originalquellen verweisen.
+
+## Journal, Bon und Quiz
+- Vergleiche nennen den geprüften Produktumfang, die Grenzen und den Stand. Mehrere Originalquellen in `sources` eintragen. Artikel und strukturierte Daten verwenden dieselben Links. Die Vergleichsbilder mit den offiziellen App-Symbolen und das Pokalmotiv lassen sich mit `node scripts/journal/covers.mjs` neu erzeugen.
+- Die Pro-Demo ordnet jeden Bonposten genau einer Person zu. Ziehen und Antippen bleiben gleichwertig nutzbar. Änderungen am Beispiel auch im Scannerartikel nachziehen.
+- Das Quiz auf der Website ist eine lokale Proberunde mit simulierter Gegnerin. Es ändert keine Salden. Die Regeln der App sind im App-Projekt unter `docs/QUIZ.md` dokumentiert.

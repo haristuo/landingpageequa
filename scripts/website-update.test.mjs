@@ -46,9 +46,27 @@ test('Article metadata follows the visible hierarchy, dates and comparison sourc
         ['', 'blog', post.category, post.id].map(id => pagePath(lang,id)))
       assert.equal(page.mainEntity.datePublished,post.published)
       if (post.tag === 'vergleiche') {
-        assert.match(post.source[1], /^https:\/\//)
-        assert.equal(page.mainEntity.citation,post.source[1])
+        assert.ok(post.sources.length >= 2)
+        for (const [url] of post.sources) assert.equal(new URL(url).protocol, 'https:')
+        assert.deepEqual(page.mainEntity.citation,post.sources.map(([url])=>url))
         assert.ok(pages[post.more])
+      }
+    }
+  }
+})
+
+test('All blog blocks have two complete translations and consistent table shapes', () => {
+  assert.deepEqual(Object.keys(postBodies).sort(), posts.map(p=>p.id).sort())
+  for(const {id,sources} of posts) {
+    const blocks = postBodies[id]
+    assert.equal(blocks.filter(row=>row[2]==='compare').length, sources ? 1 : 0)
+    for (const [de,en,kind] of blocks) {
+      if(kind !== 'compare' && kind !== 'table') continue
+      assert.equal(de.length,en.length,id)
+      for(const rows of [de,en]) {
+        const [headers,...data] = rows
+        assert.equal(new Set(data.map(row=>row[0])).size,data.length,id)
+        for(const row of data) assert.equal(row.length,headers.length+Number(kind==='compare'),id)
       }
     }
   }

@@ -212,7 +212,7 @@ for (const lang of ['de', 'en']) {
       const article = page.mainEntity
       assert.ok(html.includes('property="og:type" content="article"'), url)
       assert.ok(html.includes('<time dateTime="' + article.datePublished + '"'), url)
-      if (article.citation) assert.ok(html.includes('href="' + article.citation + '"'), url)
+      for (const citation of article.citation ?? []) assert.ok(html.includes('href="' + citation + '"'), url)
       assert.ok(html.includes('<h1>' + encoded(article.headline) + '</h1>'), url)
     }
     if (id === 'equa-split') assert.equal(page.mainEntity.itemListElement.length, topics.flatMap(([, ids]) => ids).length)

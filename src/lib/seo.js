@@ -154,7 +154,7 @@ export function structuredData(lang, id) {
     page.mainEntity = {
       '@type': 'BlogPosting', '@id': url + '#article', url, datePublished: post.published,
       publisher: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
-      isAccessibleForFree: true, ...(post.source && { citation: post.source[1] }),
+      isAccessibleForFree: true, ...(post.sources && { citation: post.sources.map(([url]) => url) }),
       headline: post.title[l], description, inLanguage: lang,
       mainEntityOfPage: { '@id': page['@id'] }, image: origin + post.image,
       author: { '@type': 'Organization', name: 'Equa', url: origin + '/' },

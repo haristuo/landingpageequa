@@ -147,3 +147,26 @@
 
 .journal-author img {border-radius:8px}
 .journal-feature .story-total {color:var(--ink)}
+.journal-comparison {margin:30px 0;line-height:1.45;color:var(--ink);font-size:clamp(16px,1.3vw,20px)}
+.journal-comparison div {display:grid;grid-template-columns:1fr 1fr;gap:12px 5%;padding:20px 0;border-top:1px solid var(--line)}
+.journal-comparison div:last-child {border-bottom:1px solid var(--line)}
+.journal-comparison dt {grid-column:1/-1;font-size:1.22em;font-weight:700;letter-spacing:-.03em}
+.journal-comparison b {display:block;color:var(--blue);margin-bottom:4px}
+.journal-comparison dd {margin:0;color:#414856}
+.journal-source {margin:42px 0 16px;padding-top:22px;border-top:1px solid var(--line)}
+.journal-article .journal-source h2 {margin:0 0 10px;font-size:23px}
+.journal-source a {display:block;width:fit-content;padding:6px 0;color:var(--blue)}
+.journal-article .reading>h2:first-child {margin-top:0}
+.journal-article .reading>h2,.journal-article h1 {text-wrap:balance}
+.journal-article .reading>.duel {margin-top:28px}
+.journal-poster {display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;padding:0;gap:0;background:#141928;align-items:center}
+.journal-poster::before {display:none}
+.journal-feature.journal-poster .story-cover {position:relative;grid-column:1/-1;align-self:stretch;z-index:0;border-radius:0;min-height:clamp(185px,21vw,440px)}
+.journal-poster>div:nth-child(2) {padding:clamp(20px,2.1vw,36px)}
+.journal-poster h2 {max-width:24ch;font-size:clamp(26px,2.75vw,51px)}
+.journal-poster .journal-arrow {margin-right:clamp(14px,2vw,30px)}
+@media(max-width:540px){
+  .journal-comparison div {grid-template-columns:1fr}
+  .journal-article table {font-size:14px}
+  .journal-article :is(th,td) {padding-inline:1.2%}
+}
