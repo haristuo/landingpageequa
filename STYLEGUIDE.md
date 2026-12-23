@@ -75,4 +75,4 @@ Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören p
 ## Datenschutzeinstellungen
 - „Ablehnen“ und „Zulassen“ bleiben gleich groß und gleich gestaltet. Über das Regler-Symbol und den Footer sind die Einstellungen jederzeit erreichbar.
 - Seitenbesuche und Rechnernutzung erst nach separater Freigabe oder „Zulassen“ zählen. Keine optionale Vorauswahl. Ein Widerruf im Footer wirkt sofort für beide Dienste.
-- Die letzten zehn Entscheidungen bleiben als herunterladbarer Nachweis lokal im Browser. Bei geänderten Zwecken, Empfängern oder wesentlichen Textänderungen die Version in `src/lib/consent.js` erhöhen und beide Sprachfassungen der Datenschutzerklärung prüfen.
+- Nur die letzte Entscheidung gilt 180 Tage und ist lokal im Browser herunterladbar. Abgelaufene Einträge werden bei geöffneter Seite oder beim nächsten Besuch mit Einstellungsbereich entfernt. Bei geänderten Zwecken, Empfängern oder wesentlichen Textänderungen die Version in `src/lib/consent.js` erhöhen und beide Sprachfassungen der Datenschutzerklärung prüfen.

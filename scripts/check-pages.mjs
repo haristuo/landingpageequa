@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 import { library } from '../src/library.js'
 import { pages, topics } from '../src/pages.js'
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-const legalPages = new Set(['impressum', 'datenschutz'])
+const legalPages = new Set(['impressum', 'datenschutz', 'app-datenschutz'])
 const legalNotice = await readFile('dist/impressum/index.html', 'utf8')
 const provider = legalNotice.match(/<span data-nosnippet="">([^<]+)/)?.[1].trim()
 assert.ok(provider, 'Missing provider name in legal notice')
@@ -158,6 +158,15 @@ for (const lang of ['de', 'en']) {
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), path)
     assert.ok(html.includes('property="og:url" content="' + url + '"'), path)
     assert.equal(html.match(/<h1>/g)?.length, 1, path)
+    if (id === 'datenschutz' || id === 'app-datenschutz') {
+      const app = id === 'app-datenschutz'
+      for (const anchor of ['gaeste', 'rechte', 'widerspruch', 'transfers', ...(app ? ['konto-loeschen','folgen','gastlinks'] : ['statistik','konto'])]) {
+        assert.equal(html.split('<h2 id="' + anchor + '">').length, 2, path + '#' + anchor)
+      }
+      assert.equal(html.match(/<h2 id="[^"]+">/g)?.length, app ? 18 : 13, path)
+      assert.ok(html.includes('href="' + (lang === 'de' ? '/' : '/en/') + (app ? 'datenschutz/' : 'app-datenschutz/') + '"'), path)
+      if (app) assert.ok(html.includes('mailto:info@useequa.com?subject='), path)
+    }
     if (legal) {
       assert.ok(html.includes('<meta name="robots" content="noindex,follow"'), path)
       assert.ok(html.includes('<span data-nosnippet="">' + provider), path)

@@ -48,7 +48,7 @@ function PrivacyHeading({ id, labels }) {
   )
 }
 
-export function Statistics() {
+export function Statistics({ quiet = false }) {
   const { lang, root, t } = useLang()
   const labels = t.privacy
   const raw = useSyncExternalStore(subscribe, snapshot, () => null)
@@ -56,7 +56,7 @@ export function Statistics() {
   const latest = history.at(-1)
   const active = latest?.visits || latest?.calculators
   const blocked = raw === 'unavailable'
-  const prompt = raw !== null && !latest && !blocked && raw !== 'declined'
+  const prompt = !quiet && raw !== null && !latest && !blocked && raw !== 'declined'
   const dialog = useRef(null)
   usePageViews(latest?.visits, lang)
 
@@ -103,9 +103,7 @@ export function Statistics() {
       {prompt && (
         <aside className="statistics statistics-prompt" aria-labelledby="privacy-title">
           <PrivacyHeading id="privacy-title" labels={labels} />
-          <p>
-            {labels.question} {policy}
-          </p>
+          <p>{labels.question}</p>
           <div className="privacy-actions">
             <button type="button" onClick={() => choose(false, false)}>
               {labels.decline}
@@ -114,16 +112,20 @@ export function Statistics() {
               {labels.allow}
             </button>
           </div>
-          <button
-            type="button"
-            className="privacy-icon"
-            onClick={openSettings}
-            aria-haspopup="dialog"
-            aria-label={labels.settings}
-            title={labels.settings}
-          >
-            <SlidersHorizontal size={20} aria-hidden="true" />
-          </button>
+          <div className="privacy-links">
+            <button
+              type="button"
+              className="privacy-icon"
+              onClick={openSettings}
+              aria-haspopup="dialog"
+              aria-label={labels.settings}
+              title={labels.settings}
+            >
+              <SlidersHorizontal size={17} aria-hidden="true" />
+              {labels.customise}
+            </button>
+            {policy}
+          </div>
         </aside>
       )}
       <dialog className="privacy-dialog" key={raw} ref={dialog} aria-label={labels.settings}>
@@ -157,6 +159,7 @@ export function Statistics() {
               <p id={'privacy-' + purpose}>{labels[purpose + 'Text']}</p>
             </label>
           ))}
+          <p>{labels.legal}</p>
           <div className="privacy-details">
             {policy}
             {latest && (

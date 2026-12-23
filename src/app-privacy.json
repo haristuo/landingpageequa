@@ -1,0 +1,150 @@
+{
+  "de": [
+    [
+      "Equa für iOS und Android",
+      "Stand 24. Dezember 2026. Diese Hinweise gelten für die Equa-App und für Personen, die an einer Abrechnung als Gast beteiligt sind. Welche Verarbeitung stattfindet, hängt von den angebotenen und von dir genutzten Funktionen ab. Du erreichst uns für alle Datenschutzfragen unter info@useequa.com."
+    ],
+    [
+      "Konto, Anmeldung und Profil",
+      "Für dein Konto brauchen wir E-Mail-Adresse, Nutzername und Konto-ID. Für die Registrierung speichern wir die akzeptierte Fassung der Nutzungsbedingungen mit Zeitpunkt und Kontokennung. Supabase verarbeitet Anmeldungen, Daten und Dateien für uns. Bei der Anmeldung über Apple oder Google erhalten wir eine Anmeldekennung und die von dir freigegebenen Profildaten. Brevo verschickt Konto- und Sicherheitsmails. Ohne die erforderlichen Angaben können wir kein Konto bereitstellen. Grundlage ist Art. 6 Abs. 1 lit. b DSGVO."
+    ],
+    [
+      "Was andere sehen können",
+      "Anzeigename, Profilbild und Zahlungslink sind freiwillig. Andere angemeldete Personen können dein Profil über die Suche finden. Wer den direkten Bildlink hat, kann das Bild sehen. Dein persönlicher QR-Link enthält deine Profil-ID. Wer ihn erhält, kann dir eine Anfrage senden. Bestätigte Freunde und Beteiligte einer von dir erstellten Rechnung können deinen Zahlungslink abrufen. Wir verwenden diese Angaben für die von dir gewählten Profilfunktionen, solange du sie nutzt (Art. 6 Abs. 1 lit. b DSGVO)."
+    ],
+    [
+      "Gemeinsame Ausgaben",
+      "Wir verarbeiten Freundschaften, Gruppen, Ausgaben, Beteiligte, Anteile, Kommentare, Belege und Zahlungsstände, damit ihr gemeinsam abrechnen könnt (Art. 6 Abs. 1 lit. b DSGVO). Mitglieder und Beteiligte sehen die für sie freigegebenen Angaben. Auch andere Gruppenmitglieder können Informationen über dich eintragen. Teile nur erforderliche Daten. Wenn du eine Abrechnung exportierst oder weitergibst, entscheidest du, welche App oder Person eine Kopie erhält."
+    ],
+    [
+      "Gäste ohne Konto",
+      "Wenn du als Gast eingetragen bist, stammen dein Name oder Kürzel, deine Zuordnung zur Gruppe und deine Abrechnungsdaten von der Person, die dich eingetragen hat, oder von anderen Beteiligten. Wir verarbeiten sie im berechtigten Interesse der Beteiligten, gemeinsame Ausgaben nachvollziehbar und richtig aufzuteilen (Art. 6 Abs. 1 lit. f DSGVO). Beteiligte können Angaben zu den gemeinsamen Ausgaben sehen. Du brauchst kein Konto. Für Berichtigung, Löschung oder Widerspruch erreichst du uns unter info@useequa.com."
+    ],
+    [
+      "Gastlinks und Freigabe",
+      "Mit dem vollständigen Gastlink kann jeder bis zu sieben Tage lang freigegebene Ausgabentitel, Daten, Anteile und Zahlungsstände dieses Gasts lesen, auch nach einer Weiterleitung. Beim Öffnen wird der Zugriffsschlüssel zur Prüfung an Supabase übermittelt. Wer den Link erstellt hat, kann ihn vorher sperren. Der Ablauf beendet den Zugriff über diesen Link. Die zugrunde liegenden Ausgaben können für die Abrechnung länger benötigt werden. Informiere Gäste vor der Freigabe und sende den Link nur der vorgesehenen Person."
+    ],
+    [
+      "Belege und Kamera",
+      "Bei einem Scan überträgt Equa das ausgewählte Belegbild über Supabase an Microsoft Azure Document Intelligence, um Posten und Preise zu erkennen. Microsoft nennt für Eingaben und Ergebnisse eine vorübergehende Speicherung von 24 Stunden. Ein separat gespeicherter Beleg bleibt Teil der Ausgabe. Wir verarbeiten den Scan auf deine Anforderung (Art. 6 Abs. 1 lit. b DSGVO). Für Missbrauchsschutz und Nutzungsgrenzen zählen wir Aufträge und halten die Auftragskennung für den Abruf vor (Art. 6 Abs. 1 lit. f DSGVO). Decke unnötige Angaben ab. Du kannst Beträge auch manuell eintragen und Geräteberechtigungen in den Systemeinstellungen ändern."
+    ],
+    [
+      "Quizduelle und Zahlungsstände",
+      "Für ein vereinbartes Duell verknüpfen wir beide Konten mit dem betroffenen Anteil, den Antworten, Zeitpunkten und dem Ergebnis. Das Ergebnis kann den Zahlungsstand dieses Anteils nach den Spielregeln ändern. Equa überweist kein Geld. Die Daten dienen der Durchführung und Nachvollziehbarkeit der gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Bei einem falschen Ergebnis kannst du uns um Prüfung bitten."
+    ],
+    [
+      "Käufe und Equa Pro",
+      "Wenn du den Apple-Kaufbereich auf iOS nutzt, verarbeitet RevenueCat eine zufällige Kundenkennung und Angaben zu Apple-Käufen. Wir ordnen die Kennung deinem Konto zu und speichern Tarif und Gültigkeit für Prüfung und Wiederherstellung des Zugangs (Art. 6 Abs. 1 lit. b DSGVO). Der Store wickelt die Zahlung nach seinen eigenen Bedingungen ab. Kaufnachweise bleiben so lange erhalten, wie sie für den Zugang, die Wiederherstellung oder gesetzliche Aufbewahrungspflichten nötig sind (Art. 6 Abs. 1 lit. c DSGVO)."
+    ],
+    [
+      "Benachrichtigungen und E-Mails",
+      "Wir speichern, ob du den Hinweis zur ersten gemeinsamen Ausgabe schon erhalten hast. Für aktivierte Push-Mitteilungen nutzen wir einen Gerätetoken, Expo und den Push-Dienst von Apple oder Google. Du kannst Push im Profil und am Gerät deaktivieren. Freiwillige Tipps und Feedback-Anfragen per E-Mail kannst du im Profil getrennt abwählen. Der Versand erfolgt über Brevo. Grundlage für optionale Mitteilungen ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sicherheits- und Kontomails bleiben davon unabhängig."
+    ],
+    [
+      "Gerätespeicher und Schutz deines Kontos",
+      "Für die Anmeldung und Wiederherstellung speichern wir Sitzungsdaten und Prüfwerte im geschützten Gerätespeicher. Eine zufällige Kennung je Konto und Installation hilft, neue Anmeldungen zu erkennen. Einstellungen wie die Sprache können lokal gespeichert werden. Erforderliche Zugriffe dienen den angeforderten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG). Wir verarbeiten technische Anfragedaten wie IP-Adresse und Zeitpunkt für den Betrieb und zum Schutz vor Missbrauch (Art. 6 Abs. 1 lit. b und f DSGVO). Inaktive Gerätezuordnungen sind nach 180 Tagen ohne Nutzung zur Bereinigung vorgesehen."
+    ],
+    [
+      "Technische Fehler",
+      "In App-Versionen mit aktiver Fehlerdiagnose verarbeitet Sentry technische Angaben zu JavaScript-Fehlern wie Fehlertyp, App-Version und betroffene Programmstelle. Vor dem Versand werden Nachrichtentext und persönliche Dateipfade entfernt. Unser berechtigtes Interesse ist, Fehler einzugrenzen und die App stabil zu halten (Art. 6 Abs. 1 lit. f DSGVO). Maßgeblich für die Aufbewahrung sind die Dauer der Fehleranalyse und die Protokollfristen des Dienstes."
+    ],
+    [
+      "Support und Aufbewahrung",
+      "Bei Supportanfragen verarbeiten wir Nachricht, Konto-ID, E-Mail-Adresse und Vorgangsnummer für die Bearbeitung über Supabase, Brevo und unser Postfach bei united-domains. Grundlage ist die Vertragsdurchführung oder bei sonstigen Fragen unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. b oder f DSGVO). Der Datenbankeintrag ist nach 90 Tagen oder bei früherer Kontolöschung zur Löschung vorgesehen. Im Postfach gilt die Dauer der Bearbeitung einschließlich nötiger Rückfragen und gesetzlicher Aufbewahrungspflichten. Versandaufträge sind nach 45 Tagen zur Bereinigung vorgesehen."
+    ],
+    [
+      "Konto und Daten löschen",
+      "Öffne in Equa dein Profil, tippe auf „Profil löschen“ und bestätige mit „Endgültig löschen“. Alternativ kannst du die Löschung über info@useequa.com anfordern. Schreibe möglichst von deiner Konto-Adresse. Wir prüfen deine Berechtigung. Sende kein Passwort und keinen Anmeldecode. Dein Zugang und deine persönlichen Dateien werden gelöscht. Kündige Store-Abos zusätzlich im jeweiligen Store."
+    ],
+    [
+      "Was nach der Löschung bleibt",
+      "Wir halten Kontodaten grundsätzlich für die Dauer des Kontos vor. Gemeinsame Abrechnungen bleiben mit einer technischen Kennung unter „Gelöschtes Konto“ erhalten, damit andere Beteiligte ihre Anteile weiter nachvollziehen und abrechnen können. Gruppen werden nach Möglichkeit übertragen. Grundlage für verbleibende Daten ist das berechtigte Interesse an nachvollziehbaren gemeinsamen Abrechnungen (Art. 6 Abs. 1 lit. f DSGVO). Für offene Ansprüche oder gesetzliche Pflichten können erforderliche Nachweise bis zur Klärung oder bis zum Ablauf der maßgeblichen Frist verbleiben. Sicherungskopien laufen nach dem jeweiligen Sicherungszyklus aus."
+    ],
+    [
+      "Verarbeitung außerhalb des EWR",
+      "Bei Supabase, Microsoft, Brevo, Expo, Apple, Google, Sentry und RevenueCat sind je nach Funktion Verarbeitungen oder Supportzugriffe außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, möglich. Für erfasste Empfänger gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), in den USA nur bei gültiger Zertifizierung für die jeweilige Verarbeitung. Andernfalls kommen insbesondere EU-Standardvertragsklauseln und bei Bedarf ergänzende Maßnahmen nach Art. 46 DSGVO in Betracht. Auskunft zur konkreten Übermittlung und eine Kopie der geltenden Garantien erhältst du über info@useequa.com."
+    ],
+    [
+      "Einwilligung und deine Rechte",
+      "Du kannst deine Einwilligung jederzeit für die Zukunft widerrufen, in den jeweiligen Einstellungen oder über info@useequa.com. Die Rechtmäßigkeit der vorherigen Verarbeitung bleibt unberührt. Du kannst unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa an deinem Wohn- oder Arbeitsort."
+    ],
+    [
+      "Dein Widerspruchsrecht",
+      "Bei einer Verarbeitung aufgrund berechtigter Interessen kannst du jederzeit aus Gründen deiner besonderen Situation widersprechen. Wir beenden die Verarbeitung, sofern keine zwingenden überwiegenden Gründe vorliegen oder wir die Daten für Rechtsansprüche benötigen. Direktwerbung kannst du jederzeit ohne Begründung widersprechen. Schreibe dazu an info@useequa.com."
+    ]
+  ],
+  "en": [
+    [
+      "Equa for iOS and Android",
+      "Updated 24 December 2026. This notice covers the Equa app and people included in a bill as guests. Processing depends on the features available to you and which ones you use. For privacy questions, contact info@useequa.com."
+    ],
+    [
+      "Account, sign-in and profile",
+      "We need your email address, username and account ID to provide an account. When you register, we record the terms version you accepted, the time and your account ID. Supabase processes sign-ins, data and files for us. If you sign in with Apple or Google, we receive an identifier and the profile information you authorise. Brevo delivers account and security emails. Without the required details we cannot provide an account. Our basis is performance of the contract under Art. 6(1)(b) GDPR."
+    ],
+    [
+      "What others can see",
+      "Display name, profile photo and payment link are optional. Signed-in users can find your profile in search. Anyone with the direct photo link can view the image. Your personal QR link contains your profile ID and lets its recipient send a friend request. Confirmed friends and participants in bills you created can access your payment link. We use these details for the profile features you choose while you use them (Art. 6(1)(b) GDPR)."
+    ],
+    [
+      "Shared expenses",
+      "We process friendships, groups, expenses, participants, shares, comments, receipts and payment status so you can settle bills together (Art. 6(1)(b) GDPR). Members and participants can see information shared with them. Other group members can also enter information about you. Share only necessary details. When exporting or sharing a statement, you decide which app or person receives a copy."
+    ],
+    [
+      "Guests without an account",
+      "If you are listed as a guest, your name or alias, group association and bill details come from the person who added you or other participants. We process them for the participants’ legitimate interest in a clear, accurate split of shared expenses (Art. 6(1)(f) GDPR). Participants can see shared expense details. No account is required. To request correction, erasure or object, contact info@useequa.com."
+    ],
+    [
+      "Guest links and access",
+      "Anyone with the full guest link can view the guest’s shared expense titles, dates, shares and payment status for up to seven days, including if forwarded. Opening it sends an access token to Supabase for verification. The creator can revoke it earlier. Expiry ends access through that link. The underlying expenses may still be needed to settle the bill. Inform guests before sharing and send the link only to its intended recipient."
+    ],
+    [
+      "Receipts and camera",
+      "When you scan a receipt, Equa sends the selected image through Supabase to Microsoft Azure Document Intelligence to recognise items and prices. Microsoft describes temporary storage of input and results for 24 hours. An attachment saved separately remains part of the expense. We process scans at your request (Art. 6(1)(b) GDPR). To prevent abuse and enforce usage limits we count jobs and temporarily hold a job reference for retrieval (Art. 6(1)(f) GDPR). Cover unnecessary details. You can enter amounts manually and manage device permissions in system settings."
+    ],
+    [
+      "Quiz duels and balances",
+      "For a duel you agree to, we link both accounts with the share in question, answers, times and result. The outcome can change that share’s payment status under the game rules. Equa does not transfer money. We use the data to run and document the chosen feature (Art. 6(1)(b) GDPR). You may ask us to review an incorrect result."
+    ],
+    [
+      "Purchases and Equa Pro",
+      "When you use the Apple purchase area on iOS, RevenueCat processes a random customer ID and information about Apple purchases. We associate this ID with your account and keep plan and validity details to check and restore access (Art. 6(1)(b) GDPR). The store processes payment under its own terms. Purchase records are retained as needed to provide or restore access and meet statutory record-keeping duties (Art. 6(1)(c) GDPR)."
+    ],
+    [
+      "Notifications and emails",
+      "We remember whether you have received the first shared expense notice. For enabled push notifications we use a device token, Expo and the Apple or Google push service. You can turn push off in your profile and device settings. You can opt out of tips and feedback requests separately in your profile. Brevo delivers these emails. Optional communications rely on your consent (Art. 6(1)(a) GDPR). Account and security emails are separate."
+    ],
+    [
+      "Device storage and account security",
+      "We store session and verification data in protected device storage for sign-in and recovery. A random identifier for each account and installation helps detect new sign-ins. Preferences such as language may be stored locally. Necessary access supports requested features (section 25(2)(2) German TDDDG). We process technical request data such as IP addresses and timestamps to operate and secure the service against misuse (Art. 6(1)(b) and (f) GDPR). Inactive device associations are scheduled for cleanup after 180 days without use."
+    ],
+    [
+      "Technical errors",
+      "In versions with diagnostics enabled, Sentry processes technical details of JavaScript errors, including the error type, app version and affected code location. Message content and personal file paths are removed before transmission. Our legitimate interest is diagnosing errors and keeping the app stable (Art. 6(1)(f) GDPR). Retention depends on the investigation period and the service’s log retention settings."
+    ],
+    [
+      "Support and retention",
+      "For support requests we process the message, account ID, email and ticket number using Supabase, Brevo and our mailbox at united-domains. We do so to fulfil our contract or, for other enquiries, for our legitimate interest in responding (Art. 6(1)(b) or (f) GDPR). The database ticket is scheduled for erasure after 90 days or on earlier account deletion. Mailbox records are kept for handling the request and follow-up, subject to statutory retention. Mail delivery jobs are scheduled for cleanup after 45 days."
+    ],
+    [
+      "Delete your account and data",
+      "Open your Equa profile, tap “Delete profile” and confirm with “Delete permanently”. You can also request deletion at info@useequa.com. If possible, write from your account email. We verify your authority. Never send a password or login code. Your access and personal files will be removed. Cancel store subscriptions separately in the relevant store."
+    ],
+    [
+      "What remains after deletion",
+      "We generally keep account data for the lifetime of the account. Shared statements remain under “Deleted account” with a technical ID so others can understand and settle their shares. We transfer groups where possible. Retaining shared records is based on the participants’ legitimate interest in verifiable accounts (Art. 6(1)(f) GDPR). Evidence necessary for open claims or legal obligations may remain until resolution or the applicable deadline. Backup copies expire according to the relevant backup cycle."
+    ],
+    [
+      "Processing outside the EEA",
+      "Depending on the feature, Supabase, Microsoft, Brevo, Expo, Apple, Google, Sentry and RevenueCat may process data or provide support outside the European Economic Area, including in the US. A European Commission adequacy decision applies to covered recipients (Art. 45 GDPR), in the US only where certification is valid for the processing in question. Otherwise, EU standard contractual clauses and supplementary measures where needed may apply under Art. 46 GDPR. Contact info@useequa.com for information about specific transfers and a copy of applicable safeguards."
+    ],
+    [
+      "Consent and your rights",
+      "You can withdraw consent at any time in the relevant settings or via info@useequa.com. This does not affect the lawfulness of processing before withdrawal. Subject to applicable conditions you may request access, correction, erasure, restriction and portability. You can complain to a data protection authority, for example where you live or work."
+    ],
+    [
+      "Your right to object",
+      "You may object at any time to processing based on legitimate interests for reasons relating to your particular situation. We stop unless compelling overriding grounds apply or processing is needed for legal claims. You can object to direct marketing at any time without giving a reason. Contact info@useequa.com."
+    ]
+  ]
+}

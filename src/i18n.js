@@ -2,12 +2,14 @@ export const translations = {
   de: {
     privacy: {
       prefix: 'Deine', title: 'Privatsphäre',
-      question: 'Dürfen wir Besuche und die Nutzung unserer Rechner zählen, um Equa zu verbessern? Namen und Beträge erfassen wir dabei nicht.',
+      question: 'Dürfen wir mit Vercel Seitenbesuche und mit Supabase die Rechnernutzung zählen, um Equa zu verbessern? Dabei können Gerätedaten ausgelesen und Daten auch in den USA verarbeitet werden. Namen und Beträge bleiben außen vor. Widerruf jederzeit am Seitenende möglich.',
+      customise: 'Einstellungen',
+      legal: 'Freiwillig und jederzeit am Seitenende widerrufbar. Die Einwilligung umfasst die Statistik (Art. 6 Abs. 1 lit. a DSGVO) und, soweit erforderlich, Gerätezugriffe (§ 25 Abs. 1 TDDDG). Verarbeitung auch in den USA möglich. Der Widerruf wirkt für die Zukunft.',
       policy: 'Datenschutz', settings: 'Datenschutzeinstellungen',
       decline: 'Ablehnen', allow: 'Zulassen', save: 'Auswahl speichern', close: 'Schließen',
       withdraw: 'Einwilligung widerrufen', rejectAll: 'Alle ablehnen',
       necessary: 'Notwendig', always: 'Immer aktiv',
-      essentialText: 'Deine Auswahl bleibt in diesem Browser gespeichert. Alle Rechner funktionieren auch ohne Statistik.',
+      essentialText: 'Dieser Browser merkt sich nur deine letzte Wahl für 180 Tage. Alle Rechner funktionieren auch ohne Statistik.',
       visits: 'Seitenbesuche',
       visitsText: 'Vercel Web Analytics zählt Besuche und zeigt uns, welche Seiten und Geräte ihr nutzt.',
       calculators: 'Rechnernutzung',
@@ -115,12 +117,14 @@ export const translations = {
   en: {
     privacy: {
       prefix: 'Your', title: 'privacy',
-      question: 'May we count visits and calculator use to improve Equa? We don’t collect names or amounts for analytics.',
+      question: 'May we use Vercel to count page visits and Supabase to count calculator use to improve Equa? This can involve reading device data and processing data in the US. Names and amounts stay out of analytics. Withdraw anytime at the bottom of the page.',
+      customise: 'Settings',
+      legal: 'Optional. Withdraw at the bottom of the page at any time with effect for the future. Consent covers analytics (GDPR Art. 6(1)(a)) and device access where needed (German TDDDG section 25(1)). Data may be processed in the US.',
       policy: 'Privacy policy', settings: 'Privacy settings',
       decline: 'Decline', allow: 'Allow', save: 'Save choices', close: 'Close',
       withdraw: 'Withdraw consent', rejectAll: 'Reject all',
       necessary: 'Essential', always: 'Always on',
-      essentialText: 'We save your choices in this browser. All calculators work without analytics.',
+      essentialText: 'This browser remembers only your latest choice for 180 days. All calculators work without analytics.',
       visits: 'Page visits',
       visitsText: 'Vercel Web Analytics counts visits and tells us which pages and devices people use.',
       calculators: 'Calculator use',

@@ -2,7 +2,7 @@ import { Blog } from './Blog.jsx'
 import { blogPages, categories, posts } from './blog'
 import { Pro } from './Pro'
 import { releaseText } from './lib/stores'
-import { legalContacts } from './legalContacts'
+import { Legal } from './Legal'
 import { Film } from './Film'
 import { films } from './films'
 import { Press } from './Press'
@@ -185,107 +185,6 @@ export function Directory() {
     </nav>
   )
 }
-function Legal({ privacy, de }) {
-  const contact = legalContacts[privacy ? 'datenschutz' : 'impressum']
-  const t = (a, b) => (de ? a : b)
-  return (
-    <article className="reading">
-      <h2>{privacy ? t('Verantwortlicher', 'Controller') : t('Anbieter', 'Provider')}</h2>
-      <address>
-        <span data-nosnippet="">
-          {contact.name}
-          <br />
-          {contact.street}<br />
-          {contact.city} · {t('Deutschland', 'Germany')}
-        </span>
-        <br />
-        <a href="mailto:info@useequa.com">info@useequa.com</a>
-      </address>
-      {privacy && (
-        <>
-          <h2>{t('Besuch der Website', 'Visiting the site')}</h2>
-          <p>
-            {t(
-              'Vercel stellt diese Website bereit und verarbeitet dafür technische Anfragedaten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserinformationen. Dies dient der Auslieferung, Fehleranalyse und Sicherheit der Website. Grundlage ist unser berechtigtes Interesse an einem stabilen, sicheren Betrieb nach Art. 6 Abs. 1 lit. f DSGVO. Technische Daten werden nur so lange benötigt, wie es für Betrieb und Aufklärung von Störungen erforderlich ist.',
-              'Vercel hosts this site and processes technical requests including IP address, time, requested page and browser information. Our legitimate interest in reliable, secure delivery and troubleshooting is the basis under GDPR Art. 6(1)(f). Technical data is needed only for operations and resolving incidents.',
-            )}
-          </p>
-          <h2 id="statistik">{t('Freiwillige Statistik', 'Optional analytics')}</h2>
-          <p>
-            {t(
-              'Nur mit deiner Einwilligung zählen wir Besuche auf öffentlichen Seiten mit Vercel Web Analytics. Vercel verarbeitet technische Anfragedaten, Seite, Herkunft, ungefähre Region sowie Browser und Gerät. Eine aus Anfragedaten berechnete Kennung unterscheidet Besuche für bis zu 24 Stunden. Der Bericht umfasst bis zu einen Monat. Konto- und Einladungslinks sind ausgeschlossen.',
-              'Only with your consent do we measure visits to public pages using Vercel Web Analytics. Vercel processes technical request data, page, referral source, approximate region, browser and device. An identifier derived from request data distinguishes visits for up to 24 hours. Reports cover up to one month. Account and invitation links are excluded.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Bei eigener Eingabe zählen wir mit Supabase den Start, ein gültiges Ergebnis und den Klick auf Teilen, Kopieren oder WhatsApp. Die Tabelle enthält nur Tageszahlen je Rechner, Sprache und Aktion. Der Dienst verarbeitet für die Verbindung technische Daten wie die IP-Adresse. Wir senden weder Namen noch Beträge, Texte oder Ergebnisse an die Statistik.',
-              'When you enter your own data we count starts, valid results and clicks on Share, Copy or WhatsApp using Supabase. The table stores only daily counts by calculator, language and action. The service processes technical data such as your IP address to handle the connection. We never send names, amounts, text or results to analytics.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Beide Statistiken sind freiwillig. In den Datenschutzeinstellungen am Seitenende kannst du sie einzeln zulassen oder deine Einwilligung jederzeit für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
-              'Both types of analytics are optional. Use the privacy settings at the bottom of the page to allow them separately or withdraw consent at any time for future activity. All calculators work without consent.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Wir speichern deine letzten zehn Entscheidungen nur in diesem Browser (localStorage). Der Nachweis enthält Zeitpunkt, Version des Einwilligungstexts, Sprache und Auswahl. In den Datenschutzeinstellungen kannst du ihn herunterladen. Wenn du die Websitedaten löschst, werden auch diese Einträge gelöscht.',
-              'We store your last ten choices only in this browser (localStorage). Each record includes the time, consent notice version, language and selections. You can download your records in privacy settings. Clearing site data deletes these records.',
-            )}{' '}
-            <a href="#statistics">{t('Zu den Datenschutzeinstellungen', 'Go to privacy settings')}</a>
-          </p>
-          <h2>{t('Rechner und lokaler Speicher', 'Calculators and local storage')}</h2>
-          <p>
-            {t(
-              'Die Berechnung läuft in deinem Browser. Namen und Beträge werden nicht an Equa übermittelt. Beim Kopieren landet das Ergebnis in deiner Zwischenablage. Beim Klick auf WhatsApp wird die Zusammenfassung mit Namen und Beträgen an WhatsApp übergeben. Im Teilen-Menü entscheidest du, welche App die Daten erhält.',
-              'Calculations stay in your browser. Equa does not receive names or amounts. Copy puts results on your clipboard. Clicking WhatsApp passes names and amounts to WhatsApp. In the share menu you choose the receiving app.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Dein Browser merkt sich die gewählte Sprache, bis du die Websitedaten löschst.',
-              'Your browser remembers your language choice until you clear site data.',
-            )}
-          </p>
-          <h2>{t('E-Mails zum App-Start und Produktupdates', 'Launch emails and product updates')}</h2>
-          <p>
-            {t(
-              'Wenn du dich bereits für eine E-Mail zum iOS-Start angemeldet hast, gilt die Anmeldung erst nach Bestätigung über den 24 Stunden gültigen Link. Regelmäßige Equa-Produktupdates erhältst du nur bei gesonderter Einwilligung. Wir speichern bei Supabase deine E-Mail-Adresse, die Sprache, deine Auswahl sowie den Zeitpunkt der Anmeldung und Bestätigung. Grundlage ist Art. 6 Abs. 1 lit. a DSGVO. Die Angabe ist freiwillig und zum Erhalt der jeweiligen E-Mails erforderlich. Die Rechner funktionieren auch ohne Anmeldung.',
-              'If you previously requested an iOS launch email, your signup only takes effect after confirmation through the link sent to you, valid for 24 hours. Regular Equa product updates require separate consent. Supabase stores your email address, language, selection, signup and confirmation times under GDPR Art. 6(1)(a). Providing an email is optional and necessary only to receive the requested messages.',
-            )}
-          </p>
-          <p>
-            {t(
-              'Für den Versand verarbeiten wir deine E-Mail-Adresse über Brevo. Produktupdates kannst du auch über den Abmeldelink in jeder Ausgabe abbestellen. Für die Startinfo speichern wir deine Adresse bis zum Versand, für Produktupdates bis zum Widerruf. Du kannst jede Einwilligung jederzeit per E-Mail widerrufen. Die bisherige Verarbeitung bleibt rechtmäßig. Besteht kein weiterer Speichergrund, löschen wir die Daten.',
-              'We use Brevo to deliver emails to your address. You can also unsubscribe from product updates using the link in each issue. We retain your address for the launch notice until it is sent and for updates until withdrawal. Withdraw either consent at any time by email without affecting past processing. We delete data once there is no further reason for retention.',
-            )}
-          </p>
-          <h2>{t('Kontakt und Dienstleister', 'Contact and providers')}</h2>
-          <p>
-            {t(
-              'Bei Anfragen per E-Mail verarbeiten wir über united-domains deine Adresse und Nachricht zur Beantwortung, bis die Anfrage erledigt ist, vorbehaltlich gesetzlicher Aufbewahrungspflichten. Grundlage ist unser berechtigtes Interesse an der Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Bei internationalen Dienstleistern kann eine Verarbeitung auch außerhalb des EWR, insbesondere in den USA, stattfinden. Informationen zu Empfängern und Garantien findest du bei ',
-              'Email enquiries are processed using united-domains. We use your address and message to respond until the enquiry is resolved, subject to statutory retention. Our basis is our legitimate interest in responding under GDPR Art. 6(1)(f). International providers may process data outside the EEA, including the US. See the providers for recipients and safeguards at ',
-            )}
-            <a href="https://vercel.com/legal/privacy-notice">Vercel</a>,{' '}
-            <a href="https://supabase.com/privacy">Supabase</a>,{' '}
-            <a href="https://www.brevo.com/de/legal/privacypolicy/">Brevo</a> {t('und', 'and')}{' '}
-            <a href="https://www.united-domains.de/unternehmen/datenschutz/">united-domains</a>.
-          </p>
-          <h2>{t('Deine Rechte', 'Your rights')}</h2>
-          <p>
-            {t(
-              'Du kannst unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen. Du kannst aus Gründen deiner besonderen Situation der Verarbeitung aufgrund berechtigter Interessen widersprechen und dich bei einer Datenschutzaufsichtsbehörde beschweren.',
-              'Subject to applicable conditions you may request access, correction, erasure, restriction and portability. You may object to processing based on legitimate interests for reasons relating to your situation and complain to a data protection authority.',
-            )}
-          </p>
-          <a href="mailto:info@useequa.com">info@useequa.com</a>
-        </>
-      )}
-    </article>
-  )
-}
 function HelpQuestions({ t }) {
   useEffect(() => {
     const reveal = () => {
@@ -331,7 +230,7 @@ export function Details({ id }) {
   const hub = id === 'equa-split'
   const food = ['trinkgeldrechner', 'rechnung-im-restaurant', 'klusek-alternative', 'restaurant', 'brunch', 'grillabend', 'lieferdienst', 'geburtstag'].includes(id)
   const calculator = !!example || !!guide,
-    legal = ['datenschutz', 'impressum'].includes(id),
+    legal = ['datenschutz', 'app-datenschutz', 'impressum'].includes(id),
     compare = !entry && id.endsWith('-alternative'),
     split = id.startsWith('splitwise')
   const related = [
@@ -380,7 +279,7 @@ export function Details({ id }) {
         </div>
       </section>
       {legal ? (
-        <Legal de={de} privacy={id === 'datenschutz'} />
+        <Legal de={de} id={id} />
       ) : (
         <>
           {reading && <Reading item={entry} />}

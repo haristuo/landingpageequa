@@ -28,10 +28,6 @@ export function LanguageProvider({ children, path = window.location.pathname }) 
   const privateLink = id === 'friend-qr'
   const [lang, setLang] = useState(() => {
     if (!privateLink || typeof window === 'undefined') return initial
-    try {
-      const stored = localStorage.getItem('equa-lang')
-      if (stored === 'en' || stored === 'de') return stored
-    } catch { /* Storage is optional. */ }
     return navigator.language.startsWith('de') ? 'de' : 'en'
   })
   const next = lang === 'de' ? 'en' : 'de'
@@ -41,7 +37,6 @@ export function LanguageProvider({ children, path = window.location.pathname }) 
       event.preventDefault()
       switchPublicPage(next, id)
     }
-    try { localStorage.setItem('equa-lang', next) } catch { /* Private browsing. */ }
     setLang(next)
   }
   return (

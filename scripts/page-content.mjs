@@ -1,3 +1,5 @@
+import { webPrivacy } from '../src/webPrivacy.js'
+import { appPrivacy } from '../src/appPrivacy.js'
 import { postBodies } from '../src/postBodies.js'
 import { legalContacts } from '../src/legalContacts.js'
 import { fileURLToPath } from 'node:url'
@@ -9,7 +11,7 @@ import { newCalculators } from '../src/newCalculators.js'
 import { films } from '../src/films.js'
 import { readCaptions } from './film-cues.mjs'
 
-const collections = { postBodies, legalContacts, articles, calculatorAnswers, comparisons, guides, newCalculators }
+const collections = { webPrivacy, appPrivacy, postBodies, legalContacts, articles, calculatorAnswers, comparisons, guides, newCalculators }
 const captions = readCaptions()
 
 // Keep both translations for in-place language changes. The other routes

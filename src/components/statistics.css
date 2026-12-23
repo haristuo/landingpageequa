@@ -64,10 +64,10 @@
 }
 /* Allow the footer to scroll clear of the fixed prompt before a decision. */
 .privacy-controls:has(.statistics-prompt) {
-  padding-bottom: min(80dvh, 15rem);
+  padding-bottom: min(80dvh, 25rem);
 }
 .statistics-prompt {
-  width: min(402px, calc(100vw - 32px));
+  width: min(438px, calc(100vw - 32px));
   left: 20px;
   bottom: 20px;
   display: grid;
@@ -282,4 +282,32 @@ label.privacy-option {
   .privacy-controls {
     display: none;
   }
+}
+.statistics-prompt h2 {
+  padding-right: 0;
+}
+.privacy-links,
+.privacy-links .privacy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #074da4;
+  font-weight: 600;
+}
+.privacy-links {
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-block: -5px;
+}
+.privacy-links .privacy-icon {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  padding-inline: 5px;
+  border-radius: 12px;
+}
+.privacy-links a {
+  padding-block: 9px;
 }

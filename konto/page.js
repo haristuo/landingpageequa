@@ -89,6 +89,8 @@ function render() {
   el('#detail').textContent = body
   el('#support').textContent = en ? 'Help' : 'Hilfe'
   el('#legal').textContent = en ? 'Legal notice' : 'Impressum'
+  el('#privacy').href = (en ? '/en/' : '/') + 'datenschutz/#konto'
+  el('#legal').href = (en ? '/en/' : '/') + 'impressum/'
   el('#privacy').textContent = en ? 'Privacy' : 'Datenschutz'
   el('#home').hidden = Boolean(action)
   el('#home').textContent = en ? 'Visit Equa' : 'Zur Equa-Website'

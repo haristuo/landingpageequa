@@ -1,0 +1,29 @@
+.legal-copy {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.legal-copy h2 {
+  scroll-margin-top: 6rem;
+}
+.legal-copy nav {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.legal-copy a {
+  color: #074da4;
+}
+.legal-copy nav:last-child {
+  margin-top: 2rem;
+}
+.legal-copy .right-to-object {
+  background: #eaf3ff;
+  padding: clamp(20px, 4vw, 36px);
+  margin-top: 2.5rem;
+  border-radius: 24px;
+}
+.legal-copy .right-to-object h2 {
+  margin-top: 0;
+}

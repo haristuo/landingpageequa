@@ -20,6 +20,8 @@ function render() {
   el('language').lang = t('en', 'de')
   el('language').textContent = t('EN', 'DE')
   el('language').setAttribute('aria-label', t('English', 'Deutsch'))
+  el('privacy').href = (english ? '/en/' : '/') + 'app-datenschutz/#gaeste'
+  el('legal').href = (english ? '/en/' : '/') + 'impressum/'
   el('privacy').textContent = t('Datenschutz', 'Privacy')
   el('legal').textContent = t('Impressum', 'Legal notice')
   el('heading').querySelector('span').textContent = t('Deine', 'Your')

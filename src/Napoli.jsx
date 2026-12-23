@@ -416,6 +416,7 @@ function FAQ() {
                         'miete',
                         'pro',
                         'datenschutz',
+                        'app-datenschutz',
                         'impressum',
                       ].includes(id),
                   )
@@ -476,6 +477,7 @@ export function HomeFooter({ brand }) {
       'Equa',
       ['ueber-uns', w('Über uns', 'About us')],
       ['hilfe', w('Hilfe', 'Help')],
+      ['app-datenschutz', w('App-Datenschutz', 'App privacy')],
       ['rechner', w('Gruppenrechner', 'Group calculator')],
       ['miete', w('Miete teilen', 'Split rent')],
       ['pro', 'Equa Pro'],

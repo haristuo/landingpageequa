@@ -35,6 +35,7 @@ export function FriendInvite() {
         {id && <a className="pill mint" href={'equa://friend-qr?id=' + id}>{copy.open}<ArrowUpRight size={20} /></a>}
       </main>
       <a className="invite-download" href={root + '#download'}>{t.download.nav} <ArrowUpRight size={17} /></a>
+      <a href={root + 'datenschutz/#konto'}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a>
     </div>
   )
 }

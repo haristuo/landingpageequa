@@ -163,7 +163,7 @@ export default function App({
             <span>{t.footer.copyright}</span>
             <a href="mailto:info@useequa.com">info@useequa.com</a>
             <SocialLinks />
-            <Statistics />
+            <Statistics quiet={['datenschutz', 'app-datenschutz', 'impressum'].includes(id)} />
             <a href="#top" aria-label={de ? 'Nach oben' : 'Back to top'}>
               <ArrowUp size={21} />
             </a>
