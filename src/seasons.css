@@ -50,9 +50,6 @@
   text-transform: uppercase;
   line-height: 1.54;
 }
-.ticket-photo {
-  background-image: url('/responsive/ticket.webp');
-}
 .year .photo {
   background-image: url('./assets/season-photos.webp');
 }

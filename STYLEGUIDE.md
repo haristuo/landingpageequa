@@ -4,7 +4,7 @@ Equa hilft Freunden, gemeinsame Ausgaben zu teilen. Die Website soll sich wie de
 
 ## Was bleibt
 
-- Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“, der schwarzen Wortmarke und dem Ticket ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
+- Der bestehende Einstieg mit dem Sprung ins Meer, „Split. Pay. Done.“ und der schwarzen Wortmarke ist die Referenz. Änderungen daran nur nach ausdrücklichem Wunsch.
 - Das Gleichheitszeichen gehört zum Markenkern. Das aktuelle Logo bleibt schwarz auf Hell und weiß auf Dunkel. Freiraum mindestens eine halbe Buchstabenhöhe. Unter 76 px Breite nur das Signet verwenden.
 - App Store und Google Play stehen im Titelbild und im Abschlussblock nebeneinander, optisch gleich hoch. Die Originaldateien liegen für Deutsch und Englisch in `public/app-store` und `public/google-play`. Vor dem Start steht „Bald verfügbar“ unter dem Paar. Oben führt es zu `#download`. Keine erfundenen Nutzungszahlen, Preise oder Bewertungen.
 
@@ -32,7 +32,7 @@ Fotos zeigen gemeinsame Erlebnisse. Ein Foto pro großer Szene, ein eigener mobi
 
 ## Startseite · Ein Jahr zu viert
 
-Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, das Quizduell, Stimmen aus dem Pilottest, Fragen und der Downloadbereich. Das Ticket zum Wein führt immer nach Neapel. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
+Auf das unveränderte Titelbild folgen die eigenständige Handy-Demo „Ein Tag in Neapel“ mit Frühstück, Bootstour und Abendessen, das Kino, der passende Gruppenchat, das Quizduell, Stimmen aus dem Pilottest, Fragen und der Downloadbereich. Die untere rechte Ecke des Titelbilds bleibt frei. Die Jahreszeiten richten sich nach dem deutschen Kalender, auch bei einer Reise ins Ausland. Die Voreinstellung wechselt im März, Juni, September und Dezember. Die Demo lässt sich mit `/#features` verlinken, der passende Film mit `/?ort=koh-tao#kino`.
 
 | Folge | Ort | Thema | Musik | Sticker |
 |---|---|---|---|---|

@@ -9,7 +9,6 @@ const variants = [
   ['public/equa-wordmark.png', 'wordmark', 400, 96],
   ['public/riviera.webp', 'riviera', 820, 84],
   ['public/segelboot.webp', 'segelboot', 1000, 85],
-  ['src/assets/season-photos.webp', 'ticket', 448, 90],
   ['src/assets/season-photos.webp', 'seasons', 960, 85],
   ['src/assets/napoli-day.webp', 'napoli', 512, 88],
   ['src/assets/napoli-stickers.webp', 'napoli-art', 680, 88],

@@ -1,9 +1,9 @@
 import { Statistics } from './components/Statistics'
 import { StoreBadges } from './components/StoreBadges'
-import { openingStory, stories } from './seasons'
+import { openingStory } from './seasons'
 import { FriendInvite } from './FriendInvite'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowUp, Globe2, MapPin, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Globe2, Menu, X } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { Seasons, HomeFooter } from './Napoli'
 import { SocialLinks } from './components/SocialLinks'
@@ -101,9 +101,8 @@ function Header({ sub }) {
   )
 }
 
-function Hero({ onDinner }) {
+function Hero() {
   const de = useLang().lang === 'de'
-  const dinner = stories[1]
   return (
     <section className="cover">
       <picture>
@@ -123,20 +122,6 @@ function Hero({ onDinner }) {
         </p>
         <StoreBadges intro />
       </div>
-      <a className="ticket" href="#how-it-works" onClick={onDinner}>
-        <span aria-hidden="true" className="ticket-photo quadrant q1" />
-        <span className="ticket-copy">
-          <small>
-            <MapPin size={13} aria-hidden="true" />
-            Napoli · <time>{dinner.time}</time>
-          </small>
-          <b>{dinner.film[de ? 0 : 1]}</b>
-          <span className="sr-only">{de ? 'Zum Gruppenchat' : 'Open group chat'}</span>
-        </span>
-        <span className="ticket-arrow" aria-hidden="true">
-          <ArrowDownRight size={20} />
-        </span>
-      </a>
     </section>
   )
 }
@@ -166,7 +151,7 @@ export default function App({
         <Details id={id} />
       ) : (
         <main>
-          <Hero onDinner={() => setStory(1)} />
+          <Hero />
           <Seasons selected={story} select={setStory} />
         </main>
       )}
