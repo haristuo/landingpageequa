@@ -71,3 +71,8 @@ Die Ortsschilder liegen in `public/filme/orte`. Unter `public/filme/` gehören p
 - Vergleiche nennen den geprüften Produktumfang, die Grenzen und den Stand. Mehrere Originalquellen in `sources` eintragen. Artikel und strukturierte Daten verwenden dieselben Links. Die Vergleichsbilder mit den offiziellen App-Symbolen und das Pokalmotiv lassen sich mit `node scripts/journal/covers.mjs` neu erzeugen.
 - Die Pro-Demo ordnet jeden Bonposten genau einer Person zu. Ziehen und Antippen bleiben gleichwertig nutzbar. Änderungen am Beispiel auch im Scannerartikel nachziehen.
 - Das Quiz auf der Website ist eine lokale Proberunde mit simulierter Gegnerin. Es ändert keine Salden. Die Regeln der App sind im App-Projekt unter `docs/QUIZ.md` dokumentiert.
+
+## Datenschutzeinstellungen
+- „Ablehnen“ und „Zulassen“ bleiben gleich groß und gleich gestaltet. Über das Regler-Symbol und den Footer sind die Einstellungen jederzeit erreichbar.
+- Seitenbesuche und Rechnernutzung erst nach separater Freigabe oder „Zulassen“ zählen. Keine optionale Vorauswahl. Ein Widerruf im Footer wirkt sofort für beide Dienste.
+- Die letzten zehn Entscheidungen bleiben als herunterladbarer Nachweis lokal im Browser. Bei geänderten Zwecken, Empfängern oder wesentlichen Textänderungen die Version in `src/lib/consent.js` erhöhen und beide Sprachfassungen der Datenschutzerklärung prüfen.

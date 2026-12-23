@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { eligible, tools, counterBody, funnel, publicView } from '../src/lib/statistics.js'
+import { policyVersion, preference, preferenceKey, records, saveChoice, snapshot } from '../src/lib/consent.js'
 import { pages } from '../src/pages.js'
 const origin = 'https://useequa.com'
 test('Only public canonical pages on the real host with consent', () => {
@@ -23,11 +24,12 @@ test('Only public canonical pages on the real host with consent', () => {
 test('Analytics rejects custom data and strips fragments', () => {
   globalThis.location = new URL(origin + '/en/miete/#tool')
   globalThis.document = {referrer:''}
-  globalThis.localStorage = {getItem: () => 'yes'}
+  mockStorage()
+  saveChoice('en', true, false)
   assert.equal(publicView({type:'event'}), null)
   assert.deepEqual(publicView({type:'pageview',url:origin+'/secret/', properties:{test:true}}),
     {type:'pageview',url:origin+'/en/miete/'})
-  globalThis.localStorage = {getItem: () => 'no'}
+  saveChoice('en', false, true)
   assert.equal(publicView({type:'pageview'}), null)
 })
 test('Only listed tools, languages and steps enter the RPC', async () => {
@@ -50,4 +52,66 @@ test('No examples, no duplicates, same language until unload', () => {
   assert.deepEqual(calls,[['de','start']])
   f.edit('en');f.share();f.share();f.valid();f.reset();f.edit('en');f.valid()
   assert.deepEqual(calls,[['de','start'],['de','result'],['de','share']])
+})
+
+function mockStorage() {
+  const values = new Map()
+  globalThis.localStorage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key),
+  }
+  globalThis.window = new EventTarget()
+  return values
+}
+
+test('Only explicit choices for each purpose apply, logging is local and bounded', () => {
+  const storage = mockStorage()
+  assert.equal(preference('visits'), 'no')
+  assert.equal(preference('calculators'), 'no')
+  for (const visits of [true, false]) for (const calculators of [true, false]) {
+    saveChoice('de', visits, calculators)
+    assert.equal(preference('calculators'), calculators ? 'yes' : 'no')
+    assert.equal(preference('visits'), visits ? 'yes' : 'no')
+    assert.equal(preference('unknown'), 'no')
+  }
+  const history = records(snapshot())
+  assert.equal(storage.size, 1)
+  assert.equal(history.length, 4)
+  assert.deepEqual(history.at(-1), {
+    time: new Date(history.at(-1).time).toISOString(),
+    version: policyVersion, necessary: true, visits: false, calculators: false, lang: 'de'
+  })
+  for (let i=0; i<12; i++) saveChoice('en', true, true)
+  assert.equal(records(snapshot()).length, 10)
+})
+
+test('Outdated, malformed or missing records cannot grant consent', () => {
+  const storage = mockStorage()
+  storage.set('equa-statistics-v1', 'no')
+  assert.equal(snapshot(), 'declined')
+  storage.set('equa-statistics-v1', 'yes')
+  assert.equal(snapshot(), '')
+  saveChoice('en', true, true)
+  assert.equal(storage.has('equa-statistics-v1'), false)
+  const [valid] = records(snapshot())
+  for(const invalid of [{version:1}, {time:'bad'}, {visits:'true'}, {lang:'XX'}, {necessary:false}]) {
+    storage.set(preferenceKey, JSON.stringify([{...valid,...invalid}]))
+    assert.equal(preference('visits'), 'no')
+    assert.equal(preference('calculators'), 'no')
+  }
+  storage.set(preferenceKey, '{')
+  assert.deepEqual(records(snapshot()), [])
+})
+
+test('If storage fails, do not continue to use an earlier grant', () => {
+  const storage = mockStorage()
+  saveChoice('de', true, true)
+  globalThis.localStorage.setItem = () => { throw new Error('Blocked') }
+  saveChoice('de', false, false)
+  assert.equal(storage.has(preferenceKey), false)
+  assert.equal(preference('visits'), 'no')
+  assert.equal(preference('calculators'), 'no')
+  mockStorage()
+  saveChoice('de', false, false)
 })

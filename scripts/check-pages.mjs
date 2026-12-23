@@ -150,6 +150,9 @@ for (const lang of ['de', 'en']) {
       }
     }
     const legal = legalPages.has(id)
+    assert.equal(html.match(/id="statistics"/g)?.length, 1, path)
+    assert.ok(html.includes(translations[lang].privacy.settings), path)
+    assert.doesNotMatch(html, /<script[^>]+_vercel\/insights/)
     assert.equal(map.includes('<loc>' + url + '</loc>'), !legal, url)
     assert.ok(html.includes('<html lang="' + lang + '">'), path)
     assert.ok(html.includes('rel="canonical" href="' + url + '"'), path)
@@ -159,7 +162,10 @@ for (const lang of ['de', 'en']) {
       assert.ok(html.includes('<meta name="robots" content="noindex,follow"'), path)
       assert.ok(html.includes('<span data-nosnippet="">' + provider), path)
     } else {
-      assert.doesNotMatch(html, /noindex|nosnippet|nofollow" content/i)
+      // Exclude only the privacy controls from snippets, never the public page.
+      const controls = '<div class="privacy-controls" data-nosnippet="">'
+      assert.ok(html.includes(controls), path)
+      assert.doesNotMatch(html.replace(controls, ''), /noindex|nosnippet|nofollow" content/i)
     }
     assert.ok(!(legal ? html.split('</head>')[0] : html).includes(provider), path)
     const title = html.match(/<title>(.+?)<\/title>/)?.[1]

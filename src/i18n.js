@@ -1,5 +1,21 @@
 export const translations = {
   de: {
+    privacy: {
+      prefix: 'Deine', title: 'Privatsphäre',
+      question: 'Dürfen wir Besuche und die Nutzung unserer Rechner zählen, um Equa zu verbessern? Namen und Beträge erfassen wir dabei nicht.',
+      policy: 'Datenschutz', settings: 'Datenschutzeinstellungen',
+      decline: 'Ablehnen', allow: 'Zulassen', save: 'Auswahl speichern', close: 'Schließen',
+      withdraw: 'Einwilligung widerrufen', rejectAll: 'Alle ablehnen',
+      necessary: 'Notwendig', always: 'Immer aktiv',
+      essentialText: 'Deine Auswahl bleibt in diesem Browser gespeichert. Alle Rechner funktionieren auch ohne Statistik.',
+      visits: 'Seitenbesuche',
+      visitsText: 'Vercel Web Analytics zählt Besuche und zeigt uns, welche Seiten und Geräte ihr nutzt.',
+      calculators: 'Rechnernutzung',
+      calculatorsText: 'Mit Supabase zählen wir, wie oft ihr eine Rechnung startet, ein Ergebnis erhaltet oder auf Teilen klickt. Eure Eingaben bleiben privat.',
+      receipt: 'Nachweis herunterladen', local: 'Nur in diesem Browser',
+      unavailable: 'Deine Auswahl lässt sich nicht speichern. Die Statistik bleibt aus.',
+      off: 'Statistik aus', partial: 'Statistik teilweise an', on: 'Statistik an',
+    },
     download: {
       soon: 'Bald verfügbar',
       nav: 'Download',
@@ -97,6 +113,22 @@ export const translations = {
   },
 
   en: {
+    privacy: {
+      prefix: 'Your', title: 'privacy',
+      question: 'May we count visits and calculator use to improve Equa? We don’t collect names or amounts for analytics.',
+      policy: 'Privacy policy', settings: 'Privacy settings',
+      decline: 'Decline', allow: 'Allow', save: 'Save choices', close: 'Close',
+      withdraw: 'Withdraw consent', rejectAll: 'Reject all',
+      necessary: 'Essential', always: 'Always on',
+      essentialText: 'We save your choices in this browser. All calculators work without analytics.',
+      visits: 'Page visits',
+      visitsText: 'Vercel Web Analytics counts visits and tells us which pages and devices people use.',
+      calculators: 'Calculator use',
+      calculatorsText: 'We use Supabase to count how often people start a calculation, get a result or click Share. Your entries stay private.',
+      receipt: 'Download record', local: 'Only in this browser',
+      unavailable: 'We couldn’t save your choices. Analytics will stay off.',
+      off: 'Analytics off', partial: 'Some analytics on', on: 'Analytics on',
+    },
     download: {
       soon: 'Coming soon',
       nav: 'Download',

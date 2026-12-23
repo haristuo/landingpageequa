@@ -1,3 +1,4 @@
+import { Statistics } from './components/Statistics'
 import { QuizDemo } from './QuizDemo'
 import { Cinema } from './Cinema'
 import { Testimonials } from './sections/Testimonials'
@@ -513,6 +514,7 @@ export function HomeFooter({ brand }) {
           <ArrowUp size={21} />
         </a>
       </div>
+      <Statistics />
     </footer>
   )
 }

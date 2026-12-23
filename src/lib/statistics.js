@@ -3,8 +3,8 @@ import { origin, pagePath } from './seo.js'
 import { guides } from '../guides.js'
 import { library } from '../library.js'
 import { calculatorAnswers } from '../calculatorAnswers.js'
+import { preference } from './consent.js'
 
-export const preferenceKey = 'equa-statistics-v1'
 export const tools = new Set(Object.keys(pages).filter(id =>
   guides[id] || calculatorAnswers[id] || library[id]?.kind === 'tool' ||
   (!library[id] && id.endsWith('-alternative'))
@@ -12,14 +12,6 @@ export const tools = new Set(Object.keys(pages).filter(id =>
 const paths = new Set(['de', 'en'].flatMap(lang =>
   ['', ...Object.keys(pages)].map(id => pagePath(lang, id))
 ))
-
-export function preference() {
-  try {
-    const value = localStorage.getItem(preferenceKey)
-    if (value === 'yes' || value === 'no') return value
-  } catch { /* No storage means no analytics. */ }
-  return ''
-}
 
 export function eligible(url, referrer, choice) {
   if (choice !== 'yes') return false
@@ -36,12 +28,12 @@ export function eligible(url, referrer, choice) {
   } catch { return false }
 }
 
-export function allowed() {
-  return eligible(location.href, document.referrer, preference())
+export function allowed(purpose) {
+  return eligible(location.href, document.referrer, preference(purpose))
 }
 
 export function publicView(event) {
-  if (event.type !== 'pageview' || !allowed()) return null
+  if (event.type !== 'pageview' || !allowed('visits')) return null
   return { type: 'pageview', url: origin + location.pathname }
 }
 

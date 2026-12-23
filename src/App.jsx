@@ -158,11 +158,12 @@ export default function App({
       {sub ? (
         <>
           <Directory />
-          <footer>
+          <footer className="page-footer">
             <Brand />
             <span>{t.footer.copyright}</span>
             <a href="mailto:info@useequa.com">info@useequa.com</a>
             <SocialLinks />
+            <Statistics />
             <a href="#top" aria-label={de ? 'Nach oben' : 'Back to top'}>
               <ArrowUp size={21} />
             </a>
@@ -171,7 +172,6 @@ export default function App({
       ) : (
         <HomeFooter brand={<Brand />} />
       )}
-      <Statistics />
     </div>
   )
 }

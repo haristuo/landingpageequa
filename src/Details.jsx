@@ -225,10 +225,16 @@ function Legal({ privacy, de }) {
           </p>
           <p>
             {t(
-              'Die Statistik hilft uns, die Website zu verbessern. Deine Wahl speichern wir im lokalen Speicher deines Browsers (localStorage), bis du sie änderst oder die Websitedaten löschst. Du kannst unten auf jeder öffentlichen Seite ablehnen oder deine Einwilligung für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
-              'Analytics help us improve the website. Your choice stays in your browser’s local storage until you change it or clear site data. Decline or withdraw consent for future visits at the bottom of any public page. All calculators work without consent.',
+              'Beide Statistiken sind freiwillig. In den Datenschutzeinstellungen am Seitenende kannst du sie einzeln zulassen oder deine Einwilligung jederzeit für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
+              'Both types of analytics are optional. Use the privacy settings at the bottom of the page to allow them separately or withdraw consent at any time for future activity. All calculators work without consent.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Wir speichern deine letzten zehn Entscheidungen nur in diesem Browser (localStorage). Der Nachweis enthält Zeitpunkt, Version des Einwilligungstexts, Sprache und Auswahl. In den Datenschutzeinstellungen kannst du ihn herunterladen. Wenn du die Websitedaten löschst, werden auch diese Einträge gelöscht.',
+              'We store your last ten choices only in this browser (localStorage). Each record includes the time, consent notice version, language and selections. You can download your records in privacy settings. Clearing site data deletes these records.',
             )}{' '}
-            <a href="#statistics">{t('Zur Auswahl', 'Your choice')}</a>
+            <a href="#statistics">{t('Zu den Datenschutzeinstellungen', 'Go to privacy settings')}</a>
           </p>
           <h2>{t('Rechner und lokaler Speicher', 'Calculators and local storage')}</h2>
           <p>
