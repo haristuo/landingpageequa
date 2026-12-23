@@ -22,7 +22,7 @@ function Brand() {
   )
 }
 
-function Header({ sub, journal }) {
+function Header({ sub }) {
   const { t, lang, toggleLang, root, alternate } = useLang()
   const de = lang === 'de'
   const download = appStoreUrl || (sub ? root : '') + '#download'
@@ -71,18 +71,12 @@ function Header({ sub, journal }) {
         </a>
         <a onClick={close} href={root + 'pro/'}>Equa Pro</a>
         <a onClick={close} href={root + 'blog/'}>Blog</a>
-        {journal ? <>
-          <a onClick={close} href={root+'ueber-uns/'}>{de ? 'Über uns' : 'About us'}</a>
-          <a onClick={close} href={root+'hilfe/'}>FAQ</a>
-          <a onClick={close} className="pill dark menu-download" href={download}>Download</a>
-        </> : <>
         <a onClick={close} href={(sub ? root : '') + '#how-it-works'}>
           {de ? 'Kennst du das?' : 'Sound familiar?'}
         </a>
         <a onClick={close} href={(sub ? root : '') + '#testimonials'}>
           {t.nav.testimonials}
         </a>
-        </>}
       </nav>
       <div className="tools">
         <a
@@ -96,7 +90,7 @@ function Header({ sub, journal }) {
           {de ? 'EN' : 'DE'}
         </a>
         <a className="pill dark" onClick={close} href={download}>
-          {journal || appStoreUrl ? 'Download' : t.iphone.nav}
+          {appStoreUrl ? 'Download' : t.iphone.nav}
           <ArrowDown size={18} />
         </a>
         <button
@@ -169,13 +163,12 @@ export default function App({
   const [selected, setStory] = useState(null)
   const story = selected ?? initial
   const sub = Object.hasOwn(pages, id)
-  const journal = sub && (id === 'blog' || id.startsWith('blog/'))
   const { lang, t } = useLang()
   const de = lang === 'de'
   if (id === 'friend-qr') return <FriendInvite />
   return (
-    <div id="top" className={journal ? "page journal-page" : "page"}>
-      <Header sub={sub} journal={journal} />
+    <div id="top" className="page">
+      <Header sub={sub} />
       {sub ? (
         <Details id={id} />
       ) : (

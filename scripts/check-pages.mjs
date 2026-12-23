@@ -205,8 +205,15 @@ for (const lang of ['de', 'en']) {
     assert.equal(page.inLanguage, lang)
     assert.equal(page.url, url)
     if (id) {
-      assert.equal(page.breadcrumb.itemListElement[1].item, url)
+      assert.equal(page.breadcrumb.itemListElement.at(-1).item, url)
       assert.ok(html.includes('<p class="body">' + encoded(description) + '</p>'), url)
+    }
+    if (page.mainEntity?.['@type'] === 'BlogPosting') {
+      const article = page.mainEntity
+      assert.ok(html.includes('property="og:type" content="article"'), url)
+      assert.ok(html.includes('<time dateTime="' + article.datePublished + '"'), url)
+      if (article.citation) assert.ok(html.includes('href="' + article.citation + '"'), url)
+      assert.ok(html.includes('<h1>' + encoded(article.headline) + '</h1>'), url)
     }
     if (id === 'equa-split') assert.equal(page.mainEntity.itemListElement.length, topics.flatMap(([, ids]) => ids).length)
     if (exampleResults[id]) {

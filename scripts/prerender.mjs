@@ -85,7 +85,10 @@ for (const lang of ['de', 'en']) {
     const content = renderPage(path)
     if (!content.includes('<h1>')) throw Error(path)
     const film = films[id]
-    const template = !film ? shell : shell
+    const article = posts.find(post => post.id === id)
+    const template = article ? shell.replace('property="og:type" content="website"', 'property="og:type" content="article"')
+      .replace('</head>', '<meta property="article:published_time" content="' + article.published + '" />\n  </head>')
+      : !film ? shell : shell
       .replace('property="og:type" content="website"', 'property="og:type" content="video.other"')
       .replace('property="og:image:type" content="image/png"', 'property="og:image:type" content="image/webp"')
       .replace('property="og:image:width" content="1200"', 'property="og:image:width" content="1920"')

@@ -332,6 +332,7 @@ export function Details({ id }) {
     ...(entry?.related ?? guide?.related ?? example?.related ?? relatedPages[id] ?? []),
     ...(furtherReading[id] ?? []),
     ...(film ? [film.slug] : []),
+    ...posts.filter(post => post.link === id || post.more === id).map(post => post.id),
   ]
   const primary = reading && entry.related[0]
   const action = id === 'presse' ? '#material' : hub ? '#topics'
@@ -551,7 +552,7 @@ export function Details({ id }) {
           )}
           {!hub && (
             <section className="related">
-              <h2>{film ? t('Passend dazu', 'Related') : entry || furtherReading[id] || id === 'presse' ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
+              <h2>{film || related.some(key => key.startsWith('blog/')) ? t('Passend dazu', 'Related') : entry || furtherReading[id] || id === 'presse' ? t('Passend dazu', 'Related tools and guides') : t('Mehr Rechner', 'More calculators')}</h2>
               {related.map((k) => (
                 <a key={k} href={root + k + '/'}>
                   {pages[k][0][l]}

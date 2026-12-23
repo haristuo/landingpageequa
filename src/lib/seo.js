@@ -69,7 +69,7 @@ export function preview(lang, id) {
   if (id === 'pro' || Object.hasOwn(blogPages, id)) {
     const post = posts.find(p => p.id === id || p.category === id) || posts[0]
     const slug = id === 'pro' ? 'pro' : post.slug
-    const alt = id === 'pro' ? ['Equa Pro auf Reisen', 'Equa Pro on the road'] : post.title
+    const alt = id === 'pro' ? ['Equa Pro auf Reisen', 'Equa Pro on the road'] : post.alt || post.title
     return { image: origin + '/media/journal/' + slug + '.png', alt: alt[Number(english)] }
   }
   const rental = ['ferienhaus-aufteilen', 'ferienhaus-kosten', 'personennaechte', 'presse'].includes(id)
@@ -141,9 +141,21 @@ export function structuredData(lang, id) {
     }
   }
   const post = posts.find(entry => entry.id === id)
+  if (Object.hasOwn(blogPages, id)) {
+    const sections = [...new Set(['blog', post?.category, id].filter(Boolean))]
+    page.breadcrumb.itemListElement = [
+      page.breadcrumb.itemListElement[0],
+      ...sections.map((key, index) => ({
+        '@type': 'ListItem', position: index + 2, name: pages[key][0][l], item: origin + pagePath(lang, key),
+      })),
+    ]
+  }
   if (post) {
     page.mainEntity = {
-      '@type': 'BlogPosting', headline: post.title[l], description, inLanguage: lang,
+      '@type': 'BlogPosting', '@id': url + '#article', url, datePublished: post.published,
+      publisher: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
+      isAccessibleForFree: true, ...(post.source && { citation: post.source[1] }),
+      headline: post.title[l], description, inLanguage: lang,
       mainEntityOfPage: { '@id': page['@id'] }, image: origin + post.image,
       author: { '@type': 'Organization', name: 'Equa', url: origin + '/' },
       articleSection: categories[post.category][l],

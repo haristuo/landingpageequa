@@ -37,3 +37,19 @@ test('Blog artwork, article translations, calculators and per-page content',()=>
     for(const [de,en] of postBodies[id]) assert.ok(de && en && de !== en)
   }
 })
+
+test('Article metadata follows the visible hierarchy, dates and comparison sources', () => {
+  for (const post of posts) {
+    for (const lang of ['de', 'en']) {
+      const [page] = JSON.parse(structuredData(lang,post.id))['@graph']
+      assert.deepEqual(page.breadcrumb.itemListElement.map(item => new URL(item.item).pathname),
+        ['', 'blog', post.category, post.id].map(id => pagePath(lang,id)))
+      assert.equal(page.mainEntity.datePublished,post.published)
+      if (post.tag === 'vergleiche') {
+        assert.match(post.source[1], /^https:\/\//)
+        assert.equal(page.mainEntity.citation,post.source[1])
+        assert.ok(pages[post.more])
+      }
+    }
+  }
+})

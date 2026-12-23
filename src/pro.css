@@ -1,8 +1,8 @@
 .pro-page :is(h1,h2) em {color:var(--blue)}
-.pro-hero,.pro-travel {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(38px,4.6vw,86px) 7%}
+.pro-hero,.pro-travel {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(38px,4.6vw,86px) var(--edge)}
 .pro-hero {background:#e2eefc;border-radius:var(--radius)}
-.pro-hero h1 {font-size:clamp(78px,8.5vw,150px);margin:24px 0}
-.pro-page .body,.pro-travel p,.pro-now p {font-size:clamp(17px,1.45vw,23px);line-height:1.55;letter-spacing:-.02em;color:#434f62;margin:0;max-width:37ch}
+.pro-hero h1 {font-size:var(--page-title);margin:24px 0}
+.pro-page .body,.pro-travel p,.pro-now p {font-size:clamp(17px,1.4vw,25px);line-height:1.5;letter-spacing:-.02em;color:#434f62;margin:0;max-width:37ch}
 .pro-badge,.pro-page li,.pro-page h3 {display:flex;align-items:center;gap:12px}
 .pro-badge {width:fit-content;background:var(--mint);border-radius:100px;padding:8px 18px;font-weight:650;font-size:15px}
 .pro-hero ol {display:grid;gap:14px;margin:30px 0;font-size:clamp(16px,1.4vw,23px);font-weight:600;letter-spacing:-.02em}
@@ -43,7 +43,6 @@
 .pro-now p {max-width:45ch;color:var(--ink)}
 @media(max-width:860px) {
   .pro-hero,.pro-travel {grid-template-columns:100%;gap:38px;padding:40px 6%}
-  .pro-hero h1 {font-size:clamp(62px,14vw,90px)}
   .pro-travel img {aspect-ratio:3/2}
   .pro-travel,.pro-now {padding-block:54px}
   .pro-hero ol {margin:22px 0}

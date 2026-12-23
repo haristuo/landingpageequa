@@ -11,6 +11,7 @@
   --mint: #a4ffdc;
   --paper: #fafaf6;
   --line: #14192826;
+  --page-title: clamp(50px, 6.1vw, 110px);
   --frame: clamp(14px, 2.2vw, 40px);
 }
 html {
@@ -708,6 +709,9 @@ footer .brand img {
     color: #075abb;
   }
 }
+@media(min-width:1051px) and (max-width:1270px) {
+  .page .bar nav {gap:20px;left:47%}
+}
 @media (max-width: 1050px) {
   .bar nav {
     left: 46%;
@@ -1109,7 +1113,7 @@ footer .brand img {
   max-width: 63%;
 }
 .mast h1 {
-  font-size: clamp(50px, 6.1vw, 110px);
+  font-size: var(--page-title);
   line-height: 1.06;
 }
 .mast em {
@@ -1457,8 +1461,8 @@ footer .brand img {
       linear-gradient(#dcf7ed, transparent 38%),
       url(/responsive/segelboot.webp) 83% bottom/cover no-repeat;
   }
-  .mast h1 {
-    font-size: clamp(38px, 9vw, 66px);
+  :root {
+    --page-title: clamp(38px, 9vw, 66px);
   }
   .mast .body {
     margin-top: 16px;

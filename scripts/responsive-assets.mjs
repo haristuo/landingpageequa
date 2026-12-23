@@ -1,9 +1,11 @@
 // Build smaller delivery variants only. Keep the approved images and their
 // aspect ratios intact, including the 2x2 CSS sprite sheets.
+import { posts } from '../src/blog.js'
 import sharp from 'sharp'
 import { mkdir } from 'node:fs/promises'
 
 const variants = [
+  ...posts.map(post => ['public' + post.image, 'story-' + post.slug, 480, 82]),
   ['public/equa-wordmark.png', 'wordmark', 400, 96],
   ['public/riviera.webp', 'riviera', 820, 84],
   ['public/segelboot.webp', 'segelboot', 1000, 85],

@@ -1,105 +1,158 @@
-import { ArrowRight, ChevronRight, ScanLine, ReceiptText } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Search, ArrowRight, ChevronRight, ScanLine, ReceiptText } from 'lucide-react'
 import { useLang } from './LanguageContext'
 import { blogPages, categories, posts } from './blog'
 import { postBodies } from './postBodies'
 import { pages } from './pages'
-import { IPhoneDownload } from './components/IPhoneDownload'
-import '@fontsource-variable/manrope'
 import './blog.css'
 
 function Cover({ post, l, eager }) {
   const scan = post.slug === 'belegscanner'
   return (
-    <div className={'story-cover story-' + post.slug} aria-hidden="true">
+    <div className={'story-cover story-' + post.slug} aria-hidden={eager ? undefined : true}>
       {scan && <b>{l ? 'Receipt' : 'Beleg'}<br/><span>{l ? 'scanner' : 'scannen'}</span></b>}
       <div className="story-picture">
         {scan && <strong><ScanLine />{l ? 'Scan receipt' : 'Bon scannen'}</strong>}
-        <img src={post.image} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img
+          src={eager ? post.image : '/responsive/story-' + post.slug + '.webp'}
+          alt={eager ? post.alt[l] : ''}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
       </div>
       {scan && <div className="story-total"><ReceiptText/>{l ? 'Total' : 'Summe'}<b>{l ? '€32.80' : '32,80 €'}</b></div>}
     </div>
   )
 }
 
-function Byline({ l, date = false }) {
+function Story({ post, l, root, feature = false }) {
   return (
-    <div className="byline">
-      <img width="34" height="34" src="/journal/app.webp" alt="" />
-      <strong>{l ? 'Team Equa' : 'Equa-Team'}</strong>
-      <span aria-hidden="true">·</span>
-      {date ? <time dateTime="2026-12-23">{l ? 'Dec 23, 2026' : '23. Dez. 2026'}</time> : <span>{l ? '1 min read' : '1 Min. Lesezeit'}</span>}
-    </div>
+    <a className={feature ? 'journal-feature' : 'journal-row'} href={root + post.id + '/'}>
+      <Cover post={post} l={l} eager={feature} />
+      <div>
+        <span className="journal-label">{categories[post.category][l]}</span>
+        <h2>{post.title[l]}</h2>
+      </div>
+      {feature && <span className="journal-arrow"><ArrowUpRight aria-hidden="true" /></span>}
+    </a>
   )
 }
 
-function StoryCard({ post, lead = false }) {
-  const { root, lang } = useLang()
-  const l = Number(lang === 'en')
+function Table({ rows }) {
+  const [head, ...data] = rows
   return (
-    <article className={lead ? 'story-card lead-story' : 'story-card'}>
-      <Cover post={post} l={l} eager={lead}/>
-      <div className="story-copy">
-        <a className="story-tag" href={root + post.category + '/'}>{categories[post.category][l]}</a>
-        <h2><a href={root + post.id + '/'}>{post.title[l]}</a></h2>
-        <p>{post.intro[l]}</p>
-        <div className="story-meta">
-          <Byline l={l}/>
-          {lead && <span aria-hidden="true">{l ? 'Go to article' : 'Zum Artikel'} <ArrowRight size={19}/></span>}
+    <table>
+      <thead><tr>{head.map(cell => <th scope="col" key={cell}>{cell}</th>)}</tr></thead>
+      <tbody>{data.map(([name, ...values]) =>
+        <tr key={name}><th scope="row">{name}</th>{values.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+      )}</tbody>
+    </table>
+  )
+}
+
+function Article({ post, l, root }) {
+  const next = posts.find(p => p !== post && p.category === post.category)
+  const date = new Intl.DateTimeFormat(l ? 'en-GB' : 'de-DE', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(post.published))
+  return (
+    <article className="journal-article">
+      <header>
+        <nav aria-label={l ? 'Breadcrumb' : 'Seitenpfad'}>
+          <a href={root}>Equa</a><ChevronRight size={16}/>
+          <a href={root + 'blog/'}>Blog</a><ChevronRight size={16}/>
+          <a href={root + post.category + '/'}>{categories[post.category][l]}</a>
+        </nav>
+        <h1>{post.title[l]}</h1>
+        <p className="body">{post.intro[l]}</p>
+        <div className="journal-author">
+          <img width="30" height="30" src="/journal/app.webp" alt="" />
+          {l ? 'Team Equa' : 'Equa-Team'} · <time dateTime={post.published}>{date}</time>
         </div>
+      </header>
+      <Cover post={post} l={l} eager />
+      <div className="reading">
+        {postBodies[post.id].map(([de,en,kind],index) => {
+          const content = l ? en : de
+          if (kind === 'table') return <Table rows={content} key={index} />
+          return kind ? <h2 key={index}>{content}</h2> : <p key={index}>{content}</p>
+        })}
+        {post.source && <p className="journal-source">
+          {l ? 'Provider information from ' : 'Anbieterangaben von '}
+          <a href={post.source[1]}>{post.source[0]} <ArrowUpRight size={15}/></a>
+          {l ? '. Compared with the Equa web calculator by Team Equa.' : '. Vergleich mit dem Equa-Webrechner durch das Equa-Team.'}
+        </p>}
+        <div className="journal-actions">
+          <a className="pill dark" href={root + post.link + '/'}>{pages[post.link][0][l]} <ArrowRight size={19}/></a>
+          {post.more && <a href={root + post.more + '/'}>{pages[post.more][0][l]} <ArrowUpRight size={18}/></a>}
+        </div>
+        {next && <aside>
+          <div className="journal-label">{l ? 'Read next' : 'Weiterlesen'}</div>
+          <Story post={next} l={l} root={root} />
+        </aside>}
       </div>
     </article>
   )
 }
 
-function Post({ post, l, root }) {
-  const next = posts[(posts.indexOf(post) + 1) % posts.length]
+function Index({ id, root, l }) {
+  const [query, setQuery] = useState('')
+  const section = posts.filter(p => id === 'blog' || p.category === id)
+  const words = query.trim().toLowerCase().split(/\s+/)
+  const matches = section.filter(p => words.every(word =>
+    [p.title[l],p.intro[l],categories[p.category][l]].join(' ').toLowerCase().includes(word)))
+  const [lead, ...rest] = matches
+  const featured = !query.trim() && matches.length > 1
+  const highlights = featured ? rest.slice(0,3) : []
+  const archive = featured ? rest.slice(3) : matches
+  const search = l ? 'Search articles' : 'Artikel suchen'
   return (
-    <article className="journal-post">
-      <nav aria-label={l ? 'Breadcrumb' : 'Seitenpfad'}>
-        <a href={root + 'blog/'}>Blog</a><ChevronRight size={14}/>
-        <a className="story-tag" href={root + post.category + '/'}>{categories[post.category][l]}</a>
-        {l ? '1 min read' : '1 Min. Lesezeit'}
-      </nav>
-      <h1>{post.title[l]}</h1>
-      <Byline l={l} date />
-      <Cover post={post} l={l} eager/>
-      <p className="body">{post.intro[l]}</p>
-      {postBodies[post.id].map(([de, en, heading]) => heading
-        ? <h2 key={de}>{l ? en : de}</h2>
-        : <p key={de}>{l ? en : de}</p>)}
-      <a className="journal-link" href={root + post.link + '/'}>{pages[post.link][0][l]} <ArrowRight/></a>
-      <aside>
-        <small>{l ? 'Read next' : 'Weiterlesen'}</small>
-        <a href={root + next.id + '/'}>{next.title[l]} <ArrowRight/></a>
-        <a className="journal-link" href={root + 'blog/'}>{categories.blog[l]}</a>
-      </aside>
-    </article>
+    <>
+      <header className="journal-head">
+        <h1>{id === 'blog' ? 'Equa' : 'Blog'} <em>{id === 'blog' ? 'Journal' : categories[id][l]}.</em></h1>
+        <p className="body">{blogPages[id][2][l]}</p>
+      </header>
+      <div className="journal-topics">
+        <nav aria-label={l ? 'Categories' : 'Themen'}>
+          {Object.entries(categories).map(([key,title]) =>
+            <a key={key} href={root+key+'/'} aria-current={key===id ? 'page' : undefined}>{key === 'blog' ? <>
+              <span className="journal-all">{title[l]}</span><span className="journal-short">{l ? 'All' : 'Alle'}</span>
+            </> : title[l]}</a>
+          )}
+        </nav>
+        <label><Search size={19} aria-hidden="true"/>
+          <input type="search" value={query} aria-label={search} placeholder={search} onChange={event => setQuery(event.target.value)} />
+        </label>
+      </div>
+      {featured && <div className="journal-edition">
+        <Story post={lead} root={root} l={l} feature />
+        <div className="journal-side">
+          {highlights.map(p => <Story key={p.id} post={p} root={root} l={l}/>)}
+        </div>
+      </div>}
+      <div role="status" className="journal-status">
+        {query.trim() && (matches.length ? (l ? 'Results' : 'Treffer') + ' (' + matches.length + ')' :
+          (l ? 'No matching articles in this section.' : 'Kein Treffer in dieser Rubrik.'))}
+        {!matches.length && <button onClick={() => setQuery('')}>{l ? 'Clear search' : 'Suche löschen'}</button>}
+      </div>
+      {!!archive.length && <section className="journal-archive">
+        {featured && <h2>{l ? 'More to ' : 'Mehr zum '}<em>{l ? 'read.' : 'Lesen.'}</em></h2>}
+        <div>{archive.map(p => <Story key={p.id} post={p} root={root} l={l}/>)}</div>
+      </section>}
+    </>
   )
 }
 
 export function Blog({ id }) {
   const { lang, root } = useLang()
   const l = Number(lang === 'en')
-  const post = posts.find(entry => entry.id === id)
-  const [first, ...others] = posts.filter(entry => id === 'blog' || id === entry.category)
+  const post = posts.find(p => p.id === id)
   return (
     <main className="journal">
-      {post ? <Post post={post} l={l} root={root} /> : <>
-        <div className="journal-title">
-          <h1>Equa Blog</h1>
-          <nav aria-label={l ? 'Categories' : 'Kategorien'}>
-            {Object.entries(categories).map(([key, title]) =>
-              <a key={key} href={root + key + '/'} aria-current={key === id ? 'page' : undefined}>{title[l]}</a>)}
-          </nav>
-        </div>
-        <StoryCard post={first} lead />
-        <ul className="story-list">{others.map(item => <li key={item.id}><StoryCard post={item}/></li>)}</ul>
-        <p className="body">{blogPages[id][2][l]}</p>
-      </>}
-      <section className="journal-download">
-        <h2>Equa <span>{l ? 'for iPhone' : 'für iPhone'}</span></h2>
-        <IPhoneDownload />
-        <a className="journal-link" href={root+'rechner/'}>{l ? 'Split a bill online' : 'Rechnung im Browser teilen'}<ArrowRight size={18}/></a>
+      {post ? <Article post={post} l={l} root={root}/> : <Index id={id} l={l} root={root}/>}
+      <section className="journal-end">
+        <h2>{l ? 'Your turn to ' : 'Selbst '}<em>{l ? 'split.' : 'rechnen.'}</em></h2>
+        <a className="pill dark" href={root+'equa-split/'}>{l ? 'Explore calculators' : 'Alle Rechner'} <ArrowRight size={18}/></a>
       </section>
     </main>
   )
