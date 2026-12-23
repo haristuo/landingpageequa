@@ -21,3 +21,27 @@
   font-weight: 600;
 }
 .statistics button:hover { background: var(--mint); }
+.statistics-prompt {
+  position: fixed;
+  z-index: 20;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(14px, env(safe-area-inset-left));
+  width: min(358px, calc(100vw - 28px));
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 32px #1419281c;
+  gap: 14px;
+  max-height: 75dvh;
+  overflow-y: auto;
+}
+.statistics-prompt strong {display:block; font-size:17px; color:var(--ink); margin-bottom:3px;letter-spacing:-.03em}
+.statistics-prompt a {color:var(--blue)}
+.statistics-prompt div {width:100%}
+.statistics-prompt button {flex:1; color:var(--ink); background:var(--paper,#fafaf6)}
+.statistics-prompt button:is(:hover,:focus-visible) {background:var(--mint)}
+@media(max-width:520px) {
+  .statistics-prompt {width:auto;right:max(14px,env(safe-area-inset-right));gap:10px;padding:14px}
+}
+@media print {.statistics {display:none}}

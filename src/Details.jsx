@@ -225,8 +225,8 @@ function Legal({ privacy, de }) {
           </p>
           <p>
             {t(
-              'Die Statistik hilft uns, die Website zu verbessern. Deine Wahl wird in diesem Browser gespeichert, bis du sie änderst oder die Websitedaten löschst. Du kannst unten auf jeder öffentlichen Seite ablehnen oder deine Einwilligung für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
-              'Analytics help us improve the website. Your choice stays in this browser until you change it or clear site data. Decline or withdraw consent for future visits at the bottom of any public page. All calculators work without consent.',
+              'Die Statistik hilft uns, die Website zu verbessern. Deine Wahl speichern wir im lokalen Speicher deines Browsers (localStorage), bis du sie änderst oder die Websitedaten löschst. Du kannst unten auf jeder öffentlichen Seite ablehnen oder deine Einwilligung für die Zukunft widerrufen. Alle Rechner funktionieren auch ohne Einwilligung.',
+              'Analytics help us improve the website. Your choice stays in your browser’s local storage until you change it or clear site data. Decline or withdraw consent for future visits at the bottom of any public page. All calculators work without consent.',
             )}{' '}
             <a href="#statistics">{t('Zur Auswahl', 'Your choice')}</a>
           </p>
