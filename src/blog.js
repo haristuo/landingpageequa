@@ -18,21 +18,21 @@ export const posts = [
   {
     slug: 'tricount-roadtrip', tag: 'vergleiche', image: '/journal/kuestenstrasse.webp',
     title: ['Tricount oder Equa für den Roadtrip?', 'Tricount or Equa for a road trip?'],
-    intro: ['Wer zahlt den Sprit, wenn jemand früher aussteigt? Wir teilen 156 € für Benzin, Maut und Parken und vergleichen Tricount mit dem Equa-Webrechner.', 'Who covers fuel when a friend leaves early? We split €156 in petrol, tolls and parking and compare Tricount with the Equa web calculator.'],
+    intro: ['Wer zahlt den Sprit, wenn jemand früher aussteigt? Wir teilen 156\u00a0€ für Benzin, Maut und Parken und vergleichen Tricount mit dem Equa-Webrechner.', 'Who covers fuel when a friend leaves early? We split €156 in petrol, tolls and parking and compare Tricount with the Equa web calculator.'],
     alt: ['Gelbes Cabrio auf der Küstenstraße bei Amalfi', 'Yellow convertible on the Amalfi coast road'],
     link: 'spritkosten-teilen', more: 'tricount-alternative', source: ['Tricount', 'https://www.tricount.com/'],
   },
   {
     slug: 'splitwise-wg-auszug', tag: 'vergleiche', image: '/journal/wg-schluessel.webp',
     title: ['Splitwise oder Equa beim WG-Auszug?', 'Splitwise or Equa when a flatmate moves out?'],
-    intro: ['Die Stromrechnung kommt nach dem Auszug. So teilt ihr 180 € zwischen vier Personen und entscheidet, ob ihr die laufende WG-Kasse noch braucht.', 'The electricity bill arrives after a flatmate moves out. Split €180 between four people and decide whether to keep using your shared ledger.'],
+    intro: ['Die Stromrechnung kommt nach dem Auszug. So teilt ihr 180\u00a0€ zwischen vier Personen und entscheidet, ob ihr die laufende WG-Kasse noch braucht.', 'The electricity bill arrives after a flatmate moves out. Split €180 between four people and decide whether to keep using your shared ledger.'],
     alt: ['Schlüsselübergabe zwischen Umzugskartons in einer Berliner WG', 'Flatmates handing over a key between moving boxes in Berlin'],
     link: 'nebenkosten-wg', more: 'splitwise-alternative', source: ['Splitwise', 'https://www.splitwise.com/'],
   },
   {
     slug: 'taxi-mehrere-stopps', tag: 'tips', image: '/journal/nachtfahrt.webp',
     title: ['Ein Taxi, drei Stopps. Wer zahlt wie viel?', 'One taxi, three stops. Who pays what?'],
-    intro: ['Das Taxameter zeigt erst 21 €, dann 35 € und zuletzt 44 €. Mit drei Zahlen teilt ihr die Heimfahrt nach Ausstiegen, inklusive Trinkgeld.', 'The meter reads €21, then €35, then €44. Use three readings to split your taxi fare by drop-off and include a tip.'],
+    intro: ['Das Taxameter zeigt erst 21\u00a0€, dann 35\u00a0€ und zuletzt 44\u00a0€. Mit drei Zahlen teilt ihr die Heimfahrt nach Ausstiegen, inklusive Trinkgeld.', 'The meter reads €21, then €35, then €44. Use three readings to split your taxi fare by drop-off and include a tip.'],
     alt: ['Ein Berliner Taxi im Regen bei Nacht', 'A Berlin taxi in the rain at night'],
     link: 'taxi-teilen', more: 'trinkgeldrechner',
   },
@@ -46,13 +46,13 @@ export const posts = [
   {
     slug: 'miete-50-50-oder-60-40', tag: 'tips', image: '/journal/zwei-tassen.webp',
     title: ['Miete als Paar teilen. 50/50 oder 60/40?', 'Couples sharing rent. A 50/50 or 60/40 split?'],
-    intro: ['Bei 1.200 € Miete und zwei unterschiedlichen Einkommen macht die Aufteilung 120 € pro Person aus. So vergleicht ihr beide Varianten.', 'With €1,200 rent and two different incomes, the split changes each person’s share by €120. Compare both options side by side.'],
+    intro: ['Bei 1.200\u00a0€ Miete und zwei unterschiedlichen Einkommen macht die Aufteilung 120\u00a0€ pro Person aus. So vergleicht ihr beide Varianten.', 'With €1,200 rent and two different incomes, the split changes each person’s share by €120. Compare both options side by side.'],
     alt: ['Zwei Espressotassen und ein Wohnungsschlüssel auf einem gelben Tisch', 'Two espressos and a house key on a yellow table'],
     link: 'kosten-nach-einkommen', more: 'gemeinsame-kosten-paare',
   },
   {
     slug: 'belegscanner', tag: 'updates', image: '/journal/receipt.webp', link: 'pro',
-    alt: ['Einkaufsbon mit sieben Posten und einer Summe von 32,80 €', 'Grocery receipt with seven items totalling €32.80'],
+    alt: ['Einkaufsbon mit sieben Posten und einer Summe von 32,80\u00a0€', 'Grocery receipt with seven items totalling €32.80'],
     title: ['So teilst du den Einkauf mit dem Belegscanner', 'How to split a grocery bill with the receipt scanner'],
     intro: ['Mia hat für die WG eingekauft. Wie viel bekommt sie von ihren drei Mitbewohnern zurück? Wir testen den Scanner für Equa Pro mit sieben Posten auf einem Bon.', 'Mia bought supplies for the flat. One photo, seven items and four names. Take a look at how we’re testing the Equa Pro scanner.'],
   },
@@ -94,12 +94,16 @@ export const posts = [
   },
 ].map(post => ({ published: '2026-12-23', ...post, id: 'blog/' + post.slug, category: 'blog/tag/' + post.tag }))
 
+const sectionTitles = {
+  blog: ['Equa Blog – Kosten teilen in der WG und auf Reisen', 'Equa Blog – Split expenses at home and on trips'],
+  'blog/tag/vergleiche': ['Splitwise, Tricount und Kittysplit im Vergleich mit Equa', 'Splitwise, Tricount and Kittysplit compared with Equa'],
+  'blog/tag/updates': ['Equa Updates – App-Funktionen und neue Rechner', 'Equa updates – App features and new calculators'],
+  'blog/tag/tips': ['Kosten fair aufteilen – Tipps für Alltag und Reisen | Equa', 'How to split everyday and travel costs fairly | Equa'],
+  'blog/tag/stories': ['Geld unter Freunden – Geschichten aus dem Alltag | Equa', 'Money between friends – Everyday stories | Equa'],
+}
+
 export const blogPages = Object.fromEntries([
-  ...Object.entries(categories).map(([id, label], index) => {
-    const title = index
-      ? label.map(name => name + ' · Equa Journal')
-      : ['Equa Blog – Kosten teilen in der WG und auf Reisen', 'Equa Blog – Split expenses at home and on trips']
-    return [id, [index ? label : ['Blog', 'Blog'], title, descriptions[index]]]
-  }),
+  ...Object.entries(categories).map(([id, label], index) =>
+    [id, [index ? label : ['Blog', 'Blog'], sectionTitles[id], descriptions[index]]]),
   ...posts.map(post => [post.id, [post.title, post.title, post.intro]]),
 ])
