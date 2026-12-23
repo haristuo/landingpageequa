@@ -12,6 +12,6 @@ export default defineConfig(({ command, isSsrBuild }) => ({
       : JSON.stringify(readCaptions()),
   },
   build: {
-    rolldownOptions: { input: ['index.html', 'konto/index.html'] },
+    rolldownOptions: { input: ['index.html', 'konto/index.html', 'abrechnung/index.html'] },
   },
 }))
