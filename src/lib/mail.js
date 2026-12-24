@@ -13,7 +13,7 @@ export async function mailAction(payload, {url, anonKey}, request = fetch) {
     const response = await request(project + '/functions/v1/equa-mail', {
       method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
       signal: controller.signal, referrerPolicy: 'no-referrer',
-      headers: { apikey: anonKey, authorization: 'Bearer ' + anonKey, 'content-type': 'application/json' },
+      headers: { apikey: anonKey, 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     })
     if (response.status === 429) return 'limited'
