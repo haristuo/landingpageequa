@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+# The browser must send this public project identifier. No server keys or JWTs.
+[[rules]]
+id = "generic-api-key"
+  [[rules.allowlists]]
+  condition = "AND"
+  paths = ['''^src/lib/publicConfig\.js$''']
+  regexes = ['''^sb_publishable_[A-Za-z0-9_-]{20,}$''']
