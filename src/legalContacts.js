@@ -5,4 +5,4 @@ const provider = {
   city: '81549 München',
 }
 
-export const legalContacts = { impressum: provider, datenschutz: provider, 'app-datenschutz': provider }
+export const legalContacts = { impressum: provider, nutzungsbedingungen: provider, datenschutz: provider, 'app-datenschutz': provider }
