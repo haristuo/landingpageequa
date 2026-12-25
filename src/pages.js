@@ -104,6 +104,11 @@ export const pages = {
       'Have all your trip receipts? Use Equa as a Tricount alternative to settle travel costs in one sitting and share the balances without signing up.',
     ],
   ],
+  nutzungsbedingungen: [
+    ['Nutzungsbedingungen', 'Terms of Use'],
+    ['Nutzungsbedingungen |für Equa.', 'Terms of Use |for Equa.'],
+    ['Version 1', 'Version 1'],
+  ],
   'app-datenschutz': [
     ['App-Datenschutz', 'App privacy'],
     ['Datenschutz |in der App.', 'Privacy |in the app.'],
@@ -156,7 +161,7 @@ export const sections = [
   ],
   [
     ['Rechtliches', 'Legal'],
-    ['datenschutz', 'app-datenschutz', 'impressum'],
+    ['datenschutz', 'app-datenschutz', 'impressum', 'nutzungsbedingungen'],
   ],
 ]
 

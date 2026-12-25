@@ -56,6 +56,7 @@ const titles = {
   'pro': ['Equa Pro – Geplante Funktionen für iPhone und Android', 'Equa Pro – Planned features for iPhone and Android'],
   'splitwise-alternative': ['Kostenlose Splitwise-Alternative ohne Anmeldung – Equa', 'Free Splitwise alternative without sign-up – Equa'],
   'tricount-alternative': ['Tricount-Alternative für Reisen ohne Anmeldung – Equa', 'Tricount alternative for trips without sign-up – Equa'],
+  nutzungsbedingungen: ['Nutzungsbedingungen der Equa App | Version 1', 'Equa app terms of use | Version 1'],
   'app-datenschutz': ['Datenschutzerklärung der Equa App – iOS und Android', 'Equa app privacy policy – iOS and Android'],
   'datenschutz': ['Datenschutz bei Equa – Rechner, Website und E-Mails', 'Equa privacy notice – Calculators, website and email'],
   'impressum': ['Impressum und Kontakt – Equa | useequa.com', 'Legal notice and contact details – Equa | useequa.com'],

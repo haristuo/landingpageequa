@@ -418,6 +418,7 @@ function FAQ() {
                         'datenschutz',
                         'app-datenschutz',
                         'impressum',
+                        'nutzungsbedingungen',
                       ].includes(id),
                   )
                   .map((id) => (
@@ -510,6 +511,7 @@ export function HomeFooter({ brand }) {
       </div>
       <div className="legal">
         <span>© Equa</span>
+        <a href={root + 'nutzungsbedingungen/'}>{w('AGB', 'Terms')}</a>
         <a href={root + 'impressum/'}>{w('Impressum', 'Legal notice')}</a>
         <a href={root + 'datenschutz/'}>{w('Datenschutz', 'Privacy')}</a>
         <a className="up" aria-label={w('Nach oben', 'To the top')} href="#top">

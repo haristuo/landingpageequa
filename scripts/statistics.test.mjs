@@ -9,7 +9,7 @@ test('Only public canonical pages on the real host with consent', () => {
   for (const id of ['', ...Object.keys(pages)]) {
     for (const prefix of ['/', '/en/']) {
       const url = origin + prefix + (id ? id + '/' : '')
-      assert.equal(eligible(url, '', 'yes'), !['datenschutz','impressum','app-datenschutz'].includes(id))
+      assert.equal(eligible(url, '', 'yes'), !['datenschutz','impressum','app-datenschutz', 'nutzungsbedingungen'].includes(id))
       assert.equal(eligible(url, '', ''), false)
       assert.equal(eligible(url, '', 'no'), false)
     }
