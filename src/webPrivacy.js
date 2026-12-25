@@ -5,12 +5,12 @@ export const webPrivacy = {
       'website',
       [
         'Besuch der Website',
-        'Stand 24. Dezember 2026. Vercel stellt diese Website bereit. Dabei verarbeitet Vercel IP-Adresse, Zeitpunkt, angeforderte Seite und Browserinformationen. Ohne diese Anfragen können wir die Seite nicht ausliefern. Unser berechtigtes Interesse ist ein zuverlässiger, sicherer Betrieb einschließlich Fehleranalyse und Abwehr von Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).',
+        'Stand 25. Dezember 2026. Vercel stellt diese Website bereit. Dabei verarbeitet Vercel IP-Adresse, Zeitpunkt, angeforderte Seite und Browserinformationen. Ohne diese Anfragen können wir die Seite nicht ausliefern. Unser berechtigtes Interesse ist ein zuverlässiger, sicherer Betrieb einschließlich Fehleranalyse und Abwehr von Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).',
         'Technische Protokolle werden im Rahmen der eingerichteten Protokollfristen für Betrieb und Fehlersuche vorgehalten. Bei einem Sicherheitsvorfall können die dafür erforderlichen Auszüge bis zur Klärung und gegebenenfalls zur Durchsetzung von Ansprüchen benötigt werden.',
       ],
       [
         'Visiting the site',
-        'Updated 24 December 2026. Vercel hosts this website and processes IP address, time, requested page and browser information. Without these requests we cannot deliver the site. Our legitimate interest is reliable, secure operation, including troubleshooting and preventing abuse (GDPR Art. 6(1)(f)).',
+        'Updated 25 December 2026. Vercel hosts this website and processes IP address, time, requested page and browser information. Without these requests we cannot deliver the site. Our legitimate interest is reliable, secure operation, including troubleshooting and preventing abuse (GDPR Art. 6(1)(f)).',
         'Technical logs are kept within the configured logging periods for operations and troubleshooting. In a security incident, the relevant extracts may be needed until it is resolved and, where necessary, to pursue legal claims.',
       ],
     ],
@@ -122,22 +122,22 @@ export const webPrivacy = {
       'kontakt',
       [
         'Kontakt per E-Mail',
-        'Deine E-Mail-Adresse und Nachricht verarbeiten wir über united-domains, um dir zu antworten. Rechtsgrundlage sind vertragliche oder vorvertragliche Maßnahmen auf deine Anfrage (Art. 6 Abs. 1 lit. b DSGVO), sonst unser berechtigtes Interesse an der Beantwortung (lit. f). Die Daten bleiben bis zur Erledigung der Anfrage gespeichert, bei gesetzlichen Aufbewahrungspflichten bis zum Fristablauf (lit. c).',
+        'Deine E-Mail-Adresse und Nachricht verarbeiten wir über Gmail (Google Workspace), um dir zu antworten. Rechtsgrundlage sind vertragliche oder vorvertragliche Maßnahmen auf deine Anfrage (Art. 6 Abs. 1 lit. b DSGVO), sonst unser berechtigtes Interesse an der Beantwortung (lit. f). Die Daten bleiben bis zur Erledigung der Anfrage gespeichert, bei gesetzlichen Aufbewahrungspflichten bis zum Fristablauf (lit. c).',
       ],
       [
         'Contact by email',
-        'We process your email address and message via united-domains to reply to you. The basis is a contract or steps you request before a contract (GDPR Art. 6(1)(b)), otherwise our legitimate interest in responding (Art. 6(1)(f)). We keep the data until the matter is resolved or until any statutory retention period ends (Art. 6(1)(c)).',
+        'We process your email address and message via Gmail (Google Workspace) to reply to you. The basis is a contract or steps you request before a contract (GDPR Art. 6(1)(b)), otherwise our legitimate interest in responding (Art. 6(1)(f)). We keep the data until the matter is resolved or until any statutory retention period ends (Art. 6(1)(c)).',
       ],
     ],
     [
       'transfers',
       [
         'Verarbeitung außerhalb des EWR',
-        'Insbesondere bei Vercel und Supabase können Daten außerhalb des Europäischen Wirtschaftsraums verarbeitet werden, etwa bei Supportzugriffen aus den USA. Für erfasste Empfänger gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), in den USA nur bei gültiger Zertifizierung für die jeweilige Verarbeitung. Andernfalls kommen insbesondere EU-Standardvertragsklauseln und bei Bedarf ergänzende Maßnahmen nach Art. 46 DSGVO in Betracht. Auskunft zur konkreten Übermittlung und eine Kopie der geltenden Garantien erhältst du über info@useequa.com.',
+        'Insbesondere bei Vercel, Google und Supabase können Daten außerhalb des Europäischen Wirtschaftsraums verarbeitet werden, etwa bei Supportzugriffen aus den USA. Für erfasste Empfänger gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), in den USA nur bei gültiger Zertifizierung für die jeweilige Verarbeitung. Andernfalls kommen insbesondere EU-Standardvertragsklauseln und bei Bedarf ergänzende Maßnahmen nach Art. 46 DSGVO in Betracht. Auskunft zur konkreten Übermittlung und eine Kopie der geltenden Garantien erhältst du über info@useequa.com.',
       ],
       [
         'Processing outside the EEA',
-        'In particular, Vercel and Supabase may process data outside the European Economic Area, for example through US support access. An EU adequacy decision applies to covered recipients (GDPR Art. 45), in the US only with valid certification for the relevant processing. Otherwise EU standard contractual clauses and, where necessary, supplementary measures under Art. 46 may be applicable. Contact info@useequa.com for transfer details and a copy of the applicable safeguards.',
+        'In particular, Vercel, Google and Supabase may process data outside the European Economic Area, for example through US support access. An EU adequacy decision applies to covered recipients (GDPR Art. 45), in the US only with valid certification for the relevant processing. Otherwise EU standard contractual clauses and, where necessary, supplementary measures under Art. 46 may be applicable. Contact info@useequa.com for transfer details and a copy of the applicable safeguards.',
       ],
     ],
     [

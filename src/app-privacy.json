@@ -2,7 +2,7 @@
   "de": [
     [
       "Equa für iOS und Android",
-      "Stand 24. Dezember 2026. Diese Hinweise gelten für die Equa-App und für Personen, die an einer Abrechnung als Gast beteiligt sind. Welche Verarbeitung stattfindet, hängt von den angebotenen und von dir genutzten Funktionen ab. Du erreichst uns für alle Datenschutzfragen unter info@useequa.com."
+      "Stand 25. Dezember 2026. Diese Hinweise gelten für die Equa-App und für Personen, die an einer Abrechnung als Gast beteiligt sind. Welche Verarbeitung stattfindet, hängt von den angebotenen und von dir genutzten Funktionen ab. Du erreichst uns für alle Datenschutzfragen unter info@useequa.com."
     ],
     [
       "Konto, Anmeldung und Profil",
@@ -17,6 +17,10 @@
       "Wir verarbeiten Freundschaften, Gruppen, Ausgaben, Beteiligte, Anteile, Kommentare, Belege und Zahlungsstände, damit ihr gemeinsam abrechnen könnt (Art. 6 Abs. 1 lit. b DSGVO). Mitglieder und Beteiligte sehen die für sie freigegebenen Angaben. Auch andere Gruppenmitglieder können Informationen über dich eintragen. Teile nur erforderliche Daten. Wenn du eine Abrechnung exportierst oder weitergibst, entscheidest du, welche App oder Person eine Kopie erhält."
     ],
     [
+      "Gruppenverlauf und Archiv",
+      "Das Archivieren ist nur für dich sichtbar. Gruppenhinweise im Posteingang enthalten den Gruppennamen, die Art der Änderung und den Zeitpunkt. Du kannst sie einzeln löschen. Löschanfragen gelten sieben Tage. Die Gruppe sieht Änderungen an Mitgliedschaft, Standardanteilen und Abstimmungen. Änderungen an Ausgaben und Zahlungen sehen im Verlauf nur beteiligte Mitglieder. Beim Löschen der Gruppe entfällt der Verlauf. Beim Austritt oder Löschen der Gruppe bleibt dein persönlicher Abrechnungsstand mit Gruppenname, Datum, Beträgen und Zahlungsstatus für dich bis zur Kontolöschung gespeichert."
+    ],
+    [
       "Gäste ohne Konto",
       "Wenn du als Gast eingetragen bist, stammen dein Name oder Kürzel, deine Zuordnung zur Gruppe und deine Abrechnungsdaten von der Person, die dich eingetragen hat, oder von anderen Beteiligten. Wir verarbeiten sie im berechtigten Interesse der Beteiligten, gemeinsame Ausgaben nachvollziehbar und richtig aufzuteilen (Art. 6 Abs. 1 lit. f DSGVO). Beteiligte können Angaben zu den gemeinsamen Ausgaben sehen. Du brauchst kein Konto. Für Berichtigung, Löschung oder Widerspruch erreichst du uns unter info@useequa.com."
     ],
@@ -29,12 +33,16 @@
       "Bei einem Scan überträgt Equa das ausgewählte Belegbild über Supabase an Microsoft Azure Document Intelligence, um Posten und Preise zu erkennen. Microsoft nennt für Eingaben und Ergebnisse eine vorübergehende Speicherung von 24 Stunden. Ein separat gespeicherter Beleg bleibt Teil der Ausgabe. Wir verarbeiten den Scan auf deine Anforderung (Art. 6 Abs. 1 lit. b DSGVO). Für Missbrauchsschutz und Nutzungsgrenzen zählen wir Aufträge und halten die Auftragskennung für den Abruf vor (Art. 6 Abs. 1 lit. f DSGVO). Decke unnötige Angaben ab. Du kannst Beträge auch manuell eintragen und Geräteberechtigungen in den Systemeinstellungen ändern."
     ],
     [
+      "Meldungen und Blockierungen",
+      "Wenn du Inhalte meldest, speichern wir die Kennungen beider Konten, gegebenenfalls die Kommentar-ID, den Grund, den Zeitpunkt und den Bearbeitungsstand. Damit können wir Missbrauch prüfen und darauf reagieren. Bei einer Blockierung verknüpfen wir die beiden Konto-IDs bis zur Freigabe oder Kontolöschung. Gemeinsame Abrechnungen bleiben sichtbar. Bei einer Kontolöschung entfernen wir die zugehörigen Meldungen und Blockierungen. Bei Fragen erreichst du uns unter info@useequa.com."
+    ],
+    [
       "Quizduelle und Zahlungsstände",
-      "Für ein vereinbartes Duell verknüpfen wir beide Konten mit dem betroffenen Anteil, den Antworten, Zeitpunkten und dem Ergebnis. Das Ergebnis kann den Zahlungsstand dieses Anteils nach den Spielregeln ändern. Equa überweist kein Geld. Die Daten dienen der Durchführung und Nachvollziehbarkeit der gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Bei einem falschen Ergebnis kannst du uns um Prüfung bitten."
+      "Für ein vereinbartes Duell verknüpfen wir beide Konten mit dem betroffenen Anteil, den Antworten, Zeitpunkten und dem Ergebnis. Um Wiederholungen zu vermeiden, speichern wir pro Konto und Frage den letzten Einsatzzeitpunkt, bis das Profil oder die Frage gelöscht wird. Ihr spielt um Punkte. Das Ergebnis ändert keine Zahlungsstände. Equa überweist kein Geld. Die Daten dienen der Durchführung und Nachvollziehbarkeit der gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Bei einem falschen Ergebnis kannst du uns um Prüfung bitten."
     ],
     [
       "Käufe und Equa Pro",
-      "Wenn du den Apple-Kaufbereich auf iOS nutzt, verarbeitet RevenueCat eine zufällige Kundenkennung und Angaben zu Apple-Käufen. Wir ordnen die Kennung deinem Konto zu und speichern Tarif und Gültigkeit für Prüfung und Wiederherstellung des Zugangs (Art. 6 Abs. 1 lit. b DSGVO). Der Store wickelt die Zahlung nach seinen eigenen Bedingungen ab. Kaufnachweise bleiben so lange erhalten, wie sie für den Zugang, die Wiederherstellung oder gesetzliche Aufbewahrungspflichten nötig sind (Art. 6 Abs. 1 lit. c DSGVO)."
+      "Wenn du den Apple-Kaufbereich auf iOS nutzt, verarbeitet RevenueCat eine zufällige Kundenkennung und Angaben zu Apple-Käufen. Wir ordnen die Kennung deinem Konto zu und speichern Tarif und Gültigkeit für Prüfung und Wiederherstellung des Zugangs (Art. 6 Abs. 1 lit. b DSGVO). Der Store wickelt die Zahlung nach seinen eigenen Bedingungen ab. Kaufnachweise bleiben so lange erhalten, wie sie für den Zugang, die Wiederherstellung oder gesetzliche Aufbewahrungspflichten nötig sind (Art. 6 Abs. 1 lit. c DSGVO). Bei einem zeitlich begrenzten Pass prüfen wir zusätzlich, wann der Zugang endet. Bei eingelösten Angeboten berücksichtigen wir die vom Store bestätigte Berechtigung."
     ],
     [
       "Benachrichtigungen und E-Mails",
@@ -50,7 +58,7 @@
     ],
     [
       "Support und Aufbewahrung",
-      "Bei Supportanfragen verarbeiten wir Nachricht, Konto-ID, E-Mail-Adresse und Vorgangsnummer für die Bearbeitung über Supabase, Brevo und unser Postfach bei united-domains. Grundlage ist die Vertragsdurchführung oder bei sonstigen Fragen unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. b oder f DSGVO). Der Datenbankeintrag ist nach 90 Tagen oder bei früherer Kontolöschung zur Löschung vorgesehen. Im Postfach gilt die Dauer der Bearbeitung einschließlich nötiger Rückfragen und gesetzlicher Aufbewahrungspflichten. Versandaufträge sind nach 45 Tagen zur Bereinigung vorgesehen."
+      "Bei Supportanfragen verarbeiten wir Nachricht, Konto-ID, E-Mail-Adresse und Vorgangsnummer für die Bearbeitung über Supabase, Brevo und unser Gmail-Postfach in Google Workspace. Grundlage ist die Vertragsdurchführung oder bei sonstigen Fragen unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. b oder f DSGVO). Der Datenbankeintrag ist nach 90 Tagen oder bei früherer Kontolöschung zur Löschung vorgesehen. Im Postfach gilt die Dauer der Bearbeitung einschließlich nötiger Rückfragen und gesetzlicher Aufbewahrungspflichten. Versandaufträge sind nach 45 Tagen zur Bereinigung vorgesehen."
     ],
     [
       "Konto und Daten löschen",
@@ -58,7 +66,7 @@
     ],
     [
       "Was nach der Löschung bleibt",
-      "Wir halten Kontodaten grundsätzlich für die Dauer des Kontos vor. Gemeinsame Abrechnungen bleiben mit einer technischen Kennung unter „Gelöschtes Konto“ erhalten, damit andere Beteiligte ihre Anteile weiter nachvollziehen und abrechnen können. Gruppen werden nach Möglichkeit übertragen. Grundlage für verbleibende Daten ist das berechtigte Interesse an nachvollziehbaren gemeinsamen Abrechnungen (Art. 6 Abs. 1 lit. f DSGVO). Für offene Ansprüche oder gesetzliche Pflichten können erforderliche Nachweise bis zur Klärung oder bis zum Ablauf der maßgeblichen Frist verbleiben. Sicherungskopien laufen nach dem jeweiligen Sicherungszyklus aus."
+      "Wir halten Kontodaten grundsätzlich für die Dauer des Kontos vor. Gemeinsame Abrechnungen bleiben mit einer technischen Kennung unter „Gelöschtes Konto“ erhalten, damit andere Beteiligte ihre Anteile weiter nachvollziehen und abrechnen können. Gruppen werden nach Möglichkeit übertragen. Grundlage für verbleibende Daten ist das berechtigte Interesse an nachvollziehbaren gemeinsamen Abrechnungen (Art. 6 Abs. 1 lit. f DSGVO). Für offene Ansprüche oder gesetzliche Pflichten können erforderliche Nachweise bis zur Klärung oder bis zum Ablauf der maßgeblichen Frist verbleiben. Zur Wiederherstellung nach einem Ausfall sichern wir die Datenbank und hochgeladene Dateien verschlüsselt. Die automatische Sicherung behält die letzten sieben geprüften Tagesstände lokal und die letzten 30 in Google Drive (Google Workspace). Gelöschte Daten können in älteren Sicherungen enthalten bleiben, bis diese ersetzt werden. Bei ausgefallenen Sicherungen kann das länger dauern. Für separate manuelle Sicherungen und den Papierkorb gelten eigene Löschfristen."
     ],
     [
       "Verarbeitung außerhalb des EWR",
@@ -76,7 +84,7 @@
   "en": [
     [
       "Equa for iOS and Android",
-      "Updated 24 December 2026. This notice covers the Equa app and people included in a bill as guests. Processing depends on the features available to you and which ones you use. For privacy questions, contact info@useequa.com."
+      "Updated 25 December 2026. This notice covers the Equa app and people included in a bill as guests. Processing depends on the features available to you and which ones you use. For privacy questions, contact info@useequa.com."
     ],
     [
       "Account, sign-in and profile",
@@ -91,6 +99,10 @@
       "We process friendships, groups, expenses, participants, shares, comments, receipts and payment status so you can settle bills together (Art. 6(1)(b) GDPR). Members and participants can see information shared with them. Other group members can also enter information about you. Share only necessary details. When exporting or sharing a statement, you decide which app or person receives a copy."
     ],
     [
+      "Group history and archive",
+      "Archiving is private to you. Group notices in your inbox contain the group name, type of change and time. You can dismiss each notice individually. Deletion requests last seven days. The group sees changes to membership, default shares and votes. Only involved members see changes to expenses and payments in the history. Deleting the group removes its history. When you leave or the group is deleted, your personal statement with the group name, date, amounts and payment status remains available to you until you delete your account."
+    ],
+    [
       "Guests without an account",
       "If you are listed as a guest, your name or alias, group association and bill details come from the person who added you or other participants. We process them for the participants’ legitimate interest in a clear, accurate split of shared expenses (Art. 6(1)(f) GDPR). Participants can see shared expense details. No account is required. To request correction, erasure or object, contact info@useequa.com."
     ],
@@ -103,12 +115,16 @@
       "When you scan a receipt, Equa sends the selected image through Supabase to Microsoft Azure Document Intelligence to recognise items and prices. Microsoft describes temporary storage of input and results for 24 hours. An attachment saved separately remains part of the expense. We process scans at your request (Art. 6(1)(b) GDPR). To prevent abuse and enforce usage limits we count jobs and temporarily hold a job reference for retrieval (Art. 6(1)(f) GDPR). Cover unnecessary details. You can enter amounts manually and manage device permissions in system settings."
     ],
     [
+      "Reports and blocks",
+      "When you report abuse, we store both account IDs, the comment ID if applicable, the reason, the time and the review status to investigate and respond. When you block someone, we link both account IDs until you unblock them or either account is deleted. Shared accounting records remain visible. We remove associated reports and blocks upon account deletion. Contact info@useequa.com with any questions."
+    ],
+    [
       "Quiz duels and balances",
-      "For a duel you agree to, we link both accounts with the share in question, answers, times and result. The outcome can change that share’s payment status under the game rules. Equa does not transfer money. We use the data to run and document the chosen feature (Art. 6(1)(b) GDPR). You may ask us to review an incorrect result."
+      "For a duel you agree to, we link both accounts with the share in question, answers, times and result. To avoid repeats, we keep the last time each question was assigned to your account until the profile or question is deleted. You play for points. The result does not affect any balance. Equa does not transfer money. We use the data to run and document the chosen feature (Art. 6(1)(b) GDPR). You may ask us to review an incorrect result."
     ],
     [
       "Purchases and Equa Pro",
-      "When you use the Apple purchase area on iOS, RevenueCat processes a random customer ID and information about Apple purchases. We associate this ID with your account and keep plan and validity details to check and restore access (Art. 6(1)(b) GDPR). The store processes payment under its own terms. Purchase records are retained as needed to provide or restore access and meet statutory record-keeping duties (Art. 6(1)(c) GDPR)."
+      "When you use the Apple purchase area on iOS, RevenueCat processes a random customer ID and information about Apple purchases. We associate this ID with your account and keep plan and validity details to check and restore access (Art. 6(1)(b) GDPR). The store processes payment under its own terms. Purchase records are retained as needed to provide or restore access and meet statutory record-keeping duties (Art. 6(1)(c) GDPR). For a time-limited pass we also check when access ends. For redeemed offers we use the entitlement confirmed by the store."
     ],
     [
       "Notifications and emails",
@@ -124,7 +140,7 @@
     ],
     [
       "Support and retention",
-      "For support requests we process the message, account ID, email and ticket number using Supabase, Brevo and our mailbox at united-domains. We do so to fulfil our contract or, for other enquiries, for our legitimate interest in responding (Art. 6(1)(b) or (f) GDPR). The database ticket is scheduled for erasure after 90 days or on earlier account deletion. Mailbox records are kept for handling the request and follow-up, subject to statutory retention. Mail delivery jobs are scheduled for cleanup after 45 days."
+      "For support requests we process the message, account ID, email and ticket number using Supabase, Brevo and our Gmail inbox in Google Workspace. We do so to fulfil our contract or, for other enquiries, for our legitimate interest in responding (Art. 6(1)(b) or (f) GDPR). The database ticket is scheduled for erasure after 90 days or on earlier account deletion. Mailbox records are kept for handling the request and follow-up, subject to statutory retention. Mail delivery jobs are scheduled for cleanup after 45 days."
     ],
     [
       "Delete your account and data",
@@ -132,7 +148,7 @@
     ],
     [
       "What remains after deletion",
-      "We generally keep account data for the lifetime of the account. Shared statements remain under “Deleted account” with a technical ID so others can understand and settle their shares. We transfer groups where possible. Retaining shared records is based on the participants’ legitimate interest in verifiable accounts (Art. 6(1)(f) GDPR). Evidence necessary for open claims or legal obligations may remain until resolution or the applicable deadline. Backup copies expire according to the relevant backup cycle."
+      "We generally keep account data for the lifetime of the account. Shared statements remain under “Deleted account” with a technical ID so others can understand and settle their shares. We transfer groups where possible. Retaining shared records is based on the participants’ legitimate interest in verifiable accounts (Art. 6(1)(f) GDPR). Evidence necessary for open claims or legal obligations may remain until resolution or the applicable deadline. We encrypt backups of the database and uploaded files to recover from outages. Automatic backups keep the last seven verified daily snapshots locally and the last 30 in Google Drive (Google Workspace). Deleted information may remain in earlier backups until they are rotated out. Failed backups can extend that period. Manual copies and items in the trash have separate retention periods."
     ],
     [
       "Processing outside the EEA",

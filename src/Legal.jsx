@@ -9,9 +9,11 @@ const anchors = [
   'profil',
   'sichtbarkeit',
   'ausgaben',
+  'gruppenverlauf',
   'gaeste',
   'gastlinks',
   'belege',
+  'meldungen',
   'quiz',
   'pro',
   'mitteilungen',
@@ -28,7 +30,6 @@ const providers = {
   Vercel: 'https://vercel.com/legal/dpa',
   Supabase: 'https://supabase.com/legal/customer-resources/data-processing-addendum',
   Brevo: 'https://www.brevo.com/de/legal/privacypolicy/',
-  'united-domains': 'https://www.united-domains.de/unternehmen/datenschutz/',
   Microsoft:
     'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/faq?view=doc-intel-4.0.0',
   Expo: 'https://expo.dev/privacy',
@@ -53,7 +54,7 @@ export function Legal({ id, de }) {
   const other = root + (app ? 'datenschutz/' : 'app-datenschutz/')
   const vendors = app
     ? ['Supabase', 'Microsoft', 'Brevo', 'Expo', 'Apple', 'Google', 'Sentry', 'RevenueCat']
-    : ['Vercel', 'Supabase', 'Brevo', 'united-domains']
+    : ['Vercel', 'Supabase', 'Brevo', 'Google']
   return (
     <article className="reading legal-copy">
       {privacy && (
@@ -123,6 +124,29 @@ export function Legal({ id, de }) {
           {anchor === 'widerspruch' && <a href="mailto:info@useequa.com">info@useequa.com</a>}
         </section>
       ))}
+      {terms && (
+        <aside aria-labelledby="product-info">
+          <h2 id="product-info">{t('Hinweise zur App', 'About the app')}</h2>
+          <p>
+            {t(
+              'Im Quizduell spielt ihr um Punkte. Eure offenen Beträge bleiben gleich.',
+              'In a quiz duel you play for points. Your outstanding balances stay the same.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Wenn du Equa Pro über Apple abonnierst, siehst du Preis, Laufzeit und eine mögliche Probezeit vor dem Kauf. Das Abo verlängert sich automatisch, bis du es bei Apple kündigst. Das Löschen deines Equa-Kontos beendet das Abo nicht.',
+              'If you subscribe to Equa Pro through Apple, you see the price, duration and any trial before purchase. The subscription renews automatically until you cancel it through Apple. Deleting your Equa account does not cancel your subscription.',
+            )}
+          </p>
+          <nav aria-label={t('Abo und Datenschutz', 'Subscription and privacy')}>
+            <a href="https://apps.apple.com/account/subscriptions">
+              {t('Apple-Abo verwalten', 'Manage Apple subscription')}
+            </a>
+            <a href={other + '#pro'}>{t('Datenschutz bei Käufen', 'Purchase privacy')}</a>
+          </nav>
+        </aside>
+      )}
       {privacy && (
         <nav aria-label={t('Rechtsquellen', 'Legal sources')}>
           <a
