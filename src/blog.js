@@ -17,8 +17,8 @@ const descriptions = [
 export const posts = [
   {
     slug: 'quizduell', tag: 'updates', image: '/journal/quizduell.webp', link: 'pro',
-    title: ['Vier Fragen um einen Kaffee. Das Equa-Quizduell', 'Four questions for a coffee. Meet the Equa quiz'],
-    intro: ['Du schuldest Mia 4 € für Kaffee und forderst sie heraus. Spiel eine Proberunde und sieh, wann dein Anteil erlassen wird.', 'You owe Mia €4 for coffee. Try a practice quiz and see when she picks up the tab and when you still owe her.'],
+    title: ['Vier Fragen beim Kaffee. Das Equa-Quizduell', 'Four questions over coffee. Meet the Equa quiz'],
+    intro: ['Fordere Mia zu einer Proberunde heraus. Wer mehr richtige Antworten gibt, gewinnt das Duell. Euer Saldo bleibt gleich.', 'Play a practice round against Mia. The player with more correct answers wins. Your balance stays the same.'],
     alt: ['Goldener Quizpokal vor blauen Strahlen und Konfetti', 'Gold quiz trophy against blue rays and confetti'],
   },
   {

@@ -74,7 +74,7 @@ export const translations = {
       steps: [
         { title: 'Erfassen', desc: 'Trage gemeinsame Ausgaben ein – schnell und unkompliziert.' },
         { title: 'Aufteilen', desc: 'Teile die Kosten fair auf. Flexibel nach Person oder Anteil.' },
-        { title: 'Quiz spielen', desc: 'Reduziere Schulden spielerisch mit Quiz-Challenges.' },
+        { title: 'Quiz spielen', desc: 'Fordere Freunde zu vier Fragen heraus. Jeder Treffer bringt einen Punkt.' },
         { title: 'Überblick', desc: 'Alle Forderungen im Blick. Statistiken in Echtzeit.' },
       ],
     },
@@ -189,7 +189,7 @@ export const translations = {
       steps: [
         { title: 'Record', desc: 'Enter shared expenses – quick and easy.' },
         { title: 'Split', desc: 'Split costs fairly. Flexible by person or share.' },
-        { title: 'Play Quiz', desc: 'Reduce debts playfully with quiz challenges.' },
+        { title: 'Play Quiz', desc: 'Challenge friends to four questions. Earn one point for each correct answer.' },
         { title: 'Overview', desc: 'All balances at a glance. Real-time statistics.' },
       ],
     },

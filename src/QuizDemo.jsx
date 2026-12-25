@@ -123,15 +123,15 @@ export function QuizDemo({ article = false }) {
             Equa Pro &nbsp; / &nbsp; {t('Quizduell', 'Quiz challenge')}
           </span>
           <h2>
-            {t('Wer zahlt', 'Who pays')}
+            {t('Wer gewinnt', 'Who wins')}
             <br />
-            <em>{t('den Kaffee?', 'for coffee?')}</em>
+            <em>{t('die Runde?', 'this round?')}</em>
             <img src="/duel/cappuccino.svg" width="118" height="97" fetchPriority="low" alt="" />
           </h2>
           <p>
             {t(
-              'Du schuldest Mia 4 €. Gewinnst du das Duell, geht der Kaffee auf sie. Bei Gleichstand oder Niederlage bleiben die 4 € offen.',
-              'Mia covered your €4 coffee. Beat her over four questions and it’s on her. Draw or lose and you still owe her €4.',
+              'Mia hat gerade den Kaffee bezahlt. Schaffst du mehr richtige Antworten als sie? Ihr spielt um Punkte. Euer Saldo bleibt gleich.',
+              'Mia just paid for coffee. Can you get more answers right than she does? You play for points. Your balance stays the same.',
             )}
           </p>
           <a href={root + 'blog/quizduell/'}>
@@ -149,7 +149,7 @@ export function QuizDemo({ article = false }) {
       >
         <div className="duel-ticket">
           <span>{t('Proberunde', 'Practice round')}</span>
-          <span>{t('Cappuccino · 4,00 €', 'Cappuccino · €4.00')}</span>
+          <span>{t('Vier Fragen', 'Four questions')}</span>
         </div>
         <div className="duel-score">
           {player(false)}
@@ -276,9 +276,7 @@ export function QuizDemo({ article = false }) {
                     : t('Mia gewinnt', 'Mia wins')}
               </h3>
               <p>
-                {won
-                  ? t('Mia würde dir die 4 € erlassen.', 'Mia would waive your €4.')
-                  : t('Du würdest Mia weiter 4 € schulden.', 'You would still owe Mia €4.')}
+                {t('Euer Saldo bleibt gleich.', 'Your balance stays the same.')}
               </p>
               <button className="duel-go" onClick={() => advance(-1)}>
                 <RotateCcw size={17} />

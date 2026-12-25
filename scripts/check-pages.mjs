@@ -160,14 +160,21 @@ for (const lang of ['de', 'en']) {
     assert.equal(html.match(/<h1>/g)?.length, 1, path)
     if (id === 'datenschutz' || id === 'app-datenschutz') {
       const app = id === 'app-datenschutz'
-      for (const anchor of ['gaeste', 'rechte', 'widerspruch', 'transfers', ...(app ? ['konto-loeschen','folgen','gastlinks'] : ['statistik','konto'])]) {
+      for (const anchor of ['gaeste', 'rechte', 'widerspruch', 'transfers', ...(app ? ['konto-loeschen','folgen','gastlinks','gruppenverlauf','meldungen','quiz','pro'] : ['statistik','konto'])]) {
         assert.equal(html.split('<h2 id="' + anchor + '">').length, 2, path + '#' + anchor)
       }
-      assert.equal(html.match(/<h2 id="[^"]+">/g)?.length, app ? 18 : 13, path)
+      assert.equal(html.match(/<h2 id="[^"]+">/g)?.length, app ? 20 : 13, path)
       assert.ok(html.includes('href="' + (lang === 'de' ? '/' : '/en/') + (app ? 'datenschutz/' : 'app-datenschutz/') + '"'), path)
+      assert.ok(html.includes('Google Workspace'), path)
+      assert.ok(!html.includes('united-domains'), path)
+      if (app) assert.ok(html.includes('Google Drive'), path)
       if (app) assert.ok(html.includes('mailto:info@useequa.com?subject='), path)
     }
     if (id === 'nutzungsbedingungen') {
+      assert.ok(html.includes('id="product-info"'), path)
+      assert.ok(html.includes('https://apps.apple.com/account/subscriptions'), path)
+      assert.ok(html.includes(pagePath(lang, 'app-datenschutz') + '#pro'), path)
+      assert.ok(html.includes(lang === 'de' ? 'beendet das Abo nicht' : 'does not cancel your subscription'), path)
       assert.equal(html.match(/<h2 id="terms-/g)?.length, 4, path)
       assert.ok(html.includes('Version 1'), path)
       assert.ok(html.includes(lang === 'de' ? 'Equa überweist dabei kein Geld.' : 'Equa does not transfer money.'), path)
@@ -337,5 +344,14 @@ for (const lang of ['de', 'en']) {
       assert.ok(main[0][0].includes('max-width:') && main[1][0].includes('width >'), path)
     }
     for (const [, , src] of hints) assert.ok((await readFile('dist' + src)).length, src)
+  }
+}
+
+for (const lang of ['de', 'en']) {
+  for (const suffix of ['', 'blog/quizduell/']) {
+    const file = 'dist' + pagePath(lang, '') + suffix + 'index.html'
+    const html = await readFile(file, 'utf8')
+    assert.ok(html.includes(lang === 'de' ? 'um Punkte' : 'for points'), file)
+    assert.doesNotMatch(html, /geht der Kaffee auf sie|it’s on her|waive your|würde dir die 4/i, file)
   }
 }
