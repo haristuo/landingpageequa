@@ -10,7 +10,7 @@ export const tools = new Set(Object.keys(pages).filter(id =>
   (!library[id] && id.endsWith('-alternative'))
 ))
 const paths = new Set(['de', 'en'].flatMap(lang =>
-  ['', ...Object.keys(pages).filter(id => !['datenschutz', 'app-datenschutz', 'impressum'].includes(id))].map(id => pagePath(lang, id))
+  ['', ...Object.keys(pages).filter(id => !['datenschutz', 'app-datenschutz', 'impressum', 'nutzungsbedingungen'].includes(id))].map(id => pagePath(lang, id))
 ))
 
 export function eligible(url, referrer, choice) {

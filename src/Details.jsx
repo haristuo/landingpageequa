@@ -230,7 +230,7 @@ export function Details({ id }) {
   const hub = id === 'equa-split'
   const food = ['trinkgeldrechner', 'rechnung-im-restaurant', 'klusek-alternative', 'restaurant', 'brunch', 'grillabend', 'lieferdienst', 'geburtstag'].includes(id)
   const calculator = !!example || !!guide,
-    legal = ['datenschutz', 'app-datenschutz', 'impressum'].includes(id),
+    legal = ['datenschutz', 'app-datenschutz', 'impressum', 'nutzungsbedingungen'].includes(id),
     compare = !entry && id.endsWith('-alternative'),
     split = id.startsWith('splitwise')
   const related = [

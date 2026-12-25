@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 import { library } from '../src/library.js'
 import { pages, topics } from '../src/pages.js'
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-const legalPages = new Set(['impressum', 'datenschutz', 'app-datenschutz'])
+const legalPages = new Set(['impressum', 'datenschutz', 'app-datenschutz', 'nutzungsbedingungen'])
 const legalNotice = await readFile('dist/impressum/index.html', 'utf8')
 const provider = legalNotice.match(/<span data-nosnippet="">([^<]+)/)?.[1].trim()
 assert.ok(provider, 'Missing provider name in legal notice')
@@ -166,6 +166,11 @@ for (const lang of ['de', 'en']) {
       assert.equal(html.match(/<h2 id="[^"]+">/g)?.length, app ? 18 : 13, path)
       assert.ok(html.includes('href="' + (lang === 'de' ? '/' : '/en/') + (app ? 'datenschutz/' : 'app-datenschutz/') + '"'), path)
       if (app) assert.ok(html.includes('mailto:info@useequa.com?subject='), path)
+    }
+    if (id === 'nutzungsbedingungen') {
+      assert.equal(html.match(/<h2 id="terms-/g)?.length, 4, path)
+      assert.ok(html.includes('Version 1'), path)
+      assert.ok(html.includes(lang === 'de' ? 'Equa überweist dabei kein Geld.' : 'Equa does not transfer money.'), path)
     }
     if (legal) {
       assert.ok(html.includes('<meta name="robots" content="noindex,follow"'), path)

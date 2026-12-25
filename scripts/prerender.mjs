@@ -97,7 +97,7 @@ for (const lang of ['de', 'en']) {
       .replace('property="og:image:height" content="630"', 'property="og:image:height" content="1080"')
       .replace('</head>', '<meta property="og:video" content="' + origin + film.base + '.mp4" />\n    <meta property="og:video:type" content="video/mp4" />\n  </head>')
     // Legal disclosures stay accessible from the footer and crawlable for noindex.
-    const legal = ['impressum','datenschutz','app-datenschutz'].includes(id)
+    const legal = ['impressum','datenschutz','app-datenschutz', 'nutzungsbedingungen'].includes(id)
     const html = template
       .replace('</head>', legal ? '<meta name="robots" content="noindex,follow" />\n  </head>' : '</head>')
       .replace('<title>', () => visualHints(content, film, id) + '\n    <title>')

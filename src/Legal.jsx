@@ -1,4 +1,5 @@
 import { legalContacts } from './legalContacts'
+import { appTerms } from './appTerms'
 import { appPrivacy } from './appPrivacy'
 import { webPrivacy } from './webPrivacy'
 import './legal.css'
@@ -41,9 +42,12 @@ export function Legal({ id, de }) {
   const contact = legalContacts[id]
   const t = (a, b) => (de ? a : b)
   const app = id === 'app-datenschutz'
-  const privacy = id !== 'impressum'
+  const terms = id === 'nutzungsbedingungen'
+  const privacy = !terms && id !== 'impressum'
   const root = de ? '/' : '/en/'
-  const blocks = app
+  const blocks = terms
+    ? appTerms[id][t('de', 'en')].map((row, i) => [`terms-${i + 1}`, ...row])
+    : app
     ? appPrivacy[id][t('de', 'en')].map((row, i) => [anchors[i], ...row])
     : (webPrivacy[id]?.map((row) => [row[0], ...row[t(1, 2)]]) ?? [])
   const other = root + (app ? 'datenschutz/' : 'app-datenschutz/')
@@ -76,7 +80,7 @@ export function Legal({ id, de }) {
           <br />
           {contact.street}
           <br />
-          {contact.city} · {t('Deutschland', 'Germany')}
+          {contact.city}{terms ? ', Deutschland' : ' · ' + t('Deutschland', 'Germany')}
         </span>
         <br />
         <a href="mailto:info@useequa.com">info@useequa.com</a>
