@@ -5,12 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/check-pages.mjs",
+    "build": "bash scripts/security.sh && node scripts/responsive-assets.mjs && vite build && node scripts/prerender.mjs && node scripts/check-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test scripts/*.test.mjs",
-    "predev": "node scripts/responsive-assets.mjs",
-    "prebuild": "node scripts/responsive-assets.mjs"
+    "predev": "node scripts/responsive-assets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -33,7 +32,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
     "postcss": "^8.5.8",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "vite": "^8.0.0"
   }
