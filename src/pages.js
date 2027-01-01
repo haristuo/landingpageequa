@@ -129,8 +129,8 @@ export const pages = {
     ['Presse', 'Press'],
     ['Equa für |Redaktionen.', 'Equa |press kit.'],
     [
-      'Pressekontakt, Logo und Grafiken von Equa. Vergleiche an 126 Beispielen, wie eine spätere Anreise den Kostenanteil im Ferienhaus verändert.',
-      'Equa press contact, logo and graphics. Explore 126 examples showing how arriving late affects a guest’s share of a holiday rental.',
+      'Equa aus München. Hier findest du Pressekontakt, Logo, Grafiken und Beispieldaten zu 25 Mietaufteilungen und 126 Ferienhausabrechnungen.',
+      'Contact Equa in Munich, download the logo and charts, and check 25 rent splits and 126 holiday rental examples with the original calculations.',
     ],
   ],
   impressum: [

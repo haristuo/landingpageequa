@@ -75,8 +75,10 @@ export function preview(lang, id) {
     return { image: origin + '/media/journal/' + slug + '.png', alt: alt[Number(english)] }
   }
   const rental = ['ferienhaus-aufteilen', 'ferienhaus-kosten', 'personennaechte', 'presse'].includes(id)
-  const kind = rental ? 'ferienhaus' : id === 'miete' ? 'miete' : 'equa'
+  const income = ['gemeinsame-kosten-paare', 'kosten-nach-einkommen'].includes(id)
+  const kind = income ? 'einkommen' : rental ? 'ferienhaus' : id === 'miete' ? 'miete' : 'equa'
   const alts = {
+    einkommen: ['1.500 € Miete bei 2.400 € und 1.600 € netto. Je 750 € oder 900 € und 600 € nach Einkommen.', '€1,500 rent on net incomes of €2,400 and €1,600. Pay €750 each or €900 and €600 by income.'],
     ferienhaus: ['Der später anreisende Gast zahlt 60 € nach Belegung oder 72 € nach Personennächten.', 'The late guest pays €60 by nightly occupancy or €72 by guest nights.'],
     miete: ['WG-Miete mit Nebenkosten für drei Zimmer mit 14, 18 und 22 Quadratmetern.', 'Rent and bills for three bedrooms measuring 14, 18 and 22 square metres.'],
     equa: ['Equa – 29 kostenlose Rechner für gemeinsame Ausgaben.', 'Equa – 29 free calculators for splitting expenses.'],
@@ -181,14 +183,37 @@ export function structuredData(lang, id) {
     }
   }
   if (id === 'presse') {
+    const dataset = (anchor, file, name, summary, datePublished) => ({
+      '@type': 'Dataset', '@id': url + '#' + anchor, url: url + '#' + anchor,
+      name, description: summary, datePublished, inLanguage: lang,
+      creator: { '@id': publisher }, isAccessibleForFree: true,
+      image: origin + '/media/' + file + '-' + lang + '.png',
+      distribution: {
+        '@type': 'DataDownload', encodingFormat: 'text/csv',
+        contentUrl: origin + '/media/' + file + '-' + lang + '.csv',
+      },
+    })
+    page.mainEntity = [
+      dataset('material', 'ferienhaus',
+        l ? 'Holiday rental costs for late arrivals' : 'Ferienhauskosten bei späterer Anreise',
+        l ? '126 calculated examples comparing two ways to divide a holiday rental at €180 per night.' : '126 Modellrechnungen zu zwei Aufteilungen eines Ferienhauses für 180 € pro Nacht.',
+        '2026-12-22'),
+      dataset('einkommen', 'einkommen',
+        l ? 'Rent split equally or by income' : 'Miete zu gleichen Teilen oder nach Einkommen',
+        l ? '25 model calculations compare equal and income-based rent shares for two people with €4,000 in combined monthly take-home pay.' : '25 Modellrechnungen vergleichen die Miete bei 50/50 und nach Einkommen für zwei Personen mit zusammen 4.000 € netto im Monat.',
+        '2027-01-01'),
+    ]
+  }
+  if (topics.some(([, ids]) => ids.includes(id))) {
     page.mainEntity = {
-      '@type': 'Dataset', '@id': url + '#material', url: url + '#material',
-      name: l ? 'Holiday rental costs for late arrivals' : 'Ferienhauskosten bei späterer Anreise',
-      description: l ? '126 calculated examples comparing two ways to divide a holiday rental at €180 per night.' : '126 Modellrechnungen zu zwei Aufteilungen eines Ferienhauses für 180 € pro Nacht.',
-      inLanguage: lang, creator: { '@id': publisher }, datePublished: '2026-12-22',
-      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: origin + '/media/ferienhaus-' + lang + '.csv' },
+      '@type': 'WebApplication', '@id': url + '#tool', url: url + '#tool',
+      name: title, description, inLanguage: lang, operatingSystem: 'Any',
+      applicationCategory: 'FinanceApplication', isAccessibleForFree: true,
+      publisher: { '@type': 'Organization', '@id': publisher, name: 'Equa', url: origin + '/' },
+      image: preview(lang, id).image, mainEntityOfPage: { '@id': page['@id'] },
     }
   }
+  if (id === 'ueber-uns') page.mainEntity = { '@id': publisher }
   if (id === 'equa-split') {
     page.mainEntity = {
       '@type': 'ItemList',
