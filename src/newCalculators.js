@@ -9,8 +9,8 @@ export const newCalculators = {
       ['Nach Einkommen', 'Split by income'],
       ['Zwei Gehälter, |ein Haushalt.', 'Two incomes, |one home.'],
       [
-        'Ihr verdient unterschiedlich viel? Gib eure Nettoeinkommen und die gemeinsamen Kosten ein. Der Rechner zeigt, wie viel jeder von euch zahlt.',
-        'Enter each partner’s take-home pay to split rent and bills proportionally. If you earn 60% of your combined income, you pay €900 of a €1,500 bill.',
+        'Wie viel Miete zahlt jeder? Gib die Kosten und das Nettoeinkommen jeder Person für denselben Zeitraum ein. So siehst du den Anteil pro Person.',
+        'Enter shared bills and each person’s take-home pay for the same period. If you earn 60% of the combined income, your share of €1,500 is €900.',
       ],
     ],
     related: ['paare', 'gemeinsame-kosten-paare', 'kosten-prozentual-teilen'],
@@ -139,8 +139,8 @@ export const newCalculators = {
       ['Fahrtkosten berechnen', 'Fuel cost calculator'],
       ['Eine Strecke, |ein Auto.', 'One car, |one journey.'],
       [
-        'Was kostet die Fahrt pro Person? Gib die Strecke in km, den Verbrauch und den Spritpreis ein. Maut und Parkgebühren kannst du gleich mit aufteilen.',
-        'Enter the distance in km, fuel consumption and price per litre. See the fuel cost for the trip and what each person pays including tolls and parking.',
+        'Was kostet die Fahrt pro Person? Gib Strecke, Verbrauch und Literpreis ein. Fallen weder Maut noch Parkgebühren an, trage bei „Maut und Parken“ 0 ein.',
+        'Calculate fuel costs per person from distance, litres per 100 km and price per litre. Enter 0 for tolls and parking if you have no extra costs.',
       ],
     ],
     related: ['spritkosten-teilen', 'reisen', 'taxi-teilen'],
@@ -170,7 +170,7 @@ export const newCalculators = {
       ['Trinkgeldrechner', 'Tip calculator'],
       ['Mit Trinkgeld |bitte.', 'Tip |included.'],
       [
-        'Wie viel sind 10 % Trinkgeld bei 85 €? Mit 8,50 € Trinkgeld zahlt ihr 93,50 €. Gib Rechnung und Prozentsatz ein und sieh den Betrag pro Person.',
+        'Wie viel sind 10 % Trinkgeld bei 85 €? Mit 8,50 € Trinkgeld sind es insgesamt 93,50 €. Gib Rechnung und Prozentsatz ein und sieh den Betrag pro Person.',
         'A 10% tip on €85 brings the bill to €93.50. Enter your bill and tip percentage to see the tip, total and equal share for each guest.',
       ],
     ],
@@ -204,7 +204,7 @@ export const newCalculators = {
       ['Pfand aufteilen', 'Split deposits'],
       ['Wer behält |die Tasse?', 'Who keeps |the mug?'],
       [
-        'Eine Tasse bleibt als Andenken? Berechne, wie viel Pfand ihr zurückbekommt und wer zusätzlich zum Getränk noch das Tassenpfand zahlt.',
+        'Eine Tasse bleibt als Andenken? Berechne, wie viel Pfand die Gruppe zurückbekommt und wer zusätzlich zum Getränk das Tassenpfand zahlt.',
         'Keeping a souvenir mug? See how much deposit your group gets back for returned cups and what each person pays for drinks and any mugs they keep.',
       ],
     ],
