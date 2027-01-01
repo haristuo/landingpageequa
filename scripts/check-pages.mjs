@@ -321,7 +321,14 @@ for (const lang of ['de', 'en']) {
     assert.equal(png.readUInt32BE(20),630)
     if (id === 'presse') {
       const downloads = [...html.matchAll(/href="https:\/\/useequa.com(\/media\/[^"]+)" download/g)]
-      assert.equal(downloads.length,5)
+      assert.equal(downloads.length, 7)
+      const [press] = JSON.parse(structuredData(lang, id))['@graph']
+      for (const dataset of press.mainEntity) {
+        assert.ok(html.includes('id="' + new URL(dataset.url).hash.slice(1) + '"'))
+        for (const asset of [dataset.image, dataset.distribution.contentUrl]) {
+          assert.ok(html.includes('href="' + asset + '" download'))
+        }
+      }
       for (const [, path] of downloads) assert.ok((await readFile('dist'+path)).length > 1000)
     }
   }

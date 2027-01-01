@@ -444,6 +444,16 @@ export function Details({ id }) {
                   'One friend covered the hotel, someone else booked train tickets. Who was at the last dinner? Equa brings each expense together and shows which payments remain.',
                 )}
               </p>
+              <h2>{t('Welcher Rechner passt?', 'Which calculator should I use?')}</h2>
+              <p>
+                {t('Für mehrere Belege nutze den ', 'For several receipts, use the ')}
+                <a href={root + 'rechner/'}>{t('Gruppenrechner', 'group expense calculator')}</a>.
+                {' '}{t('Für die Miete kannst du nach ', 'For rent, split by ')}
+                <a href={root + 'miete/'}>{t('Zimmergröße', 'room size')}</a>
+                {t(' oder nach ', ' or ')}
+                <a href={root + 'kosten-nach-einkommen/'}>{t('Nettoeinkommen', 'take-home pay')}</a>
+                {t(' rechnen. Equa zeigt die Beträge an. Du überweist das Geld selbst.', '. Equa shows the amounts. You transfer the money yourself.')}
+              </p>
               <h2>{t('Wie es weitergeht', 'What’s next')}</h2>
               <p>
                 {t(

@@ -1,3 +1,4 @@
+import { incomeCSV } from './income-cases.mjs'
 import sharp from 'sharp'
 import { blogPages, posts } from '../src/blog.js'
 import { routeData } from './page-content.mjs'
@@ -75,6 +76,7 @@ function visualHints(content, film, id) {
 }
 
 for (const lang of ['de', 'en']) {
+  await writeFile('dist/media/einkommen-' + lang + '.csv', incomeCSV(lang))
   await writeFile('dist/media/ferienhaus-' + lang + '.csv', asCSV(lang))
   const urls = []
   for (const id of ['', ...Object.keys(pages)]) {

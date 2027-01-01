@@ -25,6 +25,13 @@ export function Reading({ item }) {
       <p>
         <a href={root + target + '/'}>{pages[target][0][l]} ↗</a>
       </p>
+      {target === 'kosten-nach-einkommen' && (
+        <p>
+          <a href={root + 'presse/#einkommen'}>
+            {de ? 'Grafik und 25 Mietbeispiele zum Download' : 'Download the chart and 25 rent examples'}
+          </a>
+        </p>
+      )}
       {target === 'personennaechte' && (
         <p>
           <a href={root + 'presse/#material'}>

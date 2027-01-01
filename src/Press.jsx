@@ -4,6 +4,7 @@ import { origin, preview } from './lib/seo'
 export function Press() {
   const { root, lang } = useLang()
   const t = (de, en) => (lang === 'de' ? de : en)
+  const income = preview(lang, 'kosten-nach-einkommen')
   const chart = preview(lang, 'ferienhaus-aufteilen')
   return (
     <article className="reading">
@@ -78,6 +79,56 @@ export function Press() {
           </a>
         </p>
       </details>
+
+      <h2 id="einkommen">{t('1.500 € Miete. Wer zahlt wie viel?', '€1,500 in rent. Who pays what?')}</h2>
+      <p>
+        {t(
+          'Liv verdient 2.400 € netto im Monat, Ben 1.600 €. Bei 50/50 zahlen beide 750 € Miete. Nach Einkommen zahlt Liv 900 € und Ben 600 €. So geben beide 37,5 % ihres Nettoeinkommens für die Miete aus.',
+          'Liv takes home €2,400 a month and Ben €1,600. An equal rent split costs them €750 each. A split by income puts Liv’s share at €900 and Ben’s at €600. Both spend 37.5% of their take-home pay on rent.',
+        )}
+      </p>
+      <figure>
+        <img src={income.image} alt={income.alt} loading="lazy" width="1200" height="630" />
+        <figcaption>
+          <a href={income.image} download>{t('Grafik herunterladen', 'Download chart')} (PNG)</a>
+          {' · '}
+          <a href={root + 'kosten-nach-einkommen/'}>{t('Mit eigenen Zahlen rechnen', 'Try your own numbers')}</a>
+        </figcaption>
+      </figure>
+      <p>
+        {t(
+          'Bei gleichbleibenden Beträgen zahlt Liv in zwölf Monaten 1.800 € mehr als bei 50/50 und Ben 1.800 € weniger. Die Gesamtmiete bleibt gleich. Alle 25 Beispiele sind Modellrechnungen ohne Nutzerdaten.',
+          'Over 12 months with the same figures, Liv pays €1,800 more than under a 50/50 split and Ben pays €1,800 less. The total rent stays the same. All 25 examples use hypothetical figures and no customer data.',
+        )}
+      </p>
+      <p>
+        <a href={origin + '/media/einkommen-' + lang + '.csv'} download>
+          {t('25 Mietbeispiele herunterladen', 'Download 25 rent examples')} (CSV)
+        </a>
+        {' · '}
+        <a href={root + 'gemeinsame-kosten-paare/'}>{t('Drei Modelle im Vergleich', 'Compare three ways to split bills')}</a>
+      </p>
+      <details>
+        <summary>{t('Wie entstehen die 25 Beispiele?', 'How are the 25 examples calculated?')}</summary>
+        <p>
+          {t(
+            'Bei zusammen 4.000 € netto im Monat verdient Person A zwischen 50 % und 70 % in Schritten von fünf Prozentpunkten. Person B verdient den Rest. Für jede der fünf Aufteilungen steigt die Monatsmiete in 300-€-Schritten von 900 € auf 2.100 €.',
+            'Person A earns 50%, 55%, 60%, 65% or 70% of the combined €4,000 monthly take-home pay. Person B earns the rest. For each income split, monthly rent runs from €900 to €2,100 in €300 steps.',
+          )}
+        </p>
+        <p>
+          {t(
+            'Multipliziere die Miete mit dem Einkommensanteil einer Person und ziehe die halbe Miete ab. Das ergibt die monatliche Differenz zu 50/50. Für die Jahresdifferenz multiplizierst du sie mit zwölf.',
+            'Multiply rent by each person’s share of income, then subtract half the rent. The result is the monthly change from a 50/50 split. Multiply it by 12 for the annual change.',
+          )}
+        </p>
+      </details>
+      <p>
+        {t('Quelle', 'Source')}{' · '}
+        <a href={root + 'presse/#einkommen'}>{t('Equa, Miete nach Einkommen', 'Equa, rent by income')}</a>
+        {' · '}
+        <time dateTime="2027-01-01">{t('1. Januar 2027', '1 January 2027')}</time>
+      </p>
 
       <h2>{t('Logo und weitere Grafiken', 'Logo and additional graphics')}</h2>
       <p>

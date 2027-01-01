@@ -20,6 +20,14 @@ Two nights cost €180 each. Two people stay both nights and a third joins for o
 
 The [reproducible examples](scripts/rental-cases.mjs) cover 126 combinations of group size, stay length and arrival day. They use modelled expenses, with no customer or booking data.
 
+## Miete nach Einkommen / Rent by income
+
+Bei 1.500 € Miete zahlen zwei Personen je 750 € oder bei einem Einkommensverhältnis von 60 zu 40 jeweils 900 € und 600 €. Bei monatlich 2.400 € und 1.600 € netto geben beide im zweiten Fall 37,5 % für die Miete aus. [Rechner](https://useequa.com/kosten-nach-einkommen/) · [Grafik und 25 Modellrechnungen](https://useequa.com/presse/#einkommen)
+
+Two people sharing €1,500 rent pay €750 each or €900 and €600 on a 60/40 income split. With monthly take-home pay of €2,400 and €1,600, the second method puts both rent shares at 37.5% of individual income. [Calculator](https://useequa.com/en/kosten-nach-einkommen/) · [Chart and 25 model calculations](https://useequa.com/en/presse/#einkommen)
+
+The [rent examples](scripts/income-cases.mjs) use hypothetical amounts. Run `node --test scripts/income-cases.test.mjs` to compare each row with the calculator.
+
 ## Development
 
 This repository contains the React and Vite website. Use Node.js 22.12+ and npm.
@@ -38,6 +46,6 @@ npm run build
 npm run preview
 ```
 
-The build prerenders German and English HTML and generates two sitemaps and two CSV files. [Automated checks](scripts/check-pages.mjs) validate localized links, metadata and visible answers. Private account and invitation paths stay out of the public sitemaps.
+The build prerenders German and English HTML and generates three sitemaps and four CSV files. [Automated checks](scripts/check-pages.mjs) validate localized links, metadata and visible answers. Private account and invitation paths stay out of the public sitemaps.
 
 [LinkedIn](https://www.linkedin.com/company/equaappsplitpaydone/) · [Instagram](https://www.instagram.com/use.equa/) · [Contact](mailto:info@useequa.com)
