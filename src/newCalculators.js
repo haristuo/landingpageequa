@@ -9,8 +9,8 @@ export const newCalculators = {
       ['Nach Einkommen', 'Split by income'],
       ['Zwei Gehälter, |ein Haushalt.', 'Two incomes, |one home.'],
       [
-        'Wie viel Miete zahlt jeder? Gib die gemeinsamen Kosten und beide Nettoeinkommen für denselben Zeitraum ein. So siehst du den Anteil pro Person.',
-        'Enter shared bills and both partners’ take-home pay for the same period. If you earn 60% of the combined income, your share of €1,500 is €900.',
+        'Wie viel Miete zahlt jeder? Gib die Kosten und das Nettoeinkommen jeder Person für denselben Zeitraum ein. So siehst du den Anteil pro Person.',
+        'Enter shared bills and each person’s take-home pay for the same period. If you earn 60% of the combined income, your share of €1,500 is €900.',
       ],
     ],
     related: ['paare', 'gemeinsame-kosten-paare', 'kosten-prozentual-teilen'],
