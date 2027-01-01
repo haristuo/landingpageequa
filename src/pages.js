@@ -60,8 +60,8 @@ export const pages = {
     ['WG-Mietrechner', 'Rent calculator'],
     ['Wie viel kostet |mein Zimmer?', 'What’s my |rent?'],
     [
-      'Wie viel kostet das größere WG-Zimmer? Gib Kaltmiete und Zimmergrößen ein. Der Rechner teilt Gemeinschaftsfläche und Nebenkosten gleich auf alle auf.',
-      'How much more should the bigger room cost? Enter rent and bedroom sizes. The calculator divides shared space and utilities equally among flatmates.',
+      'Wie viel kostet das größere WG-Zimmer? Gib Kaltmiete, Nebenkosten, Gemeinschaftsfläche und Zimmergrößen ein. So siehst du die Miete pro Person.',
+      'How much more does the bigger room cost? Enter base rent, utilities, shared floor area and bedroom sizes to see each flatmate’s monthly rent.',
     ],
   ],
   'ueber-uns': [

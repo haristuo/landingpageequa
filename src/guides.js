@@ -203,7 +203,7 @@ export const guides = {
     ['Geschenkkosten', 'Group gift'],
     ['Alle legen |zusammen.', 'One gift |from everyone.'],
     [
-      'Ihr schenkt zu viert etwas für 88 €? Das sind 22 € pro Person. Trag ein, wer Geschenk, Karte und Versand bezahlt hat, und sieh, wer Geld zurückbekommt.',
+      'Ein Gruppengeschenk für 88 € kostet zu viert 22 € pro Person. Trag ein, wer Geschenk, Karte und Versand bezahlt hat, und sieh, wer Geld zurückbekommt.',
       'Four friends splitting an €88 gift pay €22 each. Enter who paid for the gift, card and postage to see how much to send each other.',
     ],
     [
