@@ -2,15 +2,15 @@ export const newCalculators = {
   'kosten-nach-einkommen': {
     kind: 'tool',
     title: [
-      'Kosten nach Einkommen aufteilen – Rechner für Paare – Equa',
-      'Split bills by income – Couples’ expense calculator – Equa',
+      'Kosten nach Einkommen aufteilen – Miete und Haushalt | Equa',
+      'Split bills by income – Calculator for couples | Equa',
     ],
     page: [
       ['Nach Einkommen', 'Split by income'],
       ['Zwei Gehälter, |ein Haushalt.', 'Two incomes, |one home.'],
       [
-        'Teile Miete und gemeinsame Kosten im Verhältnis zum Nettoeinkommen. Gib die Kosten und eure Einkommen für denselben Zeitraum ein.',
-        'Split rent and shared expenses in proportion to take-home pay. Enter the cost and each person’s net income for the same period.',
+        'Ihr verdient unterschiedlich viel? Gib eure Nettoeinkommen und die gemeinsamen Kosten ein. Der Rechner zeigt, wie viel jeder von euch zahlt.',
+        'Enter each partner’s take-home pay to split rent and bills proportionally. If you earn 60% of your combined income, you pay €900 of a €1,500 bill.',
       ],
     ],
     related: ['paare', 'gemeinsame-kosten-paare', 'kosten-prozentual-teilen'],
@@ -36,15 +36,15 @@ export const newCalculators = {
   'kosten-prozentual-teilen': {
     kind: 'tool',
     title: [
-      'Kosten prozentual aufteilen – 60/40 und mehr – Equa',
-      'Percentage split calculator for bills and rent – Equa',
+      'Kosten prozentual aufteilen – 60/40 oder frei wählen | Equa',
+      'Percentage split calculator – 60/40 or any split | Equa',
     ],
     page: [
       ['Nach Prozenten', 'Split by percentage'],
       ['Wie viel sind |60 Prozent?', 'What does |60% cost?'],
       [
-        'Verteile eine Rechnung nach festen Prozentsätzen. Gib für jede Person einen Anteil ein, bis alle zusammen 100 % ergeben.',
-        'Divide a bill by custom percentages. Enter a percentage for each person and check that the shares add up to 100%.',
+        'Wie viel zahlt jeder bei 60/40? Bei 245 € sind es 147 € und 98 €. Gib deinen eigenen Betrag ein und wähle für jede Person den Prozentsatz.',
+        'A 60/40 split of €245 comes to €147 and €98. Enter your own bill or rent and choose a percentage for each person to see what they owe.',
       ],
     ],
     related: ['kosten-nach-anteilen', 'kosten-nach-einkommen', 'paare'],
@@ -67,15 +67,15 @@ export const newCalculators = {
   'kosten-nach-anteilen': {
     kind: 'tool',
     title: [
-      'Kosten nach Anteilen teilen – Verhältnisrechner – Equa',
-      'Split costs by ratio – Weighted shares calculator – Equa',
+      'Verhältnisrechner – Kosten nach Anteilen aufteilen | Equa',
+      'Ratio split calculator – Divide a bill by shares | Equa',
     ],
     page: [
       ['Nach Anteilen', 'Split by shares'],
       ['Ein halber |Anteil.', 'Half a |share.'],
       [
-        'Teile Kosten nach frei gewählten Anteilen, etwa zwei vollen und einem halben. Der Rechner wandelt das Verhältnis für jede Person in Euro um.',
-        'Split a cost by shares, such as two full portions and a half portion. Enter the weights and see the euro amount for each person.',
+        '175 € im Verhältnis 2 zu 2 zu 1 ergeben 70 €, 70 € und 35 €. Gib den Betrag und die Anteile pro Person ein. Auch halbe Anteile sind möglich.',
+        'Split €175 in a ratio of 2 to 2 to 1 and you get €70, €70 and €35. Enter your own amount and each person’s shares, including half shares.',
       ],
     ],
     related: ['kosten-prozentual-teilen', 'brunch', 'personennaechte'],
@@ -98,15 +98,15 @@ export const newCalculators = {
   personennaechte: {
     kind: 'tool',
     title: [
-      'Personennächte berechnen und Unterkunft aufteilen – Equa',
-      'Guest night calculator – Split rent by nights stayed – Equa',
+      'Personennächte berechnen – Kosten pro Gast | Equa',
+      'Guest night calculator – Rental cost per person | Equa',
     ],
     page: [
       ['Personennächte', 'Guest nights'],
       ['Jede Nacht |zählt gleich.', 'Every night |counts equally.'],
       [
-        'Teile den Gesamtpreis der Unterkunft durch alle Personennächte. Gib ein, wie viele Nächte jeder Gast bleibt, und berechne den Preis pro Person.',
-        'Split the total rental price by total guest nights. Enter the number of nights each person stays to give every guest night the same price.',
+        'Zwei Gäste bleiben je zwei Nächte, einer nur eine. Das sind fünf Personennächte. Gib den Gesamtpreis und die Nächte je Gast ein und teile die Kosten.',
+        'Two guests stay two nights each. A third stays one night. That’s five guest nights. Enter your price and nights per guest to split the cost.',
       ],
     ],
     related: ['ferienhaus-kosten', 'ferienhaus-aufteilen', 'reisen'],
@@ -132,15 +132,15 @@ export const newCalculators = {
   fahrtkostenrechner: {
     kind: 'tool',
     title: [
-      'Fahrtkostenrechner – Benzinkosten pro Person – Equa',
-      'Fuel cost calculator by distance and consumption – Equa',
+      'Fahrtkostenrechner – Spritkosten pro Person berechnen | Equa',
+      'Fuel cost calculator – Trip cost per person | Equa',
     ],
     page: [
       ['Fahrtkosten berechnen', 'Fuel cost calculator'],
       ['Eine Strecke, |ein Auto.', 'One car, |one journey.'],
       [
-        'Berechne die Spritkosten aus Kilometern, Verbrauch und Literpreis. Addiere Maut und Parken und teile die Fahrtkosten gleich auf alle Insassen auf.',
-        'Estimate fuel costs from kilometres, litres per 100 km and price per litre. Add tolls and parking and split the trip equally among everyone in the car.',
+        'Was kostet die Fahrt pro Person? Gib die Strecke in km, den Verbrauch und den Spritpreis ein. Maut und Parkgebühren kannst du gleich mit aufteilen.',
+        'Enter the distance in km, fuel consumption and price per litre. See the fuel cost for the trip and what each person pays including tolls and parking.',
       ],
     ],
     related: ['spritkosten-teilen', 'reisen', 'taxi-teilen'],
@@ -163,15 +163,15 @@ export const newCalculators = {
   trinkgeldrechner: {
     kind: 'tool',
     title: [
-      'Trinkgeld berechnen und Rechnung gleichmäßig teilen – Equa',
-      'Tip calculator – Split the total equally – Equa',
+      'Trinkgeldrechner – Rechnung mit Trinkgeld teilen | Equa',
+      'Tip calculator – Split the bill with tip | Equa',
     ],
     page: [
       ['Trinkgeldrechner', 'Tip calculator'],
       ['Mit Trinkgeld |bitte.', 'Tip |included.'],
       [
-        'Berechne das Trinkgeld in Euro und teile die Gesamtsumme gleich auf alle Gäste auf. Für einzelne Bestellungen gibt es den Restaurantrechner.',
-        'Calculate the tip in euros and divide the whole bill equally among all guests. Use the restaurant calculator for individual orders.',
+        'Wie viel sind 10 % Trinkgeld bei 85 €? Mit 8,50 € Trinkgeld zahlt ihr 93,50 €. Gib Rechnung und Prozentsatz ein und sieh den Betrag pro Person.',
+        'A 10% tip on €85 brings the bill to €93.50. Enter your bill and tip percentage to see the tip, total and equal share for each guest.',
       ],
     ],
     related: ['restaurant', 'rechnung-im-restaurant', 'brunch'],
@@ -197,15 +197,15 @@ export const newCalculators = {
   'pfand-rechner': {
     kind: 'tool',
     title: [
-      'Pfand aufteilen – Becher und Tassen abrechnen – Equa',
-      'Cup deposit calculator – Split returned and kept cups – Equa',
+      'Tassenpfand berechnen – Wie viel gibt es zurück? | Equa',
+      'Cup deposit calculator – Refunds and cost per person | Equa',
     ],
     page: [
       ['Pfand aufteilen', 'Split deposits'],
       ['Wer behält |die Tasse?', 'Who keeps |the mug?'],
       [
-        'Teile Getränke gleich auf und rechne das Pfand nur denen an, die Becher behalten. Sieh, wie viel Pfand für die übrigen Becher zurückkommt.',
-        'Split drinks equally and charge deposits only to people keeping cups. See how much the group gets back for the cups it returns.',
+        'Eine Tasse bleibt als Andenken? Berechne, wie viel Pfand ihr zurückbekommt und wer zusätzlich zum Getränk noch das Tassenpfand zahlt.',
+        'Keeping a souvenir mug? See how much deposit your group gets back for returned cups and what each person pays for drinks and any mugs they keep.',
       ],
     ],
     related: ['festival-kosten', 'rechner', 'rueckerstattung-aufteilen'],
@@ -231,15 +231,15 @@ export const newCalculators = {
   reisekasse: {
     kind: 'tool',
     title: [
-      'Reisekasse abrechnen – Restgeld und Nachzahlungen – Equa',
-      'Travel fund calculator – Settle a shared cash pot – Equa',
+      'Reisekasse abrechnen – Wer bekommt Geld zurück? | Equa',
+      'Travel fund calculator – Who gets money back? | Equa',
     ],
     page: [
       ['Reisekasse', 'Travel fund'],
       ['Was bleibt |in der Kasse?', 'What’s left |in the pot?'],
       [
-        'Trage alle Einzahlungen und die gemeinsamen Ausgaben ein. Teile die Kosten gleich auf und sieh, wer Geld aus der Reisekasse bekommt oder nachzahlen muss.',
-        'Enter each contribution and the total spent from your travel fund. Split costs equally and see who gets money back or needs to pay in.',
+        'Wer muss noch nachzahlen? Gib alle Einzahlungen und die Ausgaben der Reisekasse ein. Der Rechner zeigt, wer wie viel zurückbekommt.',
+        'Did everyone put different amounts into the travel fund? Enter contributions and total spending to see who gets a refund and who needs to pay more.',
       ],
     ],
     related: ['reisekasse-fuehren', 'reisen', 'rechner'],

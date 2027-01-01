@@ -20,8 +20,8 @@ export const pages = {
     ['Gruppenrechner', 'Group calculator'],
     ['Wer zahlt |wem?', 'Who owes |whom?'],
     [
-      'Wer schuldet wem wie viel? Trage im Gruppenrechner ein, wer gezahlt hat und wer dabei war. Equa verrechnet eure Ausgaben kostenlos ohne Anmeldung.',
-      'Use the free group expense calculator to work out who owes whom. Enter who paid each bill and who shared it. No account needed.',
+      'Mehrere Leute haben bezahlt? Trag für jede Ausgabe ein, wer sie bezahlt hat und wer dabei war. Du siehst ohne Anmeldung, wer wem wie viel überweist.',
+      'Several people paid different bills? Enter who paid and who shared each expense. See who owes whom and share the result for free without signing up.',
     ],
   ],
   reisen: [
@@ -36,8 +36,8 @@ export const pages = {
     ['Ausgaben zu zweit', 'Couples’ expenses'],
     ['Deins, meins, |unseres.', 'Yours, mine, |ours.'],
     [
-      'Teilt eure Ausgaben als Paar 50/50. Gebt ein, wer wie viel für euch beide bezahlt hat. Der Rechner zeigt, wer noch die halbe Differenz bekommt.',
-      'Split expenses 50/50 as a couple. Enter what each partner paid for groceries, meals or trips together to see who owes half the difference.',
+      'Du hast den Einkauf bezahlt, dein Partner das Essen? Trag beide Beträge ein und sieh, wer wem wie viel überweist, damit jeder die Hälfte zahlt.',
+      'You paid for groceries and your partner paid for dinner. Enter both amounts to see who owes whom and how much to transfer for a 50/50 split.',
     ],
   ],
   wg: [
@@ -60,8 +60,8 @@ export const pages = {
     ['WG-Mietrechner', 'Rent calculator'],
     ['Wie viel kostet |mein Zimmer?', 'What’s my |rent?'],
     [
-      'Berechne die WG-Miete nach Zimmergröße. Gib Kaltmiete, Nebenkosten und Flächen ein. Der Rechner teilt Gemeinschaftsräume und Nebenkosten gleich auf.',
-      'Calculate rent by bedroom size. Enter the rent, utilities and floor areas to give each flatmate an equal share of common space and bills.',
+      'Wie viel kostet das größere WG-Zimmer? Gib Kaltmiete und Zimmergrößen ein. Der Rechner teilt Gemeinschaftsfläche und Nebenkosten gleich auf alle auf.',
+      'How much more should the bigger room cost? Enter rent and bedroom sizes. The calculator divides shared space and utilities equally among flatmates.',
     ],
   ],
   'ueber-uns': [
