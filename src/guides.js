@@ -22,8 +22,8 @@ export const guides = {
     ['Spritkosten teilen', 'Split fuel costs'],
     ['Ein Auto, |zwei Etappen.', 'One car, |two legs.'],
     [
-      'Teile Spritkosten mit Mitfahrern, die unterschiedlich weit fahren. Gib pro Teilstrecke die Kosten für Benzin und Maut ein und wähle die Mitfahrer aus.',
-      'Split fuel costs when passengers travel different distances. Enter petrol costs and tolls for each leg, then select who was in the car.',
+      'Jemand steigt erst auf halber Strecke zu? Gib Spritkosten und Maut für jede Etappe ein. Wer mitfährt, zahlt nur für die eigenen Teilstrecken.',
+      'Picking up a friend halfway? Enter fuel costs and tolls for each leg and select who was in the car. Each passenger pays only for the legs they rode.',
     ],
     [
       'Wie teile ich die Spritkosten, wenn jemand später zusteigt?',
@@ -52,8 +52,8 @@ export const guides = {
     ['Ferienhauskosten teilen', 'Split rental costs'],
     ['Nicht alle bleiben |gleich lang.', 'Different stays, |one house.'],
     [
-      'Teile die Kosten der Ferienwohnung nach Nächten auf. Wähle für jede Nacht die anwesenden Gäste aus und verteile die Endreinigung separat.',
-      'Split a holiday rental when friends stay different numbers of nights. Divide each night’s price among the guests present and share the cleaning fee separately.',
+      'Jemand kommt einen Tag später? Teile den Preis jeder Nacht nur unter den Gästen auf, die da waren. Die Endreinigung kannst du getrennt abrechnen.',
+      'One friend arriving a day late? Split each night’s rental cost among the guests who stayed that night, then divide the cleaning fee separately.',
     ],
     [
       'Wie teilen wir das Ferienhaus bei unterschiedlicher Aufenthaltsdauer?',
@@ -112,8 +112,8 @@ export const guides = {
     ['Skiurlaub abrechnen', 'Ski trip'],
     ['Hütte für alle. |Skipass für drei.', 'One chalet. |Three ski passes.'],
     [
-      'Teile die Hütte mit allen und die Skipässe nur mit den Skifahrern. Der Rechner trennt Unterkunft, Ausrüstung und Liftkosten für eure Gruppe.',
-      'Divide chalet costs among all guests, then assign lift passes and ski hire separately. Friends who hike or bring their own skis only pay for what they use.',
+      'Wer wandert, zahlt für die Hütte, aber keinen Skipass. Teile Unterkunft, Skipässe und Leihski einzeln auf und sieh die Kosten pro Person.',
+      'Some friends hiking instead of skiing? Split the chalet among everyone and add lift passes and ski hire only for the people who used them.',
     ],
     [
       'Wie teilen wir die Kosten, wenn nicht alle Ski fahren?',
@@ -173,8 +173,8 @@ export const guides = {
     ['Taxikosten teilen', 'Split a taxi fare'],
     ['Drei Stopps. |Ein Taxi.', 'Three stops. |One taxi.'],
     [
-      'Teile eine Taxifahrt nach Ausstiegen. Gib die Kosten jeder Teilstrecke ein und sieh, wie viel die Mitfahrenden bis zu ihrem Stopp zahlen.',
-      'Split a taxi fare when friends get out at different stops. Use the meter readings to work out each leg and see how much each passenger owes.',
+      'Wer zuerst aussteigt, zahlt nur bis zum eigenen Stopp. Gib für jede Teilstrecke den Fahrpreis ein und wähle aus, wer noch im Taxi saß.',
+      'Getting out at different stops? Enter the fare for each leg and select who was still in the taxi. See what each passenger owes for their ride.',
     ],
     [
       'Wie teile ich ein Taxi, wenn alle woanders aussteigen?',
@@ -203,8 +203,8 @@ export const guides = {
     ['Geschenkkosten', 'Group gift'],
     ['Alle legen |zusammen.', 'One gift |from everyone.'],
     [
-      'Berechne den Beitrag zum Gruppengeschenk. Wenn mehrere Leute Gutschein, Karte und Versand bezahlt haben, zeigt Equa, wer noch wem Geld gibt.',
-      'Work out each person’s contribution to a group gift. Include the card and postage to see who needs paying back when several friends chipped in.',
+      'Ihr schenkt zu viert etwas für 88 €? Das sind 22 € pro Person. Trag ein, wer Geschenk, Karte und Versand bezahlt hat, und sieh, wer Geld zurückbekommt.',
+      'Four friends splitting an €88 gift pay €22 each. Enter who paid for the gift, card and postage to see how much to send each other.',
     ],
     [
       'Wie viel gibt jeder zum Gruppengeschenk dazu?',
@@ -382,8 +382,8 @@ export const guides = {
     ['Brunch aufteilen', 'Brunch'],
     ['Alle frühstücken, |zwei trinken Kaffee.', 'Brunch for all. |Coffee for two.'],
     [
-      'Teile die Brunchrechnung mit Buffet, Kinderpreis und Kaffee. Im Rechner wählst du, wer für die Kinder zahlt und wer die Getränke teilt.',
-      'Split a brunch buffet with different prices for adults and children. Assign a child’s meal to one adult and share coffee only among those who ordered it.',
+      'Beim Brunch zahlen Kinder weniger? Ordne den Kinderpreis einem Erwachsenen zu und teile die Getränke nur unter denen auf, die sie bestellt haben.',
+      'Different buffet prices for adults and kids? Assign each child’s meal to an adult and split drinks only among the people who ordered them.',
     ],
     [
       'Wie teile ich beim Brunch Kinderpreise und Getränke auf?',
